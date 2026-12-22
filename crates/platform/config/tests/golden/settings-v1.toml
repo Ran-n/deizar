@@ -1,0 +1,27 @@
+format = 1
+language = "gl"
+theme = "dark"
+clock = "h12"
+check_automatically = false
+last_check = 1766400000
+skipped_version = "0.2.0"
+last_run_version = "0.1.0"
+board_set_up = true
+
+[converter]
+reference = 1
+time = "2026-12-22T09:30"
+
+[window]
+x = 10
+y = 20
+width = 900
+height = 600
+
+[[place]]
+country = "ES"
+
+[[place]]
+country = "US"
+city = "Los Angeles"
+zone = "America/Los_Angeles"

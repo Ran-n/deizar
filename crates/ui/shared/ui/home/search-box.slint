@@ -1,0 +1,132 @@
+// "Add a country or city": typing lists the places that match under the field; a click on one, or
+// Enter for the first, puts its clock on the board. Escape clears the field.
+
+import { Theme } from "../theme.slint";
+import { Icon, IconKind } from "../components/icons.slint";
+import { MenuSurface } from "../components/menu.slint";
+import { Board, SearchResult } from "../board.slint";
+
+export component SearchBox inherits Rectangle {
+    // how many results the list shows before it scrolls
+    in property <int> rows: 8;
+    out property <bool> open: field.has-focus && Board.query != "";
+
+    height: Theme.control-height;
+    border-radius: Theme.radius-s;
+    border-width: 1px;
+    border-color: field.has-focus ? Theme.accent : Theme.line-strong;
+    background: Theme.surface;
+
+    HorizontalLayout {
+        padding-left: 10px;
+        padding-right: 10px;
+        spacing: 8px;
+        Icon {
+            y: (parent.height - self.height) / 2;
+            kind: IconKind.search;
+            width: 16px;
+            height: 16px;
+        }
+        Rectangle {
+            horizontal-stretch: 1;
+            field := TextInput {
+                width: 100%;
+                height: 100%;
+                vertical-alignment: center;
+                font-size: Theme.text-m;
+                color: Theme.text;
+                text <=> Board.query;
+                single-line: true;
+                accessible-role: text-input;
+                accessible-label: @tr("Add a country or city");
+                edited => { Board.search(self.text); }
+                accepted => {
+                    if (Board.results.length > 0) {
+                        Board.add(0);
+                    }
+                }
+                key-pressed(event) => {
+                    if (event.text == Key.Escape) {
+                        Board.query = "";
+                        Board.search("");
+                        return accept;
+                    }
+                    reject
+                }
+            }
+            if Board.query == "": Text {
+                width: 100%;
+                height: 100%;
+                vertical-alignment: center;
+                text: @tr("Country or city…");
+                font-size: Theme.text-m;
+                color: Theme.faint;
+            }
+        }
+    }
+
+    if root.open: MenuSurface {
+        x: 0;
+        y: root.height + 4px;
+        width: root.width;
+        height: Board.results.length == 0 ? 40px : min(root.rows, Board.results.length) * 40px + 8px;
+        if Board.results.length == 0: Text {
+            x: 12px;
+            height: 40px;
+            vertical-alignment: center;
+            text: @tr("No country or city by that name");
+            color: Theme.faint;
+            font-size: Theme.text-s;
+        }
+        Flickable {
+            y: 4px;
+            height: parent.height - 8px;
+            content-height: Board.results.length * 40px;
+            for result[index] in Board.results: Rectangle {
+                y: index * 40px;
+                height: 40px;
+                background: row.has-hover ? Theme.raised : transparent;
+                accessible-role: button;
+                accessible-label: result.title + ", " + result.detail;
+                accessible-action-default => { Board.add(index); }
+                row := TouchArea {
+                    mouse-cursor: MouseCursor.pointer;
+                    clicked => { Board.add(index); }
+                }
+                HorizontalLayout {
+                    padding-left: 12px;
+                    padding-right: 12px;
+                    spacing: 10px;
+                    Image {
+                        y: (parent.height - self.height) / 2;
+                        width: 24px;
+                        height: 18px;
+                        source: result.flag;
+                        image-fit: fill;
+                    }
+                    Text {
+                        vertical-alignment: center;
+                        text: result.title;
+                        color: Theme.text;
+                        font-size: Theme.text-m;
+                        overflow: elide;
+                    }
+                    Text {
+                        horizontal-stretch: 1;
+                        vertical-alignment: center;
+                        text: result.detail;
+                        color: Theme.faint;
+                        font-size: Theme.text-s;
+                        overflow: elide;
+                    }
+                    if result.added: Text {
+                        vertical-alignment: center;
+                        text: @tr("On the board");
+                        color: Theme.faint;
+                        font-size: Theme.text-s;
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,63 @@
+[package]
+name = "deizar"
+version.workspace = true
+edition.workspace = true
+description = "Deizar: every country's hour at a glance — a world clock for Windows"
+authors.workspace = true
+license-file.workspace = true
+publish.workspace = true
+default-run = "deizar"
+autotests = false
+
+[lints]
+workspace = true
+
+[dependencies]
+deizar-about.workspace = true
+deizar-clock.workspace = true
+deizar-config.workspace = true
+deizar-desktop.workspace = true
+deizar-error.workspace = true
+deizar-logging.workspace = true
+deizar-network.workspace = true
+deizar-places.workspace = true
+deizar-ui-about.workspace = true
+deizar-ui-home.workspace = true
+deizar-ui-settings.workspace = true
+deizar-ui-shared.workspace = true
+deizar-ui-texts.workspace = true
+deizar-ui-update.workspace = true
+deizar-update.workspace = true
+deizar-ui-workspace.workspace = true
+deizar-windows.workspace = true
+jiff.workspace = true
+log.workspace = true
+semver.workspace = true
+slint.workspace = true
+
+[build-dependencies]
+winresource.workspace = true
+
+[dev-dependencies]
+deizar-desktop = { workspace = true, features = ["test-window"] }
+deizar-storage = { workspace = true, features = ["test-support"] }
+deizar-ui-shared = { workspace = true, features = ["test-support"] }
+png.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"
+
+# The rendered UI tests: the real deizar.exe in its own window, cloaked, against reviewed baselines.
+[[test]]
+name = "desktop"
+path = "tests/desktop/main.rs"
+
+# Takes over the real mouse and keyboard, so `cargo test` never runs it: only
+# `cargo test --test desktop_real -- --ignored --test-threads=1` does.
+[[test]]
+name = "desktop_real"
+path = "tests/desktop_real/main.rs"
+test = false

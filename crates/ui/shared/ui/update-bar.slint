@@ -1,0 +1,88 @@
+import { Theme } from "theme.slint";
+import { ActionButton, ButtonKind, IconButton } from "components/buttons.slint";
+import { Update, UpdateBanner } from "update.slint";
+
+// "Deizar 0.2.0 is available. · Update and restart · Skip this version ×", while it
+// downloads "Downloading Deizar 0.2.0… 42 % · Cancel", and after an update "Updated to Deizar
+// 0.2.0. ×": a strip across the top of the window,
+// above the sidebar and every page, like the notification bar of other desktop programs.
+export component UpdateBar inherits Rectangle {
+    background: Theme.accent-soft;
+    // as tall as its content, whatever the window's height; the screen below takes the rest
+    vertical-stretch: 0;
+    VerticalLayout {
+        HorizontalLayout {
+            // as tall with a sentence alone ("Updated to …") as with buttons beside it
+            min-height: Theme.control-height + self.padding-top + self.padding-bottom;
+            padding-left: 16px;
+            padding-right: 8px;
+            padding-top: 6px;
+            padding-bottom: 6px;
+            spacing: 8px;
+            // the sentence keeps the width it needs and wraps when the window is narrow, so a long
+            // one (a log's path, a release page) is never cut off
+            Text {
+                text: Update.banner-text;
+                vertical-alignment: center;
+                color: Theme.text;
+                font-weight: 600;
+                wrap: word-wrap;
+            }
+            if Update.banner == UpdateBanner.installed: ActionButton {
+                text: @tr("Restart now");
+                kind: ButtonKind.primary;
+                clicked => { Update.restart-now(); }
+            }
+            if Update.banner == UpdateBanner.offer: ActionButton {
+                text: @tr("Update and restart");
+                kind: ButtonKind.primary;
+                clicked => { Update.install(); }
+            }
+            if Update.banner == UpdateBanner.offer: ActionButton {
+                text: @tr("Skip this version");
+                kind: ButtonKind.ghost;
+                clicked => { Update.skip(); }
+            }
+            if Update.banner == UpdateBanner.old-copy: ActionButton {
+                text: @tr("Remove the old copy");
+                kind: ButtonKind.primary;
+                clicked => { Update.remove-old-copy(); }
+            }
+            if Update.banner == UpdateBanner.downloading: ActionButton {
+                text: @tr("Cancel");
+                // the Settings card has a Cancel for the same download
+                spoken-label: @tr("Cancel the update");
+                clicked => { Update.cancel(); }
+            }
+            // the close button sits at the far right, as on other programs' bars; a download is
+            // stopped with Cancel, and an install or a restart can't be stopped, so none has a ×
+            Rectangle {
+                horizontal-stretch: 1;
+            }
+            if Update.banner != UpdateBanner.downloading && Update.banner != UpdateBanner.installing
+                && Update.banner != UpdateBanner.installed: VerticalLayout {
+                alignment: center;
+                IconButton {
+                    glyph: "×";
+                    tooltip: @tr("Hide");
+                    clicked => {
+                        if Update.banner == UpdateBanner.old-copy {
+                            Update.dismiss-old-copy();
+                        } else if Update.banner == UpdateBanner.updated {
+                            Update.dismiss-updated();
+                        } else if Update.banner == UpdateBanner.problem {
+                            Update.dismiss-problem();
+                        } else {
+                            Update.dismiss();
+                        }
+                    }
+                }
+            }
+        }
+        // the line that parts the bar from the window below it
+        Rectangle {
+            height: 1px;
+            background: Theme.line;
+        }
+    }
+}

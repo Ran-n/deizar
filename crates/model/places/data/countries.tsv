@@ -1,0 +1,249 @@
+code	zone	latitude	longitude	en	es	gl
+AD	Europe/Andorra	42.51	1.52	Andorra	Andorra	Andorra
+AE	Asia/Dubai	24.45	54.40	United Arab Emirates	Emiratos Árabes Unidos	Emiratos Árabes Unidos
+AF	Asia/Kabul	34.53	69.17	Afghanistan	Afganistán	Afganistán
+AG	America/Antigua	17.12	-61.84	Antigua & Barbuda	Antigua y Barbuda	Antigua e Barbuda
+AI	America/Anguilla	18.22	-63.06	Anguilla	Anguila	Anguila
+AL	Europe/Tirane	41.33	19.82	Albania	Albania	Albania
+AM	Asia/Yerevan	40.18	44.51	Armenia	Armenia	Armenia
+AO	Africa/Luanda	-8.84	13.23	Angola	Angola	Angola
+AQ	Antarctica/McMurdo	-77.83	166.60	Antarctica	Antártida	Antártida
+AR	America/Argentina/Buenos_Aires	-34.61	-58.38	Argentina	Argentina	Arxentina
+AS	Pacific/Pago_Pago	-14.28	-170.70	American Samoa	Samoa Americana	Samoa Americana
+AT	Europe/Vienna	48.21	16.37	Austria	Austria	Austria
+AU	Australia/Sydney	-35.28	149.13	Australia	Australia	Australia
+AW	America/Aruba	12.52	-70.03	Aruba	Aruba	Aruba
+AX	Europe/Mariehamn	60.10	19.93	Åland Islands	Islas Aland	Illas Åland
+AZ	Asia/Baku	40.38	49.89	Azerbaijan	Azerbaiyán	Acerbaixán
+BA	Europe/Sarajevo	43.85	18.36	Bosnia & Herzegovina	Bosnia y Herzegovina	Bosnia e Hercegovina
+BB	America/Barbados	13.11	-59.62	Barbados	Barbados	Barbados
+BD	Asia/Dhaka	23.71	90.41	Bangladesh	Bangladés	Bangladesh
+BE	Europe/Brussels	50.85	4.35	Belgium	Bélgica	Bélxica
+BF	Africa/Ouagadougou	12.37	-1.53	Burkina Faso	Burkina Faso	Burkina Faso
+BG	Europe/Sofia	42.70	23.32	Bulgaria	Bulgaria	Bulgaria
+BH	Asia/Bahrain	26.23	50.59	Bahrain	Baréin	Bahrain
+BI	Africa/Bujumbura	-3.43	29.92	Burundi	Burundi	Burundi
+BJ	Africa/Porto-Novo	6.50	2.60	Benin	Benín	Benín
+BL	America/St_Barthelemy	17.89	-62.85	St. Barthélemy	San Bartolomé	Saint Barthélemy
+BM	Atlantic/Bermuda	32.29	-64.78	Bermuda	Bermudas	Illas Bermudas
+BN	Asia/Brunei	4.89	114.94	Brunei	Brunéi	Brunei
+BO	America/La_Paz	-19.03	-65.26	Bolivia	Bolivia	Bolivia
+BQ	America/Kralendijk	12.15	-68.27	Caribbean Netherlands	Caribe neerlandés	Caribe Neerlandés
+BR	America/Sao_Paulo	-15.78	-47.93	Brazil	Brasil	Brasil
+BS	America/Nassau	25.06	-77.34	Bahamas	Bahamas	Bahamas
+BT	Asia/Thimphu	27.47	89.64	Bhutan	Bután	Bután
+BW	Africa/Gaborone	-24.65	25.91	Botswana	Botsuana	Botswana
+BY	Europe/Minsk	53.90	27.57	Belarus	Bielorrusia	Belarús
+BZ	America/Belize	17.25	-88.76	Belize	Belice	Belize
+CA	America/Toronto	45.41	-75.70	Canada	Canadá	Canadá
+CC	Indian/Cocos	-12.16	96.82	Cocos (Keeling) Islands	Islas Cocos	Illas Cocos (Keeling)
+CD	Africa/Kinshasa	-4.33	15.31	Congo - Kinshasa	República Democrática del Congo	República Democrática do Congo
+CF	Africa/Bangui	4.36	18.55	Central African Republic	República Centroafricana	República Centroafricana
+CG	Africa/Brazzaville	-4.27	15.28	Congo - Brazzaville	Congo	República do Congo
+CH	Europe/Zurich	46.95	7.45	Switzerland	Suiza	Suíza
+CI	Africa/Abidjan	6.82	-5.28	Côte d’Ivoire	Côte d’Ivoire	Côte d’Ivoire
+CK	Pacific/Rarotonga	-21.21	-159.78	Cook Islands	Islas Cook	Illas Cook
+CL	America/Santiago	-33.46	-70.65	Chile	Chile	Chile
+CM	Africa/Douala	3.87	11.52	Cameroon	Camerún	Camerún
+CN	Asia/Shanghai	39.91	116.40	China	China	China
+CO	America/Bogota	4.61	-74.08	Colombia	Colombia	Colombia
+CR	America/Costa_Rica	9.93	-84.08	Costa Rica	Costa Rica	Costa Rica
+CU	America/Havana	23.13	-82.38	Cuba	Cuba	Cuba
+CV	Atlantic/Cape_Verde	14.93	-23.51	Cape Verde	Cabo Verde	Cabo Verde
+CW	America/Curacao	12.12	-68.89	Curaçao	Curazao	Curaçao
+CX	Indian/Christmas	-10.42	105.68	Christmas Island	Isla de Navidad	Illa Christmas
+CY	Asia/Nicosia	35.17	33.35	Cyprus	Chipre	Chipre
+CZ	Europe/Prague	50.09	14.42	Czechia	Chequia	Chequia
+DE	Europe/Berlin	52.52	13.41	Germany	Alemania	Alemaña
+DJ	Africa/Djibouti	11.59	43.15	Djibouti	Yibuti	Djibuti
+DK	Europe/Copenhagen	55.68	12.57	Denmark	Dinamarca	Dinamarca
+DM	America/Dominica	15.30	-61.39	Dominica	Dominica	Dominica
+DO	America/Santo_Domingo	18.47	-69.89	Dominican Republic	República Dominicana	República Dominicana
+DZ	Africa/Algiers	36.73	3.09	Algeria	Argelia	Alxeria
+EC	America/Guayaquil	-0.23	-78.52	Ecuador	Ecuador	Ecuador
+EE	Europe/Tallinn	59.44	24.75	Estonia	Estonia	Estonia
+EG	Africa/Cairo	30.06	31.25	Egypt	Egipto	Exipto
+EH	Africa/El_Aaiun	27.15	-13.20	Western Sahara	Sáhara Occidental	Sáhara Occidental
+ER	Africa/Asmara	15.34	38.93	Eritrea	Eritrea	Eritrea
+ES	Europe/Madrid	40.42	-3.70	Spain	España	España
+ET	Africa/Addis_Ababa	9.02	38.75	Ethiopia	Etiopía	Etiopía
+FI	Europe/Helsinki	60.17	24.94	Finland	Finlandia	Finlandia
+FJ	Pacific/Fiji	-18.14	178.43	Fiji	Fiyi	Fixi
+FK	Atlantic/Stanley	-51.69	-57.86	Falkland Islands	Islas Malvinas	Illas Malvinas
+FM	Pacific/Pohnpei	6.92	158.16	Micronesia	Micronesia	Micronesia
+FO	Atlantic/Faroe	62.01	-6.77	Faroe Islands	Islas Feroe	Illas Feroe
+FR	Europe/Paris	48.85	2.35	France	Francia	Francia
+GA	Africa/Libreville	0.39	9.45	Gabon	Gabón	Gabón
+GB	Europe/London	51.51	-0.13	United Kingdom	Reino Unido	Reino Unido
+GD	America/Grenada	12.05	-61.75	Grenada	Granada	Granada
+GE	Asia/Tbilisi	41.69	44.83	Georgia	Georgia	Xeorxia
+GF	America/Cayenne	4.94	-52.33	French Guiana	Guayana Francesa	Güiana Francesa
+GG	Europe/Guernsey	49.46	-2.54	Guernsey	Guernesey	Guernsey
+GH	Africa/Accra	5.56	-0.20	Ghana	Ghana	Ghana
+GI	Europe/Gibraltar	36.14	-5.35	Gibraltar	Gibraltar	Xibraltar
+GL	America/Nuuk	64.18	-51.72	Greenland	Groenlandia	Groenlandia
+GM	Africa/Banjul	13.45	-16.58	Gambia	Gambia	Gambia
+GN	Africa/Conakry	9.54	-13.68	Guinea	Guinea	Guinea
+GP	America/Guadeloupe	16.00	-61.73	Guadeloupe	Guadalupe	Guadalupe
+GQ	Africa/Malabo	1.59	10.82	Equatorial Guinea	Guinea Ecuatorial	Guinea Ecuatorial
+GR	Europe/Athens	37.98	23.73	Greece	Grecia	Grecia
+GS	Atlantic/South_Georgia	-54.28	-36.51	South Georgia & South Sandwich Islands	Islas Georgia del Sur y Sandwich del Sur	Illas Xeorxia do Sur e Sandwich do Sur
+GT	America/Guatemala	14.64	-90.51	Guatemala	Guatemala	Guatemala
+GU	Pacific/Guam	13.48	144.75	Guam	Guam	Guam
+GW	Africa/Bissau	11.86	-15.60	Guinea-Bissau	Guinea-Bisáu	Guinea Bissau
+GY	America/Guyana	6.80	-58.16	Guyana	Guyana	Güiana
+HK	Asia/Hong_Kong	22.28	114.17	Hong Kong SAR China	RAE de Hong Kong (China)	Hong Kong RAE da China
+HN	America/Tegucigalpa	14.08	-87.21	Honduras	Honduras	Honduras
+HR	Europe/Zagreb	45.81	15.98	Croatia	Croacia	Croacia
+HT	America/Port-au-Prince	18.54	-72.34	Haiti	Haití	Haití
+HU	Europe/Budapest	47.50	19.04	Hungary	Hungría	Hungría
+ID	Asia/Jakarta	-6.21	106.85	Indonesia	Indonesia	Indonesia
+IE	Europe/Dublin	53.33	-6.25	Ireland	Irlanda	Irlanda
+IL	Asia/Jerusalem	31.77	35.22	Israel	Israel	Israel
+IM	Europe/Isle_of_Man	54.15	-4.48	Isle of Man	Isla de Man	Illa de Man
+IN	Asia/Kolkata	28.62	77.21	India	India	India
+IO	Indian/Chagos	-7.33	72.42	British Indian Ocean Territory	Territorio Británico del Océano Índico	Territorio Británico do Océano Índico
+IQ	Asia/Baghdad	33.34	44.40	Iraq	Irak	Iraq
+IR	Asia/Tehran	35.69	51.42	Iran	Irán	Irán
+IS	Atlantic/Reykjavik	64.14	-21.90	Iceland	Islandia	Islandia
+IT	Europe/Rome	41.89	12.51	Italy	Italia	Italia
+JE	Europe/Jersey	49.19	-2.10	Jersey	Jersey	Jersey
+JM	America/Jamaica	18.00	-76.79	Jamaica	Jamaica	Xamaica
+JO	Asia/Amman	31.96	35.95	Jordan	Jordania	Xordania
+JP	Asia/Tokyo	35.69	139.69	Japan	Japón	Xapón
+KE	Africa/Nairobi	-1.28	36.82	Kenya	Kenia	Kenya
+KG	Asia/Bishkek	42.87	74.59	Kyrgyzstan	Kirguistán	Kirguizistán
+KH	Asia/Phnom_Penh	11.56	104.92	Cambodia	Camboya	Camboxa
+KI	Pacific/Tarawa	1.33	172.98	Kiribati	Kiribati	Kiribati
+KM	Indian/Comoro	-11.70	43.26	Comoros	Comoras	Comores
+KN	America/St_Kitts	17.30	-62.72	St. Kitts & Nevis	San Cristóbal y Nieves	Saint Kitts e Nevis
+KP	Asia/Pyongyang	39.03	125.75	North Korea	Corea del Norte	Corea do Norte
+KR	Asia/Seoul	37.57	126.98	South Korea	Corea del Sur	Corea do Sur
+XK	Europe/Belgrade	42.67	21.17	Kosovo	Kosovo	Kosovo
+KW	Asia/Kuwait	29.37	47.97	Kuwait	Kuwait	Kuwait
+KY	America/Cayman	19.29	-81.37	Cayman Islands	Islas Caimán	Illas Caimán
+KZ	Asia/Almaty	51.18	71.45	Kazakhstan	Kazajistán	Kazakistán
+LA	Asia/Vientiane	17.97	102.60	Laos	Laos	Laos
+LB	Asia/Beirut	33.89	35.50	Lebanon	Líbano	Líbano
+LC	America/St_Lucia	14.00	-61.01	St. Lucia	Santa Lucía	Santa Lucía
+LI	Europe/Vaduz	47.14	9.52	Liechtenstein	Liechtenstein	Liechtenstein
+LK	Asia/Colombo	6.94	79.85	Sri Lanka	Sri Lanka	Sri Lanka
+LR	Africa/Monrovia	6.30	-10.80	Liberia	Liberia	Liberia
+LS	Africa/Maseru	-29.32	27.48	Lesotho	Lesoto	Lesotho
+LT	Europe/Vilnius	54.69	25.28	Lithuania	Lituania	Lituania
+LU	Europe/Luxembourg	49.61	6.13	Luxembourg	Luxemburgo	Luxemburgo
+LV	Europe/Riga	56.95	24.11	Latvia	Letonia	Letonia
+LY	Africa/Tripoli	32.89	13.19	Libya	Libia	Libia
+MA	Africa/Casablanca	34.01	-6.83	Morocco	Marruecos	Marrocos
+MC	Europe/Monaco	43.74	7.42	Monaco	Mónaco	Mónaco
+MD	Europe/Chisinau	47.01	28.86	Moldova	Moldavia	República Moldova
+ME	Europe/Podgorica	42.44	19.26	Montenegro	Montenegro	Montenegro
+MF	America/Marigot	18.07	-63.08	St. Martin	San Martín	Saint Martin
+MG	Indian/Antananarivo	-18.91	47.54	Madagascar	Madagascar	Madagascar
+MH	Pacific/Majuro	7.09	171.38	Marshall Islands	Islas Marshall	Illas Marshall
+MK	Europe/Skopje	42.00	21.43	North Macedonia	Macedonia del Norte	Macedonia do Norte
+ML	Africa/Bamako	12.61	-7.98	Mali	Mali	Malí
+MM	Asia/Yangon	19.75	96.13	Myanmar (Burma)	Myanmar (Birmania)	Myanmar (Birmania)
+MN	Asia/Ulaanbaatar	47.91	106.88	Mongolia	Mongolia	Mongolia
+MO	Asia/Macau	22.20	113.55	Macao SAR China	RAE de Macao (China)	Macau RAE da China
+MP	Pacific/Saipan	15.21	145.75	Northern Mariana Islands	Islas Marianas del Norte	Illas Marianas do Norte
+MQ	America/Martinique	14.60	-61.07	Martinique	Martinica	Martinica
+MR	Africa/Nouakchott	18.09	-15.98	Mauritania	Mauritania	Mauritania
+MS	America/Montserrat	16.71	-62.21	Montserrat	Montserrat	Montserrat
+MT	Europe/Malta	35.90	14.51	Malta	Malta	Malta
+MU	Indian/Mauritius	-20.16	57.50	Mauritius	Mauricio	Mauricio
+MV	Indian/Maldives	4.18	73.51	Maldives	Maldivas	Maldivas
+MW	Africa/Blantyre	-13.97	33.79	Malawi	Malaui	Malawi
+MX	America/Mexico_City	19.43	-99.13	Mexico	México	México
+MY	Asia/Kuala_Lumpur	3.14	101.69	Malaysia	Malasia	Malaisia
+MZ	Africa/Maputo	-25.97	32.58	Mozambique	Mozambique	Mozambique
+NA	Africa/Windhoek	-22.56	17.08	Namibia	Namibia	Namibia
+NC	Pacific/Noumea	-22.27	166.45	New Caledonia	Nueva Caledonia	Nova Caledonia
+NE	Africa/Niamey	13.51	2.11	Niger	Níger	Níxer
+NF	Pacific/Norfolk	-29.05	167.97	Norfolk Island	Isla Norfolk	Illa Norfolk
+NG	Africa/Lagos	9.06	7.50	Nigeria	Nigeria	Nixeria
+NI	America/Managua	12.13	-86.25	Nicaragua	Nicaragua	Nicaragua
+NL	Europe/Amsterdam	52.37	4.89	Netherlands	Países Bajos	Países Baixos
+NO	Europe/Oslo	59.91	10.75	Norway	Noruega	Noruega
+NP	Asia/Kathmandu	27.70	85.32	Nepal	Nepal	Nepal
+NR	Pacific/Nauru	-0.55	166.93	Nauru	Nauru	Nauru
+NU	Pacific/Niue	-19.05	-169.92	Niue	Niue	Niue
+NZ	Pacific/Auckland	-41.29	174.78	New Zealand	Nueva Zelanda	Nova Zelandia
+OM	Asia/Muscat	23.58	58.41	Oman	Omán	Omán
+PA	America/Panama	8.99	-79.52	Panama	Panamá	Panamá
+PE	America/Lima	-12.04	-77.03	Peru	Perú	Perú
+PF	Pacific/Tahiti	-17.53	-149.57	French Polynesia	Polinesia Francesa	Polinesia Francesa
+PG	Pacific/Port_Moresby	-9.48	147.15	Papua New Guinea	Papúa Nueva Guinea	Papúa-Nova Guinea
+PH	Asia/Manila	14.60	120.98	Philippines	Filipinas	Filipinas
+PK	Asia/Karachi	33.72	73.04	Pakistan	Pakistán	Paquistán
+PL	Europe/Warsaw	52.23	21.01	Poland	Polonia	Polonia
+PM	America/Miquelon	46.78	-56.18	St. Pierre & Miquelon	San Pedro y Miquelón	Saint Pierre et Miquelon
+PN	Pacific/Pitcairn	-25.07	-130.10	Pitcairn Islands	Islas Pitcairn	Illas Pitcairn
+PR	America/Puerto_Rico	18.47	-66.11	Puerto Rico	Puerto Rico	Porto Rico
+PS	Asia/Hebron	31.78	35.23	Palestinian Territories	Territorios Palestinos	Territorios Palestinos
+PT	Europe/Lisbon	38.73	-9.15	Portugal	Portugal	Portugal
+PW	Pacific/Palau	7.50	134.62	Palau	Palaos	Palau
+PY	America/Asuncion	-25.29	-57.65	Paraguay	Paraguay	Paraguai
+QA	Asia/Qatar	25.29	51.53	Qatar	Catar	Qatar
+RE	Indian/Reunion	-20.88	55.45	Réunion	Reunión	Reunión
+RO	Europe/Bucharest	44.43	26.11	Romania	Rumanía	Romanía
+RS	Europe/Belgrade	44.80	20.47	Serbia	Serbia	Serbia
+RU	Europe/Moscow	55.75	37.62	Russia	Rusia	Rusia
+RW	Africa/Kigali	-1.95	30.06	Rwanda	Ruanda	Ruanda
+SA	Asia/Riyadh	24.69	46.72	Saudi Arabia	Arabia Saudí	Arabia Saudita
+SB	Pacific/Guadalcanal	-9.43	159.95	Solomon Islands	Islas Salomón	Illas Salomón
+SC	Indian/Mahe	-4.62	55.46	Seychelles	Seychelles	Seychelles
+SD	Africa/Khartoum	15.55	32.53	Sudan	Sudán	Sudán
+SS	Africa/Juba	4.85	31.58	South Sudan	Sudán del Sur	Sudán do Sur
+SE	Europe/Stockholm	59.33	18.07	Sweden	Suecia	Suecia
+SG	Asia/Singapore	1.29	103.85	Singapore	Singapur	Singapur
+SH	Atlantic/St_Helena	-15.92	-5.72	St. Helena, Ascension & Tristan da Cunha	Santa Elena	Santa Helena
+SI	Europe/Ljubljana	46.05	14.51	Slovenia	Eslovenia	Eslovenia
+SJ	Arctic/Longyearbyen	78.22	15.65	Svalbard & Jan Mayen	Svalbard y Jan Mayen	Svalbard e Jan Mayen
+SK	Europe/Bratislava	48.15	17.11	Slovakia	Eslovaquia	Eslovaquia
+SL	Africa/Freetown	8.49	-13.24	Sierra Leone	Sierra Leona	Serra Leoa
+SM	Europe/San_Marino	43.94	12.45	San Marino	San Marino	San Marino
+SN	Africa/Dakar	14.69	-17.44	Senegal	Senegal	Senegal
+SO	Africa/Mogadishu	2.04	45.34	Somalia	Somalia	Somalia
+SR	America/Paramaribo	5.87	-55.17	Suriname	Surinam	Suriname
+ST	Africa/Sao_Tome	0.34	6.73	São Tomé & Príncipe	Santo Tomé y Príncipe	San Tomé e Príncipe
+SV	America/El_Salvador	13.69	-89.19	El Salvador	El Salvador	O Salvador
+SX	America/Lower_Princes	18.03	-63.05	Sint Maarten	Sint Maarten	Sint Maarten
+SY	Asia/Damascus	33.51	36.29	Syria	Siria	Siria
+SZ	Africa/Mbabane	-26.32	31.13	Eswatini	Esuatini	Eswatini
+TC	America/Grand_Turk	21.46	-71.14	Turks & Caicos Islands	Islas Turcas y Caicos	Illas Turks e Caicos
+TD	Africa/Ndjamena	12.11	15.04	Chad	Chad	Chad
+TF	Indian/Kerguelen	-49.35	70.22	French Southern and Antarctic Lands	Territorios Australes Franceses	Territorios Austrais Franceses
+TG	Africa/Lome	6.13	1.22	Togo	Togo	Togo
+TH	Asia/Bangkok	13.75	100.50	Thailand	Tailandia	Tailandia
+TJ	Asia/Dushanbe	38.54	68.78	Tajikistan	Tayikistán	Taxiquistán
+TK	Pacific/Fakaofo	-9.37	-171.23	Tokelau	Tokelau	Tokelau
+TL	Asia/Dili	-8.56	125.57	Timor-Leste	Timor-Leste	Timor Leste
+TM	Asia/Ashgabat	37.95	58.38	Turkmenistan	Turkmenistán	Turkmenistán
+TN	Africa/Tunis	36.82	10.17	Tunisia	Túnez	Tunisia
+TO	Pacific/Tongatapu	-21.14	-175.20	Tonga	Tonga	Tonga
+TR	Europe/Istanbul	39.92	32.85	Türkiye	Turquía	Turquía
+TT	America/Port_of_Spain	10.67	-61.52	Trinidad & Tobago	Trinidad y Tobago	Trinidad e Tobago
+TV	Pacific/Funafuti	-8.52	179.19	Tuvalu	Tuvalu	Tuvalu
+TW	Asia/Taipei	25.05	121.53	Taiwan	Taiwán	Taiwán
+TZ	Africa/Dar_es_Salaam	-6.17	35.74	Tanzania	Tanzania	Tanzania
+UA	Europe/Kyiv	50.45	30.52	Ukraine	Ucrania	Ucraína
+UG	Africa/Kampala	0.32	32.58	Uganda	Uganda	Uganda
+UM	Pacific/Midway	28.22	-177.37	U.S. Outlying Islands	Islas menores alejadas de EE. UU.	Illas Menores Distantes dos Estados Unidos
+US	America/New_York	38.90	-77.04	United States	Estados Unidos	Estados Unidos
+UY	America/Montevideo	-34.90	-56.19	Uruguay	Uruguay	Uruguai
+UZ	Asia/Tashkent	41.26	69.22	Uzbekistan	Uzbekistán	Uzbekistán
+VA	Europe/Vatican	41.90	12.45	Vatican City	Ciudad del Vaticano	Cidade do Vaticano
+VC	America/St_Vincent	13.16	-61.23	St. Vincent & Grenadines	San Vicente y las Granadinas	San Vicente e as Granadinas
+VE	America/Caracas	10.49	-66.88	Venezuela	Venezuela	Venezuela
+VG	America/Tortola	18.43	-64.62	British Virgin Islands	Islas Vírgenes Británicas	Illas Virxes Británicas
+VI	America/St_Thomas	18.34	-64.93	U.S. Virgin Islands	Islas Vírgenes de EE. UU.	Illas Virxes Estadounidenses
+VN	Asia/Bangkok	21.02	105.84	Vietnam	Vietnam	Vietnam
+VU	Pacific/Efate	-17.74	168.31	Vanuatu	Vanuatu	Vanuatu
+WF	Pacific/Wallis	-13.28	-176.17	Wallis & Futuna	Wallis y Futuna	Wallis e Futuna
+WS	Pacific/Apia	-13.83	-171.77	Samoa	Samoa	Samoa
+YE	Asia/Aden	15.35	44.21	Yemen	Yemen	Iemen
+YT	Indian/Mayotte	-12.78	45.23	Mayotte	Mayotte	Mayotte
+ZA	Africa/Johannesburg	-25.74	28.19	South Africa	Sudáfrica	Suráfrica
+ZM	Africa/Lusaka	-15.41	28.29	Zambia	Zambia	Zambia
+ZW	Africa/Harare	-17.83	31.05	Zimbabwe	Zimbabue	Zimbabwe

@@ -1,0 +1,189 @@
+
+# Galician translation of the deizar interface.
+# Every @tr() string in ui/*.slint must have an entry here, and every entry must be used (checked by the
+# i18n test in crates/ui/shared/tests/it/).
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: gl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "+1 day"
+msgstr "+1 día"
+
+msgid "+1 h"
+msgstr "+1 h"
+
+msgid "12-hour clock (2:05 PM)"
+msgstr "Reloxo de 12 horas (2:05 p. m.)"
+
+msgid "15 minutes earlier"
+msgstr "15 minutos antes"
+
+msgid "15 minutes later"
+msgstr "15 minutos despois"
+
+msgid "24-hour clock (14:05)"
+msgstr "Reloxo de 24 horas (14:05)"
+
+msgid "About"
+msgstr "Acerca de"
+
+msgid "Add a country or city"
+msgstr "Engadir un país ou unha cidade"
+
+msgid "Country or city…"
+msgstr "País ou cidade…"
+
+msgid "All versions"
+msgstr "Todas as versións"
+
+msgid "Appearance"
+msgstr "Aspecto"
+
+msgid "Back to now"
+msgstr "Volver a agora"
+
+msgid "Back to the clocks"
+msgstr "Volver aos reloxos"
+
+msgid "Browse…"
+msgstr "Examinar…"
+
+msgid "Browse… ({})"
+msgstr "Examinar… ({})"
+
+msgid "By {}"
+msgstr "Por {}"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Cancel the update"
+msgstr "Cancelar a actualización"
+
+msgid "Check for updates automatically"
+msgstr "Buscar actualizacións automaticamente"
+
+msgid "Check for updates now"
+msgstr "Buscar actualizacións agora"
+
+msgid "Check now"
+msgstr "Buscar agora"
+
+msgid "Checking…"
+msgstr "Buscando…"
+
+msgid "Convert a time"
+msgstr "Converter unha hora"
+
+msgid "Convert from this clock"
+msgstr "Converter desde este reloxo"
+
+msgid "Dark"
+msgstr "Escuro"
+
+msgid "Deizar looks for new versions on GitHub and GitLab once a day and tells you when one is out. It sends nothing about you."
+msgstr "Deizar busca novas versións en GitHub e GitLab unha vez ao día e avísache cando hai unha. Non envía nada sobre ti."
+
+msgid "Every country's hour at a glance: a world clock with a time converter."
+msgstr "A hora de cada país dunha ollada: un reloxo mundial cun conversor de horas."
+
+msgid "Hide"
+msgstr "Ocultar"
+
+msgid "Hide the licence"
+msgstr "Ocultar a licenza"
+
+msgid "Language"
+msgstr "Idioma"
+
+msgid "Light"
+msgstr "Claro"
+
+msgid "Made by Breren"
+msgstr "Feito por Breren"
+
+msgid "Move left"
+msgstr "Mover á esquerda"
+
+msgid "Move right"
+msgstr "Mover á dereita"
+
+msgid "Move to the end"
+msgstr "Mover ao final"
+
+msgid "Move to the start"
+msgstr "Mover ao principio"
+
+msgid "No clocks yet. Search for a country or a city above to add its clock."
+msgstr "Aínda non hai reloxos. Busca un país ou unha cidade enriba para engadir o seu reloxo."
+
+msgid "No country or city by that name"
+msgstr "Ningún país nin cidade con ese nome"
+
+msgid "On the board"
+msgstr "No taboleiro"
+
+msgid "Open the Breren website"
+msgstr "Abrir o sitio web de Breren"
+
+msgid "PayBack License (PBL) 2.0: free for people, not for profit."
+msgstr "PayBack License (PBL) 2.0: gratuíta para as persoas, non con fins lucrativos."
+
+msgid "Picked time"
+msgstr "Hora escollida"
+
+msgid "Place names: GeoNames (CC BY 4.0) and Unicode CLDR. Flags: flag-icons."
+msgstr "Nomes de lugares: GeoNames (CC BY 4.0) e Unicode CLDR. Bandeiras: flag-icons."
+
+msgid "Read the licence"
+msgstr "Ler a licenza"
+
+msgid "Remove"
+msgstr "Quitar"
+
+msgid "Remove the old copy"
+msgstr "Quitar a copia antiga"
+
+msgid "Report a problem"
+msgstr "Informar dun problema"
+
+msgid "Restart now"
+msgstr "Reiniciar agora"
+
+msgid "Settings"
+msgstr "Axustes"
+
+msgid "Skip this version"
+msgstr "Omitir esta versión"
+
+msgid "Source code"
+msgstr "Código fonte"
+
+msgid "Stop skipping {}"
+msgstr "Deixar de omitir {}"
+
+msgid "The language of the app and of the country names."
+msgstr "O idioma da app e dos nomes dos países."
+
+msgid "Third-party licences"
+msgstr "Licenzas de terceiros"
+
+msgid "Update and restart"
+msgstr "Actualizar e reiniciar"
+
+msgid "Updates"
+msgstr "Actualizacións"
+
+msgid "What's new"
+msgstr "Novidades"
+
+msgid "Write to the author"
+msgstr "Escribir ao autor"
+
+msgid "−1 day"
+msgstr "−1 día"
+
+msgid "−1 h"
+msgstr "−1 h"

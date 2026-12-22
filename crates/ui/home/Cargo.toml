@@ -1,0 +1,33 @@
+[package]
+name = "deizar-ui-home"
+version.workspace = true
+edition.workspace = true
+description = "Deizar: the home page wired to the board: the clocks, the minute timer, the search and the converter"
+authors.workspace = true
+license-file.workspace = true
+publish.workspace = true
+autotests = false
+
+[lints]
+workspace = true
+
+[dependencies]
+deizar-board.workspace = true
+deizar-clock.workspace = true
+deizar-config.workspace = true
+deizar-places.workspace = true
+deizar-ui-shared.workspace = true
+deizar-ui-texts.workspace = true
+deizar-ui-workspace.workspace = true
+jiff.workspace = true
+log.workspace = true
+slint.workspace = true
+
+[dev-dependencies]
+deizar-ui-shared = { workspace = true, features = ["test-support"] }
+i-slint-backend-testing.workspace = true
+tempfile.workspace = true
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"

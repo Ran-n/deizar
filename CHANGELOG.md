@@ -1,0 +1,34 @@
+<!--
++ Authors: 	Ran# <ran.hash@proton.me>
++ Created: 	2026/12/22 19:16:51.347958
++ Revised: 	2026/12/23 00:18:20.394568
+-->
+
+# Changelog
+
+All notable changes to Deizar are listed here, newest first. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Each release's section is also the notes of its release page.
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-23
+
+### Added
+
+- Added the board of clocks: one tile per place, with its flag, its time in a 24-hour or 12-hour format, its name, and how far it is from the computer's time
+- Added the day, dawn or dusk, and night tint of each tile, from the sun's height over the place
+- Added a first start that puts the computer's own country first, then the United States, Brazil, the United Kingdom, India, China, Japan and Australia
+- Added search for countries and cities in English, Spanish and Galician, ignoring capitals, accents and punctuation
+- Added moving, removing and converting from a clock through its right-click menu, and removing it with a × on hover
+- Added the time converter, with steps of 15 minutes, 1 hour and 1 day, typed times, and notes for a time that doesn't exist or happens twice in a place
+- Added Light and Dark looks, which follow Windows' setting by default
+- Added a choice of 24-hour or 12-hour clocks
+- Added English, Español and Galego, which follow Windows' language on the first start
+- Added a daily check for a new version on GitHub and GitLab, with a setting to turn it off
+- Added in-app updates: the download is checked against its BLAKE3 checksum and its minisign signature before it is installed, then Deizar restarts into the new version; an installed copy updates through its installer, and a copy installed for all users asks once for administrator rights
+- Added an offer to remove an older copy installed for all users when Deizar is installed for the current user
+- Added the About section, with the version, the author, the company, the licence, the third-party licences and the project's links
+- Added a per-user installer with a Start menu entry, an optional desktop shortcut and an uninstaller, which keeps the settings
+- Added a portable program, one file that installs nothing
+- Added saving of the board, the converter, the look, the clock format, the language, the window's place and size, and the update settings in `settings.toml`
+- Added a log file in `%LOCALAPPDATA%\Breren\deizar\logs`

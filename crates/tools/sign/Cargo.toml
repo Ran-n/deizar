@@ -1,0 +1,30 @@
+[package]
+name = "deizar-sign"
+description = "Signs deizar release files in minisign's format with the release key, and checks them against the keys built into the app"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license-file.workspace = true
+autotests = false
+
+[[bin]]
+name = "deizar-sign"
+path = "src/main.rs"
+
+[dependencies]
+deizar-update.workspace = true
+semver.workspace = true
+rpassword.workspace = true
+zeroize.workspace = true
+
+[dev-dependencies]
+minisign-verify.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"

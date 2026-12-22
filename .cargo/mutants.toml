@@ -1,0 +1,24 @@
+# ------------------------------------------------------------------------------
+#+ Authors: 	Ran# <ran.hash@proton.me>
+#+ Created: 	2026/12/02 09:12:16.190945
+#+ Revised: 	2026/12/22 17:45:12.476687
+# ------------------------------------------------------------------------------
+
+# cargo-mutants settings (cargo install cargo-mutants; run with cargo mutants).
+
+# the profile in Cargo.toml without debug info, for quicker rebuilds per mutant
+profile = "mutants"
+
+# Each mutant is tested by every crate's tests, not only its own crate's: a model crate's code is also
+# checked by the app's tests and the UI crates' tests.
+test_workspace = true
+
+# Not mutation-tested: the Win32 calls (crates/platform/windows, which only the installed program reaches),
+# the app's entry point (crates/app/deizar/src/main.rs, the window and the process around it), and helpers
+# only tests use (the test-support modules and crates/tools/test-forge).
+exclude_globs = [
+    "crates/platform/windows/**",
+    "crates/app/deizar/src/main.rs",
+    "crates/platform/*/src/test_support.rs",
+    "crates/tools/test-forge/**",
+]

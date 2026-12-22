@@ -1,0 +1,57 @@
+import { Theme } from "../theme.slint";
+import { ActionButton, ButtonKind } from "../components/buttons.slint";
+import { Card } from "../components/surfaces.slint";
+import { IconKind } from "../components/icons.slint";
+import { Preferences } from "../preferences.slint";
+
+// Light or dark, and how the clocks write the time.
+// One clock-format choice: 24-hour (`twelve-hour: false`) or 12-hour.
+component ClockChoice inherits ActionButton {
+    in property <bool> twelve-hour;
+    text: self.twelve-hour ? @tr("12-hour clock (2:05 PM)") : @tr("24-hour clock (14:05)");
+    kind: Preferences.twelve-hour == self.twelve-hour ? ButtonKind.primary : ButtonKind.secondary;
+    choice: true;
+    chosen: Preferences.twelve-hour == self.twelve-hour;
+    clicked => { Preferences.choose-twelve-hour(self.twelve-hour); }
+}
+
+export component AppearanceCard inherits Card {
+    // below this the two clock choices sit one per line: side by side, the longest labels (Spanish,
+    // Galician) run past the card at the window's minimum width
+    property <bool> clocks-side-by-side: root.width >= 560px;
+    title: @tr("Appearance");
+    HorizontalLayout {
+        spacing: 8px;
+        alignment: start;
+        ActionButton {
+            text: @tr("Light");
+            icon: IconKind.sun;
+            shows-icon: true;
+            kind: Theme.dark ? ButtonKind.secondary : ButtonKind.primary;
+            choice: true;
+            chosen: !Theme.dark;
+            clicked => { Preferences.choose-theme(false); }
+        }
+        ActionButton {
+            text: @tr("Dark");
+            icon: IconKind.moon;
+            shows-icon: true;
+            kind: Theme.dark ? ButtonKind.primary : ButtonKind.secondary;
+            choice: true;
+            chosen: Theme.dark;
+            clicked => { Preferences.choose-theme(true); }
+        }
+    }
+    if root.clocks-side-by-side: HorizontalLayout {
+        spacing: 8px;
+        alignment: start;
+        ClockChoice { twelve-hour: false; }
+        ClockChoice { twelve-hour: true; }
+    }
+    if !root.clocks-side-by-side: VerticalLayout {
+        spacing: 8px;
+        alignment: start;
+        ClockChoice { twelve-hour: false; }
+        ClockChoice { twelve-hour: true; }
+    }
+}

@@ -1,0 +1,177 @@
+import { AboutSlint, ScrollView } from "std-widgets.slint";
+import { Theme } from "../theme.slint";
+import { ActionButton, ButtonKind } from "../components/buttons.slint";
+import { BrandMark } from "../components/icons.slint";
+import { Card } from "../components/surfaces.slint";
+import { About, AboutLink } from "../about.slint";
+
+// A link in the card: a small ghost button, so it reads as one and takes the keyboard like the others.
+component AboutLinkButton inherits ActionButton {
+    in property <AboutLink> link;
+    kind: ButtonKind.ghost;
+    clicked => { About.open(root.link); }
+}
+
+// Who makes Deizar and which version this is first; the company; the licence, whose fold also holds
+// the third-party licences; the links in one row; Slint's credit, small, last.
+export component AboutCard inherits Card {
+    in-out property <bool> licence-open;
+
+    title: @tr("About");
+    HorizontalLayout {
+        spacing: 12px;
+        alignment: start;
+        BrandMark {
+            width: 44px;
+            height: 44px;
+        }
+        VerticalLayout {
+            alignment: center;
+            spacing: 2px;
+            Text {
+                text: "Deizar";
+                font-size: Theme.text-l;
+                font-weight: 600;
+                color: Theme.text;
+            }
+            Text {
+                text: About.version-line;
+                color: Theme.muted;
+                font-size: Theme.text-s;
+            }
+        }
+    }
+    Text {
+        text: @tr("Every country's hour at a glance: a world clock with a time converter.");
+        color: Theme.text;
+        wrap: word-wrap;
+    }
+    Text {
+        text: @tr("By {}", "Ran# · ran.hash@proton.me");
+        color: Theme.text;
+        wrap: word-wrap;
+    }
+    HorizontalLayout {
+        spacing: 10px;
+        alignment: start;
+        // the original logo, big enough to read its rings (never the simplified mark)
+        Image {
+            width: 48px;
+            height: 48px;
+            source: Theme.dark ? @image-url("../../../../../assets/breren-logo-dark.svg") : @image-url("../../../../../assets/breren-logo.svg");
+            accessible-role: image;
+            accessible-label: "Breren";
+        }
+        Text {
+            text: @tr("Made by Breren");
+            vertical-alignment: center;
+            color: Theme.text;
+        }
+        VerticalLayout {
+            alignment: center;
+            AboutLinkButton {
+                text: "breren.com";
+                spoken-label: @tr("Open the Breren website");
+                link: AboutLink.website;
+            }
+        }
+    }
+    HorizontalLayout {
+        spacing: 8px;
+        alignment: start;
+        Text {
+            text: @tr("PayBack License (PBL) 2.0: free for people, not for profit.");
+            vertical-alignment: center;
+            color: Theme.muted;
+            wrap: word-wrap;
+        }
+        ActionButton {
+            text: root.licence-open ? @tr("Hide the licence") : @tr("Read the licence");
+            kind: ButtonKind.ghost;
+            opens-list: true;
+            clicked => { root.licence-open = !root.licence-open; }
+        }
+    }
+    // the fold: Deizar's licence, then everything it is built from or ships, each readable in place
+    if root.licence-open: Rectangle {
+        height: 260px;
+        border-radius: Theme.radius-s;
+        border-width: 1px;
+        border-color: Theme.line;
+        background: Theme.raised;
+        ScrollView {
+            VerticalLayout {
+                padding: 12px;
+                spacing: 8px;
+                Text {
+                    text: About.licence-text;
+                    font-size: Theme.text-s;
+                    color: Theme.text;
+                    wrap: word-wrap;
+                }
+                Text {
+                    text: @tr("Third-party licences");
+                    font-size: Theme.text-m;
+                    font-weight: 600;
+                    color: Theme.text;
+                }
+                for licence in About.third-party: VerticalLayout {
+                    spacing: 2px;
+                    Text {
+                        text: licence.name;
+                        font-size: Theme.text-s;
+                        font-weight: 600;
+                        color: Theme.text;
+                        wrap: word-wrap;
+                    }
+                    Text {
+                        text: licence.text;
+                        font-size: 12px;
+                        color: Theme.muted;
+                        wrap: word-wrap;
+                    }
+                }
+            }
+        }
+    }
+    // one link per line: in a row, the Spanish labels ran past the card at the minimum width
+    VerticalLayout {
+        spacing: 0px;
+        alignment: start;
+        AboutLinkButton {
+            text: @tr("Source code");
+            link: AboutLink.source;
+        }
+        AboutLinkButton {
+            text: @tr("All versions");
+            link: AboutLink.releases;
+        }
+        AboutLinkButton {
+            text: @tr("What's new");
+            link: AboutLink.changelog;
+        }
+        AboutLinkButton {
+            text: @tr("Report a problem");
+            link: AboutLink.issues;
+        }
+        AboutLinkButton {
+            text: @tr("Write to the author");
+            link: AboutLink.contact;
+        }
+    }
+    HorizontalLayout {
+        alignment: start;
+        spacing: 10px;
+        // Slint's royalty-free licence asks for this in an About screen
+        AboutSlint {
+            max-width: 180px;
+        }
+        Text {
+            text: @tr("Place names: GeoNames (CC BY 4.0) and Unicode CLDR. Flags: flag-icons.");
+            vertical-alignment: center;
+            font-size: 10px;
+            color: Theme.faint;
+            wrap: word-wrap;
+        }
+    }
+}

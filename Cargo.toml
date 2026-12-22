@@ -1,0 +1,125 @@
+# The workspace: one crate per part of the app, grouped by layer under crates/<layer>/<name> (the
+# Rust + Slint skeleton, docs/design-decisions.md D1). `cargo run` and `cargo test` act on the app crate
+# unless told otherwise.
+[workspace]
+members = ["crates/*/*"]
+default-members = ["crates/app/deizar"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+authors = ["Ran# <ran.hash@proton.me>"]
+license-file = "LICENSE"
+publish = false
+
+# The clean-code limits as lints for every crate (each has `[lints] workspace = true`; the numbers are in
+# clippy.toml); CI fails on any warning. An exception is #[expect(clippy::<lint>, reason = "...")]
+# beside the code; a bare #[allow] fails.
+[workspace.lints.clippy]
+too_many_lines = "warn"
+too_many_arguments = "warn"
+excessive_nesting = "warn"
+cognitive_complexity = "warn"
+fn_params_excessive_bools = "warn"
+struct_excessive_bools = "warn"
+mod_module_files = "warn"
+allow_attributes = "deny"
+allow_attributes_without_reason = "deny"
+
+# Every crate's dependencies, at one version; a crate names the ones it uses with `<name>.workspace = true`.
+[workspace.dependencies]
+# the workspace's own crates
+deizar-about = { path = "crates/model/about" }
+deizar-board = { path = "crates/model/board" }
+deizar-clock = { path = "crates/model/clock" }
+deizar-config = { path = "crates/platform/config" }
+deizar-desktop = { path = "crates/platform/desktop" }
+deizar-error = { path = "crates/platform/error" }
+deizar-logging = { path = "crates/platform/logging" }
+deizar-network = { path = "crates/platform/network" }
+deizar-places = { path = "crates/model/places" }
+deizar-sign = { path = "crates/tools/sign" }
+deizar-test-forge = { path = "crates/tools/test-forge" }
+deizar-storage = { path = "crates/platform/storage" }
+deizar-ui-about = { path = "crates/ui/about" }
+deizar-ui-home = { path = "crates/ui/home" }
+deizar-ui-settings = { path = "crates/ui/settings" }
+deizar-ui-shared = { path = "crates/ui/shared" }
+deizar-ui-texts = { path = "crates/ui/texts" }
+deizar-ui-update = { path = "crates/ui/update" }
+deizar-ui-workspace = { path = "crates/ui/workspace" }
+deizar-update = { path = "crates/model/update" }
+deizar-windows = { path = "crates/platform/windows" }
+# release signatures (model/update signature/): BLAKE3 file hashes and key IDs, BLAKE2b-512 (what
+# minisign's prehashed mode signs), Ed25519 keys; base64 for minisign's lines
+base64 = "0.23"
+blake2 = "0.11"
+blake3 = "1.8"
+dirs = "7"
+ed25519-dalek = "3.0.0"
+# random bytes for a new release key (deizar-sign keygen)
+getrandom = "0.4"
+# every date, time and time zone the app handles, with the zone database bundled into the exe on
+# Windows (jiff's tzdb-bundle-platform); `logging` puts a failed look-up of the computer's zone in the log
+jiff = { version = "1.1.1", features = ["serde", "logging"] }
+log = { version = "0.4", features = ["std"] }
+# the hidden prompt deizar-sign reads a pasted release key at
+rpassword = "7.5"
+# puts a downloaded update in place of the running exe (model/update install)
+self-replace = "1.5"
+# reads the version of the latest release (model/update)
+semver = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# `unstable-winit-030` reaches the native window (its title bar follows the app's look); its API may change
+# in any Slint minor release, so Slint is held to 1.18.x
+slint = { version = "~1.18", features = ["unstable-winit-030"] }
+sys-locale = "0.3"
+# the temporary file an update downloads into, deleted unless it verifies (model/update download)
+tempfile = "3"
+thiserror = "2"
+# the updater's log lines (model/update and the crates under it); with `log`, they reach the app's log file
+# through the `log` facade, since the app sets no tracing subscriber
+tracing = { version = "0.1", features = ["log"] }
+toml = "1"
+# folds accents away so "sao paulo" finds São Paulo (model/places search)
+unicode-normalization = "0.1"
+# the installed-app record in the registry (platform/desktop)
+winreg = "0.55"
+# asks GitHub and GitLab for the latest release and downloads updates
+ureq = "3"
+zeroize = "1"
+slint-build = "1.18"
+# embeds assets/logo.ico in the exe, for Explorer, the Start menu and the uninstall entry
+winresource = "0.1"
+# Slint's headless backend for the UI tests; pinned to the exact Slint version it belongs to.
+i-slint-backend-testing = "=1.18.1"
+# the desktop test driver moves the mock clock on; internal API, so pinned the same way
+i-slint-core = "=1.18.1"
+# renders assets/logo.svg into the .ico and the PNG (crates/tools/logo) and checks them
+ico = "0.6"
+png = "0.18"
+# an independent minisign implementation: the contract test checks what deizar-sign writes with it
+minisign-verify = "0.3"
+proptest = "1"
+# the same version Slint renders SVGs with, so it isn't compiled twice
+resvg = "0.48"
+# Win32 calls; each use lists the features it needs
+windows-sys = "0.61"
+
+# Dependencies without debug info: far less to write per build (Slint is large), so builds and test runs
+# are quicker. The app's own code keeps full debug info.
+[profile.dev.package."*"]
+debug = false
+
+# What cargo-mutants builds with (.cargo/mutants.toml): no debug info anywhere, so each mutant's
+# rebuild and link is as quick as it gets. Its own target folder; normal builds are untouched.
+[profile.mutants]
+inherits = "test"
+debug = "none"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

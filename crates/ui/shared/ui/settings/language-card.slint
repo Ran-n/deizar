@@ -1,0 +1,23 @@
+import { ActionButton, ButtonKind } from "../components/buttons.slint";
+import { Card } from "../components/surfaces.slint";
+import { Preferences } from "../preferences.slint";
+
+// The interface language: one button per language, by its own name and with its flag.
+export component LanguageCard inherits Card {
+    in property <string> language-code;
+
+    title: @tr("Language");
+    description: @tr("The language of the app and of the country names.");
+    HorizontalLayout {
+        spacing: 8px;
+        alignment: start;
+        for language in Preferences.languages: ActionButton {
+            text: language.name;
+            leading-image: language.flag;
+            kind: root.language-code == language.code ? ButtonKind.primary : ButtonKind.secondary;
+            choice: true;
+            chosen: root.language-code == language.code;
+            clicked => { Preferences.choose-language(language.code); }
+        }
+    }
+}

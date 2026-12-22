@@ -1,0 +1,19 @@
+// The choices on the Settings page that the Rust side keeps (deizar-ui-settings answers them), and the
+// languages the app speaks, each by its own name.
+
+export struct LanguageOption {
+    // the folder name under lang/, which choose-language is given
+    code: string,
+    // the language's own name ("Galego"), never translated
+    name: string,
+    flag: image,
+}
+
+export global Preferences {
+    in property <[LanguageOption]> languages;
+    // the clocks show 2:05 PM instead of 14:05
+    in property <bool> twelve-hour;
+    callback choose-theme(bool);
+    callback choose-twelve-hour(bool);
+    callback choose-language(string);
+}

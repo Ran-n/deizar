@@ -1,0 +1,28 @@
+// Settings › About: what the links lead to and the licence texts. The addresses and the texts live on
+// the Rust side (deizar-about), in one place, so the card only says which link was clicked.
+
+export enum AboutLink {
+    // breren.com, the publisher's site
+    website,
+    source,
+    releases,
+    changelog,
+    // where to report a problem
+    issues,
+    // a mail to the author
+    contact,
+}
+
+// One licence of something Deizar is built from or ships (a library, the place data, the flags).
+export struct ThirdPartyLicence {
+    name: string,
+    text: string,
+}
+
+export global About {
+    // "Version 0.1.0 · windows-x86_64", or that it was built from source
+    in property <string> version-line;
+    in property <string> licence-text;
+    in property <[ThirdPartyLicence]> third-party;
+    callback open(AboutLink);
+}

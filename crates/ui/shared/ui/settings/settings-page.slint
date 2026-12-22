@@ -1,0 +1,52 @@
+import { ScrollView } from "std-widgets.slint";
+import { Theme } from "../theme.slint";
+import { IconActionButton } from "../components/buttons.slint";
+import { IconKind } from "../components/icons.slint";
+import { AboutCard } from "about-card.slint";
+import { AppearanceCard } from "appearance-card.slint";
+import { LanguageCard } from "language-card.slint";
+import { UpdatesCard } from "updates-card.slint";
+
+// Settings: the look and the clock format, the language, updates, and About, one column of cards.
+export component SettingsPage inherits Rectangle {
+    in property <string> language-code;
+    callback back();
+
+    background: Theme.canvas;
+    ScrollView {
+        VerticalLayout {
+            padding: 24px;
+            padding-top: 16px;
+            spacing: 14px;
+            alignment: start;
+            HorizontalLayout {
+                spacing: 10px;
+                alignment: start;
+                IconActionButton {
+                    icon: IconKind.chevron-left;
+                    label: @tr("Back to the clocks");
+                    clicked => { root.back(); }
+                }
+                Text {
+                    text: @tr("Settings");
+                    font-size: Theme.text-xl;
+                    font-weight: 600;
+                    color: Theme.text;
+                    vertical-alignment: center;
+                }
+            }
+            HorizontalLayout {
+                alignment: start;
+                VerticalLayout {
+                    width: min(640px, root.width - 48px);
+                    spacing: 14px;
+                    AppearanceCard { }
+                    LanguageCard { language-code: root.language-code; }
+                    UpdatesCard { }
+                    // last: who makes the app, its licence, and where to read more
+                    AboutCard { }
+                }
+            }
+        }
+    }
+}

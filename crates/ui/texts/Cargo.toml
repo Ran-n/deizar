@@ -1,0 +1,27 @@
+[package]
+name = "deizar-ui-texts"
+version.workspace = true
+edition.workspace = true
+description = "Deizar: every text the Rust side shows, in English, Spanish and Galician"
+authors.workspace = true
+license-file.workspace = true
+publish.workspace = true
+autotests = false
+
+[lints]
+workspace = true
+
+[dependencies]
+deizar-clock.workspace = true
+deizar-config.workspace = true
+deizar-error.workspace = true
+deizar-network.workspace = true
+deizar-update.workspace = true
+jiff.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"

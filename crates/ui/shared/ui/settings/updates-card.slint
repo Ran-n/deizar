@@ -1,0 +1,64 @@
+import { Theme } from "../theme.slint";
+import { ActionButton, ButtonKind, Toggle } from "../components/buttons.slint";
+import { Card } from "../components/surfaces.slint";
+import { Update } from "../update.slint";
+
+// The running version, what the last check found, checking by itself or now, and installing.
+// A build from source shows only its version and how to update it.
+export component UpdatesCard inherits Card {
+    title: @tr("Updates");
+    description: Update.source-build
+        ? ""
+        : @tr("Deizar looks for new versions on GitHub and GitLab once a day and tells you when one is out. It sends nothing about you.");
+    Text {
+        text: Update.version-line;
+        color: Theme.text;
+        wrap: word-wrap;
+    }
+    Text {
+        text: Update.status-line;
+        color: Theme.muted;
+        wrap: word-wrap;
+    }
+    if !Update.source-build: HorizontalLayout {
+        spacing: 10px;
+        alignment: start;
+        Toggle {
+            checked: Update.automatic;
+            label: @tr("Check for updates automatically");
+            toggled(on) => { Update.set-automatic(on); }
+        }
+        // the toggle itself carries these words for a screen reader, which would hear them twice
+        Text {
+            text: @tr("Check for updates automatically");
+            vertical-alignment: center;
+            color: Theme.text;
+            accessible-role: none;
+        }
+    }
+    // a second row where a language's words are too long for one
+    if !Update.source-build: FlexboxLayout {
+        spacing: 8px;
+        ActionButton {
+            text: Update.checking ? @tr("Checking…") : @tr("Check now");
+            spoken-label: Update.checking ? @tr("Checking…") : @tr("Check for updates now");
+            enabled: !Update.checking && !Update.downloading;
+            clicked => { Update.check-now(); }
+        }
+        if Update.available && !Update.downloading: ActionButton {
+            text: @tr("Update and restart");
+            kind: ButtonKind.primary;
+            clicked => { Update.install(); }
+        }
+        if Update.cancellable: ActionButton {
+            text: @tr("Cancel");
+            spoken-label: @tr("Cancel the update");
+            clicked => { Update.cancel(); }
+        }
+        if Update.skipped != "": ActionButton {
+            text: @tr("Stop skipping {}", Update.skipped);
+            kind: ButtonKind.ghost;
+            clicked => { Update.stop-skipping(); }
+        }
+    }
+}

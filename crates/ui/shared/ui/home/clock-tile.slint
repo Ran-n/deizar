@@ -1,0 +1,160 @@
+// One clock on the board: the flag and the hour, the place under them, tinted by the sky over it.
+// Small on purpose, so many fit on the screen side by side. Right-click for its menu (move, convert
+// from it, remove); the × on hover removes it too.
+
+import { Theme } from "../theme.slint";
+import { Icon, IconKind } from "../components/icons.slint";
+import { FocusRing } from "../components/focus.slint";
+import { ClockTile, Sky } from "../board.slint";
+
+export component ClockTileView inherits Rectangle {
+    in property <ClockTile> tile;
+    in property <int> index;
+    in property <int> count;
+    // the converter is open, so a click makes this the clock the picked time is read on
+    in property <bool> converting;
+    callback remove();
+    callback move-to(int);
+    callback convert-from();
+
+    border-radius: Theme.radius-s;
+    background: root.tile.sky == Sky.day ? Theme.day : root.tile.sky == Sky.twilight ? Theme.twilight : Theme.night;
+    border-width: root.tile.reference ? 2px : 1px;
+    border-color: root.tile.reference ? Theme.accent : touch.has-hover ? Theme.line-strong : Theme.line;
+    accessible-role: button;
+    accessible-label: root.tile.label + ", " + root.tile.time + " " + root.tile.suffix + ", " + root.tile.detail + ", " + root.tile.sky-text;
+    accessible-action-default => { root.convert-from(); }
+
+    touch := TouchArea {
+        mouse-cursor: root.converting ? MouseCursor.pointer : MouseCursor.default;
+        clicked => {
+            if (root.converting) {
+                root.convert-from();
+            }
+        }
+    }
+    ContextMenuArea {
+        Menu {
+            MenuItem {
+                title: @tr("Convert from this clock");
+                activated => { root.convert-from(); }
+            }
+            MenuItem {
+                title: @tr("Move to the start");
+                enabled: root.index > 0;
+                activated => { root.move-to(0); }
+            }
+            MenuItem {
+                title: @tr("Move left");
+                enabled: root.index > 0;
+                activated => { root.move-to(root.index - 1); }
+            }
+            MenuItem {
+                title: @tr("Move right");
+                enabled: root.index < root.count - 1;
+                activated => { root.move-to(root.index + 1); }
+            }
+            MenuItem {
+                title: @tr("Move to the end");
+                enabled: root.index < root.count - 1;
+                activated => { root.move-to(root.count - 1); }
+            }
+            MenuSeparator { }
+            MenuItem {
+                title: @tr("Remove");
+                activated => { root.remove(); }
+            }
+        }
+    }
+
+    HorizontalLayout {
+        padding-left: 8px;
+        padding-right: 6px;
+        spacing: 8px;
+        alignment: start;
+        Rectangle {
+            width: 36px;
+            height: 27px;
+            y: (parent.height - self.height) / 2;
+            border-radius: 3px;
+            border-width: 1px;
+            border-color: Theme.line;
+            clip: true;
+            Image {
+                width: parent.width;
+                height: parent.height;
+                source: root.tile.flag;
+                image-fit: fill;
+                accessible-role: none;
+            }
+        }
+        VerticalLayout {
+            horizontal-stretch: 1;
+            alignment: center;
+            spacing: 0px;
+            HorizontalLayout {
+                spacing: 3px;
+                alignment: start;
+                Text {
+                    text: root.tile.time;
+                    font-size: 22px;
+                    font-weight: 600;
+                    color: Theme.text;
+                    vertical-alignment: bottom;
+                }
+                if root.tile.suffix != "": Text {
+                    text: root.tile.suffix;
+                    font-size: 11px;
+                    font-weight: 600;
+                    color: Theme.muted;
+                    vertical-alignment: bottom;
+                }
+            }
+            // the name and the offset each get the whole width, on their own lines: side by side they
+            // cut the name ("United St...") whenever the offset is long
+            Text {
+                text: root.tile.label;
+                font-size: 12px;
+                color: Theme.muted;
+                overflow: elide;
+            }
+            Text {
+                text: root.tile.detail;
+                font-size: 11px;
+                color: Theme.faint;
+                overflow: elide;
+            }
+        }
+    }
+    // the sky's icon in the corner, the × in its place while the pointer is over the clock
+    Icon {
+        x: parent.width - self.width - 5px;
+        y: 5px;
+        width: 14px;
+        height: 14px;
+        visible: !touch.has-hover && !close.has-hover;
+        kind: root.tile.sky == Sky.day ? IconKind.sun : root.tile.sky == Sky.twilight ? IconKind.twilight : IconKind.moon;
+        color: root.tile.sky == Sky.day ? Theme.sun : root.tile.sky == Sky.twilight ? Theme.dusk : Theme.moon;
+    }
+    close := TouchArea {
+        x: parent.width - self.width - 2px;
+        y: 2px;
+        width: 20px;
+        height: 20px;
+        visible: touch.has-hover || self.has-hover;
+        mouse-cursor: MouseCursor.pointer;
+        clicked => { root.remove(); }
+        Rectangle {
+            border-radius: 4px;
+            background: close.has-hover ? Theme.fail-soft : transparent;
+            Icon {
+                width: 12px;
+                height: 12px;
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - self.height) / 2;
+                kind: IconKind.close;
+                color: close.has-hover ? Theme.fail : Theme.faint;
+            }
+        }
+    }
+}

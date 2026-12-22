@@ -1,0 +1,22 @@
+[package]
+name = "deizar-clock"
+version.workspace = true
+edition.workspace = true
+description = "Deizar: the time at a place, whether the sun is up there, and the time converter's rules"
+authors.workspace = true
+license-file.workspace = true
+publish.workspace = true
+autotests = false
+
+[lints]
+workspace = true
+
+[dependencies]
+jiff.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"

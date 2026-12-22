@@ -1,0 +1,77 @@
+// The home page: the search to add a place, the converter's button and bar, and the board itself,
+// the clocks packed in as many columns as the window has room for.
+
+import { ScrollView } from "std-widgets.slint";
+import { Theme } from "../theme.slint";
+import { ActionButton, ButtonKind, IconActionButton } from "../components/buttons.slint";
+import { IconKind } from "../components/icons.slint";
+import { Board } from "../board.slint";
+import { ClockTileView } from "clock-tile.slint";
+import { ConverterBar } from "converter-bar.slint";
+import { SearchBox } from "search-box.slint";
+
+export component HomePage inherits Rectangle {
+    callback open-settings();
+
+    // the board's packing: tiles at least this wide, this close together
+    property <length> pad: 12px;
+    property <length> gap: 6px;
+    property <length> min-tile: 172px;
+    // three lines (the time, the place, its offset) need 60 px; 58 clipped the offset's descenders
+    property <length> tile-height: 62px;
+    property <int> columns: max(1, floor((board.visible-width - 2 * root.pad + root.gap) / (root.min-tile + root.gap)));
+    property <length> tile-width: (board.visible-width - 2 * root.pad - (root.columns - 1) * root.gap) / root.columns;
+    property <int> rows: ceil(Board.tiles.length / root.columns);
+
+    background: Theme.canvas;
+
+    VerticalLayout {
+        padding: root.pad;
+        padding-bottom: 0px;
+        spacing: 10px;
+        header := HorizontalLayout {
+            spacing: 8px;
+            z: 10;
+            search := SearchBox { horizontal-stretch: 1; }
+            if !Board.converting: ActionButton {
+                text: @tr("Convert a time");
+                shows-icon: true;
+                icon: IconKind.clock;
+                enabled: Board.tiles.length > 0;
+                clicked => { Board.convert-from(0); }
+            }
+            IconActionButton {
+                icon: IconKind.gear;
+                label: @tr("Settings");
+                clicked => { root.open-settings(); }
+            }
+        }
+        if Board.converting: ConverterBar { }
+        board := ScrollView {
+            vertical-stretch: 1;
+            content-height: max(self.visible-height, root.rows * (root.tile-height + root.gap) + root.pad);
+            content-width: self.visible-width;
+            for tile[index] in Board.tiles: ClockTileView {
+                x: mod(index, root.columns) * (root.tile-width + root.gap);
+                y: floor(index / root.columns) * (root.tile-height + root.gap);
+                width: root.tile-width;
+                height: root.tile-height;
+                tile: tile;
+                index: index;
+                count: Board.tiles.length;
+                converting: Board.converting;
+                remove => { Board.remove(index); }
+                move-to(target) => { Board.move(index, target); }
+                convert-from => { Board.convert-from(index); }
+            }
+            if Board.tiles.length == 0: Text {
+                y: 40px;
+                width: board.visible-width;
+                horizontal-alignment: center;
+                text: @tr("No clocks yet. Search for a country or a city above to add its clock.");
+                color: Theme.faint;
+                wrap: word-wrap;
+            }
+        }
+    }
+}

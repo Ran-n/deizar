@@ -1,0 +1,11 @@
+# ------------------------------------------------------------------------------
+#+ Authors: 	Ran# <ran.hash@proton.me>
+#+ Created: 	2026/12/23 00:56:58.450935
+#+ Revised: 	2026/12/23 00:56:58.450935
+# ------------------------------------------------------------------------------
+
+# The two PUBLIC release keys, in hex: published on purpose, so anyone can check a download.
+README.md:generic-api-key:103
+README.md:generic-api-key:104
+crates/model/update/src/signature/keys.rs:generic-api-key:18
+crates/model/update/src/signature/keys.rs:generic-api-key:20

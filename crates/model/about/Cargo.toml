@@ -1,0 +1,19 @@
+[package]
+name = "deizar-about"
+version.workspace = true
+edition.workspace = true
+description = "Deizar: who makes it, where its links lead, and the licence texts it ships"
+authors.workspace = true
+license-file.workspace = true
+publish.workspace = true
+autotests = false
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"

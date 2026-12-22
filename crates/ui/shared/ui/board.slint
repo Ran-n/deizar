@@ -1,0 +1,63 @@
+// The board's data and actions, set and answered by the home feature (deizar-ui-home), so they reach
+// the Rust side without passing each callback through AppWindow and the home page.
+
+// the sky over a clock's place
+export enum Sky { day, twilight, night }
+
+// One clock on the board, as the screen shows it; every text is already in the interface language.
+export struct ClockTile {
+    flag: image,
+    // "14:05", or "2:05" with suffix "PM"
+    time: string,
+    suffix: string,
+    // the country or the city
+    label: string,
+    // how far it is from the computer's time and whether its date differs: "+5:45 · tomorrow"
+    detail: string,
+    sky: Sky,
+    // the sky in words, for screen readers and the tooltip
+    sky-text: string,
+    // the converter reads the picked time on this clock
+    reference: bool,
+}
+
+// One place the search found.
+export struct SearchResult {
+    flag: image,
+    // the city or the country
+    title: string,
+    // "Country" for a country; the city's country (and zone city when it differs) for a city
+    detail: string,
+    // already on the board
+    added: bool,
+}
+
+export global Board {
+    in property <[ClockTile]> tiles;
+    in property <[SearchResult]> results;
+    // the search field's text; its changes ask for results
+    in-out property <string> query;
+    // the converter is open: every clock shows the time picked on the reference clock
+    in property <bool> converting;
+    in property <image> converter-flag;
+    in property <string> converter-place;
+    in property <string> converter-time;
+    in property <string> converter-date;
+    // what is special about the picked time there (it doesn't exist, or happens twice); empty otherwise
+    in property <string> converter-note;
+    // why a typed time was refused; empty when it was taken
+    in property <string> converter-error;
+
+    callback search(string);
+    // adds the result at this index and clears the search
+    callback add(int);
+    callback remove(int);
+    callback move(int, int);
+    // opens the converter on this clock at its current time, or moves it to this clock
+    callback convert-from(int);
+    callback close-converter();
+    // moves the picked time by this many minutes
+    callback shift(int);
+    // a time typed in the converter ("9:30", "21:05", "9:30 pm")
+    callback set-time(string);
+}

@@ -1,0 +1,96 @@
+// The time converter's bar, over the board while it is open: the clock the picked time is read on,
+// the picked time (typed, or moved in steps of 15 minutes, an hour or a day), and a note when that time
+// doesn't exist there or happens twice. "Back to now" closes it.
+
+import { Theme } from "../theme.slint";
+import { ActionButton, ButtonKind } from "../components/buttons.slint";
+import { Board } from "../board.slint";
+
+component StepButton inherits ActionButton {
+    in property <int> minutes;
+    clicked => { Board.shift(self.minutes); }
+}
+
+export component ConverterBar inherits Rectangle {
+    // the field keeps what was typed until the board has a new picked time, then shows that
+    property <string> picked: Board.converter-time;
+    changed picked => { time.text = self.picked; }
+
+    border-radius: Theme.radius-m;
+    background: Theme.accent-soft;
+    border-width: 1px;
+    border-color: Theme.accent;
+    height: content.preferred-height;
+
+    content := VerticalLayout {
+        padding: 10px;
+        spacing: 6px;
+        HorizontalLayout {
+            spacing: 8px;
+            Image {
+                y: (parent.height - self.height) / 2;
+                width: 28px;
+                height: 21px;
+                source: Board.converter-flag;
+                image-fit: fill;
+            }
+            Text {
+                vertical-alignment: center;
+                text: Board.converter-place;
+                font-weight: 600;
+                color: Theme.text;
+                overflow: elide;
+            }
+            StepButton { text: @tr("−1 day"); minutes: -1440; }
+            StepButton { text: @tr("−1 h"); minutes: -60; }
+            StepButton { text: "−15"; spoken-label: @tr("15 minutes earlier"); minutes: -15; }
+            Rectangle {
+                width: 86px;
+                border-radius: Theme.radius-s;
+                border-width: 1px;
+                border-color: time.has-focus ? Theme.accent : Theme.line-strong;
+                background: Theme.surface;
+                time := TextInput {
+                    width: 100%;
+                    height: 100%;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                    single-line: true;
+                    font-size: 18px;
+                    font-weight: 600;
+                    color: Theme.text;
+                    text: Board.converter-time;
+                    accessible-role: text-input;
+                    accessible-label: @tr("Picked time");
+                    accepted => { Board.set-time(self.text); }
+                    changed has-focus => {
+                        if (!self.has-focus && self.text != Board.converter-time) {
+                            Board.set-time(self.text);
+                        }
+                    }
+                }
+            }
+            StepButton { text: "+15"; spoken-label: @tr("15 minutes later"); minutes: 15; }
+            StepButton { text: @tr("+1 h"); minutes: 60; }
+            StepButton { text: @tr("+1 day"); minutes: 1440; }
+            Text {
+                horizontal-stretch: 1;
+                vertical-alignment: center;
+                text: Board.converter-date;
+                color: Theme.muted;
+                overflow: elide;
+            }
+            ActionButton {
+                text: @tr("Back to now");
+                kind: ButtonKind.primary;
+                clicked => { Board.close-converter(); }
+            }
+        }
+        if Board.converter-note != "" || Board.converter-error != "": Text {
+            text: Board.converter-error != "" ? Board.converter-error : Board.converter-note;
+            color: Board.converter-error != "" ? Theme.fail : Theme.warn;
+            font-size: Theme.text-s;
+            wrap: word-wrap;
+        }
+    }
+}
