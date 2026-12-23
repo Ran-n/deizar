@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:16:49.374741
-+ Revised: 	2026/12/22 19:16:49.374741
++ Revised: 	2026/12/23 02:24:26.998531
 -->
 
 <div align="center">
@@ -93,15 +93,15 @@ b3sum --check deizar-X.Y.Z-windows-x86_64-setup.exe.b3
 Check the signature with [minisign](https://jedisct1.github.io/minisign/), using either of the two release public keys:
 
 ```bat
-minisign -Vm deizar-X.Y.Z-windows-x86_64-setup.exe -P RWSoNJtWzCkvXSBWKW5xgj59vUDDKMaUe5flX9nQiqNhQW8B/0GelIxe
 minisign -Vm deizar-X.Y.Z-windows-x86_64-setup.exe -P RWRqn4FOeuq6JwEhLzbJQVb9J2EI2GwY4BQekCIjUmZg4hDOr0apHDVT
+minisign -Vm deizar-X.Y.Z-windows-x86_64-setup.exe -P RWSoNJtWzCkvXSBWKW5xgj59vUDDKMaUe5flX9nQiqNhQW8B/0GelIxe
 ```
 
 The first key is the signing key, which signs every release; the second is the backup key. The same keys in hex, as
 Deizar has them built in:
 
-- signing key: `2056296e71823e7dbd40c328c6947b97e55fd9d08aa361416f01ff419e948c5e`
-- backup key: `01212f36c94156fd276108d86c18e0141e902223526660e210ceaf46a91c3553`
+- signing key: `01212f36c94156fd276108d86c18e0141e902223526660e210ceaf46a91c3553`
+- backup key: `2056296e71823e7dbd40c328c6947b97e55fd9d08aa361416f01ff419e948c5e`
 
 Each release was also built by GitHub's build workflow, which is recorded as an attestation. With the GitHub CLI:
 

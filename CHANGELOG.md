@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:16:51.347958
-+ Revised: 	2026/12/23 00:18:20.394568
++ Revised: 	2026/12/23 02:24:27.156061
 -->
 
 # Changelog
@@ -10,6 +10,10 @@ All notable changes to Deizar are listed here, newest first. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Each release's section is also the notes of its release page.
 
 ## [Unreleased]
+
+### Fixed
+
+- Fixed the two release keys being listed the wrong way round: the README and the app called the signing key the backup key; both were accepted, so downloads and updates of 0.1.0 are not affected
 
 ## [0.1.0] - 2026-12-23
 

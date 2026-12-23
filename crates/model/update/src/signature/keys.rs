@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/09 17:10:25.910585
-+ Revised: 	2026/12/22 17:31:33.597739
++ Revised: 	2026/12/23 02:24:27.279130
 */
 
 //! Release keys: the public keys built into the app and the secret key only the signing tool holds.
@@ -15,10 +15,10 @@ use crate::debug;
 
 /// The public release keys (hex), signing key first, backup second. A signature by either counts.
 pub const RELEASE_KEYS: [&str; 2] = [
-    // Signing key: RWSoNJtWzCkvXSBWKW5xgj59vUDDKMaUe5flX9nQiqNhQW8B/0GelIxe
-    "2056296e71823e7dbd40c328c6947b97e55fd9d08aa361416f01ff419e948c5e",
-    // Backup key: RWRqn4FOeuq6JwEhLzbJQVb9J2EI2GwY4BQekCIjUmZg4hDOr0apHDVT
+    // Signing key: RWRqn4FOeuq6JwEhLzbJQVb9J2EI2GwY4BQekCIjUmZg4hDOr0apHDVT
     "01212f36c94156fd276108d86c18e0141e902223526660e210ceaf46a91c3553",
+    // Backup key: RWSoNJtWzCkvXSBWKW5xgj59vUDDKMaUe5flX9nQiqNhQW8B/0GelIxe
+    "2056296e71823e7dbd40c328c6947b97e55fd9d08aa361416f01ff419e948c5e",
 ];
 
 /// The 8-byte ID minisign puts in front of keys and signatures: the start of the key's BLAKE3 hash.
