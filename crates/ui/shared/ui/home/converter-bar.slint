@@ -1,6 +1,7 @@
 // The time converter's bar, over the board while it is open: the clock the picked time is read on,
 // the picked time (typed, or moved in steps of 15 minutes, an hour or a day), and a note when that time
-// doesn't exist there or happens twice. "Back to now" closes it.
+// doesn't exist there or happens twice. "Back to now" closes it. One row when the window has room for
+// it, else three.
 
 import { Theme } from "../theme.slint";
 import { ActionButton, ButtonKind } from "../components/buttons.slint";
@@ -11,10 +12,79 @@ component StepButton inherits ActionButton {
     clicked => { Board.shift(self.minutes); }
 }
 
-export component ConverterBar inherits Rectangle {
+component EarlierDay inherits StepButton { text: @tr("−1 day"); minutes: -1440; }
+component EarlierHour inherits StepButton { text: @tr("−1 h"); minutes: -60; }
+component EarlierQuarter inherits StepButton { text: "−15"; spoken-label: @tr("15 minutes earlier"); minutes: -15; }
+component LaterQuarter inherits StepButton { text: "+15"; spoken-label: @tr("15 minutes later"); minutes: 15; }
+component LaterHour inherits StepButton { text: @tr("+1 h"); minutes: 60; }
+component LaterDay inherits StepButton { text: @tr("+1 day"); minutes: 1440; }
+
+component BackToNow inherits ActionButton {
+    text: @tr("Back to now");
+    kind: ButtonKind.primary;
+    clicked => { Board.close-converter(); }
+}
+
+component PlaceFlag inherits VerticalLayout {
+    alignment: center;
+    Image {
+        width: 28px;
+        height: 21px;
+        source: Board.converter-flag;
+        image-fit: fill;
+    }
+}
+
+component PlaceName inherits Text {
+    vertical-alignment: center;
+    text: Board.converter-place;
+    font-weight: 600;
+    color: Theme.text;
+    overflow: elide;
+}
+
+component PickedDate inherits Text {
+    vertical-alignment: center;
+    text: Board.converter-date;
+    color: Theme.muted;
+    overflow: elide;
+}
+
+component TimeField inherits Rectangle {
     // the field keeps what was typed until the board has a new picked time, then shows that
     property <string> picked: Board.converter-time;
     changed picked => { time.text = self.picked; }
+
+    width: 86px;
+    height: Theme.control-height;
+    border-radius: Theme.radius-s;
+    border-width: 1px;
+    border-color: time.has-focus ? Theme.accent : Theme.line-strong;
+    background: Theme.surface;
+    time := TextInput {
+        width: 100%;
+        height: 100%;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+        single-line: true;
+        font-size: 18px;
+        font-weight: 600;
+        color: Theme.text;
+        text: Board.converter-time;
+        accessible-role: text-input;
+        accessible-label: @tr("Picked time");
+        accepted => { Board.set-time(self.text); }
+        changed has-focus => {
+            if (!self.has-focus && self.text != Board.converter-time) {
+                Board.set-time(self.text);
+            }
+        }
+    }
+}
+
+export component ConverterBar inherits Rectangle {
+    // whether the page has room for everything on one row
+    in property <bool> one-row;
 
     border-radius: Theme.radius-m;
     background: Theme.accent-soft;
@@ -23,68 +93,52 @@ export component ConverterBar inherits Rectangle {
     height: content.preferred-height;
 
     content := VerticalLayout {
+        // placed by hand, so its width never counts towards the page's: `one-row` depends on that width
+        x: 0px;
+        width: parent.width;
         padding: 10px;
         spacing: 6px;
-        HorizontalLayout {
-            spacing: 8px;
-            Image {
-                y: (parent.height - self.height) / 2;
-                width: 28px;
-                height: 21px;
-                source: Board.converter-flag;
-                image-fit: fill;
-            }
-            Text {
-                vertical-alignment: center;
-                text: Board.converter-place;
-                font-weight: 600;
-                color: Theme.text;
-                overflow: elide;
-            }
-            StepButton { text: @tr("−1 day"); minutes: -1440; }
-            StepButton { text: @tr("−1 h"); minutes: -60; }
-            StepButton { text: "−15"; spoken-label: @tr("15 minutes earlier"); minutes: -15; }
-            Rectangle {
-                width: 86px;
-                border-radius: Theme.radius-s;
-                border-width: 1px;
-                border-color: time.has-focus ? Theme.accent : Theme.line-strong;
-                background: Theme.surface;
-                time := TextInput {
-                    width: 100%;
-                    height: 100%;
-                    horizontal-alignment: center;
-                    vertical-alignment: center;
-                    single-line: true;
-                    font-size: 18px;
-                    font-weight: 600;
-                    color: Theme.text;
-                    text: Board.converter-time;
-                    accessible-role: text-input;
-                    accessible-label: @tr("Picked time");
-                    accepted => { Board.set-time(self.text); }
-                    changed has-focus => {
-                        if (!self.has-focus && self.text != Board.converter-time) {
-                            Board.set-time(self.text);
-                        }
-                    }
-                }
-            }
-            StepButton { text: "+15"; spoken-label: @tr("15 minutes later"); minutes: 15; }
-            StepButton { text: @tr("+1 h"); minutes: 60; }
-            StepButton { text: @tr("+1 day"); minutes: 1440; }
-            Text {
+        if root.one-row: HorizontalLayout {
+            spacing: 6px;
+            PlaceFlag { }
+            PlaceName { }
+            EarlierDay { }
+            EarlierHour { }
+            EarlierQuarter { }
+            TimeField { }
+            LaterQuarter { }
+            LaterHour { }
+            LaterDay { }
+            // a long place name is cut before the date: the flag and the marked clock show the place too
+            PickedDate {
                 horizontal-stretch: 1;
-                vertical-alignment: center;
-                text: Board.converter-date;
-                color: Theme.muted;
-                overflow: elide;
+                min-width: self.preferred-width;
             }
-            ActionButton {
-                text: @tr("Back to now");
-                kind: ButtonKind.primary;
-                clicked => { Board.close-converter(); }
+            BackToNow { }
+        }
+        if !root.one-row: HorizontalLayout {
+            spacing: 8px;
+            PlaceFlag { }
+            PlaceName { horizontal-stretch: 1; }
+            BackToNow { }
+        }
+        if !root.one-row: HorizontalLayout {
+            spacing: 6px;
+            alignment: center;
+            EarlierHour { }
+            EarlierQuarter { }
+            TimeField { }
+            LaterQuarter { }
+            LaterHour { }
+        }
+        if !root.one-row: HorizontalLayout {
+            spacing: 8px;
+            EarlierDay { }
+            PickedDate {
+                horizontal-stretch: 1;
+                horizontal-alignment: center;
             }
+            LaterDay { }
         }
         if Board.converter-note != "" || Board.converter-error != "": Text {
             text: Board.converter-error != "" ? Board.converter-error : Board.converter-note;

@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:53:25.020773
-+ Revised: 	2026/12/23 00:14:44.014796
++ Revised: 	2026/12/23 23:11:24.062327
 */
 
 //! The screens of the app, each captured in light and dark, at the normal and the minimum window size, and
@@ -100,6 +100,15 @@ fn check_scrolled(look: Look, language: &'static str, part: Part) {
         &format!("settings-{}-{language}-{}-{}x{}", part.name(), look.setting(), NARROW.0, NARROW.1),
         &scrolled,
     );
+    run.quit();
+}
+
+/// The converter, open on a place with a long name: every step and "Back to now" must be inside the window.
+fn check_converter(look: Look, language: &'static str, size: (u32, u32)) {
+    let run = Run::start(Setup::new(look.setting(), language).sized(size.0, size.1).converting());
+    let capture = run.settled_capture();
+    assert_look(&capture, &Theme::load(), look);
+    snapshot::check(&format!("converter-{language}-{}-{}x{}", look.setting(), size.0, size.1), &capture);
     run.quit();
 }
 
@@ -211,4 +220,34 @@ fn settings_end_spanish_light_minimum() {
 #[test]
 fn settings_end_spanish_dark_minimum() {
     check_scrolled(Look::Dark, "es", Part::End);
+}
+
+#[test]
+fn converter_light_normal() {
+    check_converter(Look::Light, "en", WIDE);
+}
+
+#[test]
+fn converter_dark_normal() {
+    check_converter(Look::Dark, "en", WIDE);
+}
+
+#[test]
+fn converter_light_minimum() {
+    check_converter(Look::Light, "en", NARROW);
+}
+
+#[test]
+fn converter_dark_minimum() {
+    check_converter(Look::Dark, "en", NARROW);
+}
+
+#[test]
+fn converter_spanish_light_normal() {
+    check_converter(Look::Light, "es", WIDE);
+}
+
+#[test]
+fn converter_spanish_light_minimum() {
+    check_converter(Look::Light, "es", NARROW);
 }

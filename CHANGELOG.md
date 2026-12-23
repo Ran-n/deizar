@@ -17,6 +17,8 @@ All notable changes to Deizar are listed here, newest first. The format follows
 
 ### Fixed
 
+- Fixed the time converter's buttons, **Back to now** included, running past the edge of a window narrower than about 850 px: they now take three rows there
+- Fixed the converter's date being cut when the place has a long name
 - Fixed the two release keys being listed the wrong way round: the README and the app called the signing key the backup key; both were accepted, so downloads and updates of 0.1.0 are not affected
 
 ## [0.1.0] - 2026-12-23

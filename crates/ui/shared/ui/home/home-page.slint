@@ -21,6 +21,8 @@ export component HomePage inherits Rectangle {
     property <length> tile-height: 62px;
     property <int> columns: max(1, floor((board.visible-width - 2 * root.pad + root.gap) / (root.min-tile + root.gap)));
     property <length> tile-width: (board.visible-width - 2 * root.pad - (root.columns - 1) * root.gap) / root.columns;
+    // the narrowest page the converter fits on in one row, with the whole date and most place names
+    property <length> one-row-converter: 940px;
     property <int> rows: ceil(Board.tiles.length / root.columns);
 
     background: Theme.canvas;
@@ -46,7 +48,7 @@ export component HomePage inherits Rectangle {
                 clicked => { root.open-settings(); }
             }
         }
-        if Board.converting: ConverterBar { }
+        if Board.converting: ConverterBar { one-row: root.width >= root.one-row-converter; }
         board := ScrollView {
             vertical-stretch: 1;
             content-height: max(self.visible-height, root.rows * (root.tile-height + root.gap) + root.pad);
