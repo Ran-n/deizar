@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 20:33:42.743801
-+ Revised: 	2026/12/22 20:33:42.743801
++ Revised: 	2026/12/23 23:13:07.633343
 */
 
 //! Settings › About: the addresses its links open, in one place, and the licence texts the app ships
@@ -9,7 +9,7 @@
 
 /// The app's name as people read it: the window title, `--version`, Windows' installed apps.
 pub const DISPLAY_NAME: &str = "Deizar";
-/// The main repository; GitLab and Codeberg mirror it.
+/// The main repository; GitLab mirrors it.
 pub const REPOSITORY: &str = "https://github.com/Ran-n/deizar";
 /// The publisher's site.
 pub const WEBSITE: &str = "https://breren.com";

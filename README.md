@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:16:49.374741
-+ Revised: 	2026/12/23 09:07:55.927493
++ Revised: 	2026/12/23 23:13:07.301614
 -->
 
 <div align="center">
@@ -19,7 +19,6 @@ one and where the day is right now.
 
 <a href="https://github.com/Ran-n/deizar/releases"><img src="assets/badges/github-releases.svg" alt="GitHub releases"></a>
 <a href="https://gitlab.com/Ran-n/deizar/-/releases"><img src="assets/badges/gitlab-releases.svg" alt="GitLab releases"></a>
-<a href="https://codeberg.org/ran-n/deizar/releases"><img src="assets/badges/codeberg-releases.svg" alt="Codeberg releases"></a>
 
 <a href="https://github.com/Ran-n/deizar/releases/latest"><img src="https://img.shields.io/github/v/release/Ran-n/deizar?label=version&color=2f54d6" alt="Latest version"></a>
 <a href="LICENSE"><img src="assets/badges/license.svg" alt="License: PayBack License v2.0"></a>
@@ -80,8 +79,7 @@ Everything is on one page: the search field, the converter and the board. **Sett
 
 Deizar is for Windows 10 (version 1809) or newer, 64-bit. Get the files from the
 [latest release](https://github.com/Ran-n/deizar/releases/latest), or from the same release on
-[GitLab](https://gitlab.com/Ran-n/deizar/-/releases) or [Codeberg](https://codeberg.org/ran-n/deizar/releases).
-Codeberg has only the installer of 0.1.0, for lack of storage there; the portable version is on GitHub and GitLab.
+[GitLab](https://gitlab.com/Ran-n/deizar/-/releases).
 
 | File (`X.Y.Z` is the version, `0.1.0` for the first release) | What it is |
 |---|---|
@@ -224,8 +222,8 @@ Deizar means "where the day is": *deiz* is Breton for "day" and *-ar* is the Gal
 <details>
 <summary><b>How do I report a problem?</b></summary>
 
-Open an issue on [GitHub](https://github.com/Ran-n/deizar/issues), [GitLab](https://gitlab.com/Ran-n/deizar/-/issues) or
-[Codeberg](https://codeberg.org/ran-n/deizar/issues). [CONTRIBUTING.md](CONTRIBUTING.md#reporting-bugs) says what to include.
+Open an issue on [GitHub](https://github.com/Ran-n/deizar/issues) or [GitLab](https://gitlab.com/Ran-n/deizar/-/issues).
+[CONTRIBUTING.md](CONTRIBUTING.md#reporting-bugs) says what to include.
 
 </details>
 

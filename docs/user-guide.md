@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:17:01.031295
-+ Revised: 	2026/12/23 09:08:03.935128
++ Revised: 	2026/12/23 23:13:07.380303
 -->
 
 # Deizar user guide
@@ -164,7 +164,7 @@ until Deizar next starts.
 
 ## Help
 
-Report a problem or ask a question on the project's issue page: GitHub (`https://github.com/Ran-n/deizar/issues`), GitLab
-(`https://gitlab.com/Ran-n/deizar/-/issues`) or Codeberg (`https://codeberg.org/ran-n/deizar/issues`). The
+Report a problem or ask a question on the project's issue page: GitHub (`https://github.com/Ran-n/deizar/issues`) or GitLab
+(`https://gitlab.com/Ran-n/deizar/-/issues`). The
 [contributing guide](../CONTRIBUTING.md#reporting-bugs) says what to include. You can also write to the author at the
 address in Settings › About.

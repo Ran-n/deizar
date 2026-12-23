@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:16:53.630370
-+ Revised: 	2026/12/22 19:31:58.624030
++ Revised: 	2026/12/23 23:13:07.340402
 -->
 
 # Contributing to Deizar
@@ -29,7 +29,7 @@ We expect everyone who takes part to treat each other with respect. Harassment, 
 
 ## Reporting Bugs
 
-Open an issue on [GitHub](https://github.com/Ran-n/deizar/issues), [GitLab](https://gitlab.com/Ran-n/deizar/-/issues) or [Codeberg](https://codeberg.org/ran-n/deizar/issues), and include:
+Open an issue on [GitHub](https://github.com/Ran-n/deizar/issues) or [GitLab](https://gitlab.com/Ran-n/deizar/-/issues), and include:
 
 - A clear, descriptive title
 - Step-by-step instructions to reproduce it

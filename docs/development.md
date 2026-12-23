@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:16:59.098873
-+ Revised: 	2026/12/23 09:07:55.963617
++ Revised: 	2026/12/23 23:13:07.596909
 -->
 
 # Developing Deizar
@@ -30,13 +30,12 @@ How to build, test, regenerate the data and release Deizar. To report a bug or s
 
 ### Steps
 
-Clone from any of the three forges. HTTPS needs no key; SSH needs a key added to that forge's account.
+Clone from either forge. HTTPS needs no key; SSH needs a key added to that forge's account.
 
 | Forge | HTTPS | SSH |
 |---|---|---|
 | GitHub | `https://github.com/Ran-n/deizar.git` | `git@github.com:Ran-n/deizar.git` |
 | GitLab | `https://gitlab.com/Ran-n/deizar.git` | `git@gitlab.com:Ran-n/deizar.git` |
-| Codeberg | `https://codeberg.org/ran-n/deizar.git` | `git@codeberg.org:ran-n/deizar.git` |
 
 ```bat
 git clone https://github.com/Ran-n/deizar.git C:\src\deizar
@@ -141,7 +140,7 @@ crates/
     sign/              deizar-sign: keygen, public, sign, verify, keys
     test-forge/        fixtures and a local release server for the update tests
 packaging/windows/     the Inno Setup script, build-installer.ps1 and test-installer.ps1
-scripts/               ci.sh, coverage.ps1, release.ps1, release-check.ps1, release-common.ps1, codeberg-quota.ps1
+scripts/               ci.sh, coverage.ps1, release.ps1, release-check.ps1, release-common.ps1
 assets/                logo.svg and logo-dark.svg (the app's logo), logo.ico and logo-256.png (made from it), the Breren logo
                        badges/ (the README's, saved from shields.io), screenshots/ (the README's, see below)
 docs/                  this guide, the user guide, the design decisions, the name
@@ -237,8 +236,8 @@ maintainer. The name of each file comes from `deizar-asset-name`, which the work
    that heading is missing) and start a new `## [Unreleased]` above it.
 3. Run `.\scripts\release-check.ps1` on the commit to release: the CI checks, the coverage gates and the installer's
    build and test on this PC. Stop on any failure.
-4. Commit, then create the tag on that commit and push the branch and the tag to all three forges:
-   `git tag vX.Y.Z` and `git push <remote> main vX.Y.Z` for `github`, `gitlab` and `codeberg`. The tag must be the
+4. Commit, then create the tag on that commit and push the branch and the tag to both forges:
+   `git tag vX.Y.Z` and `git push <remote> main vX.Y.Z` for `github` and `gitlab`. The tag must be the
    checked-out commit, or the signing script refuses.
 5. The `release` workflow (`.github/workflows/release.yml`) checks that the tag matches `Cargo.toml` and that the
    changelog has a section for it, runs the CI checks, builds the portable exe and the installer for
@@ -246,8 +245,8 @@ maintainer. The name of each file comes from `deizar-asset-name`, which the work
    and creates a **draft** GitHub release with the changelog section as its notes.
 6. From the tag's checkout on the maintainer's machine, run `.\scripts\release.ps1`. It downloads the draft's files,
    checks each `.b3`, checks each exe's build attestation (`gh attestation verify`), signs the two exes with the
-   release key, verifies the signatures, uploads the two `.minisig` files to the draft, creates the GitLab and
-   Codeberg releases with all six files, publishes the GitHub draft, and checks that every forge lists every file at
+   release key, verifies the signatures, uploads the two `.minisig` files to the draft, creates the GitLab
+   release with all six files, publishes the GitHub draft, and checks that every forge lists every file at
    its size. `-DryRun` runs the read-only steps and prints the rest. A file that fails a check is never signed.
 
 **The installer, built and tested by hand** (the release workflow does the same on CI; `release-check.ps1` does it on this PC):
@@ -261,16 +260,9 @@ maintainer. The name of each file comes from `deizar-asset-name`, which the work
 `test-installer.ps1` refuses to run while Deizar is installed on the account.
 
 **Requirements for step 6:** `gpg` holding the maintainer's key with no passphrase prompt, the encrypted signing key
-(see [Signing keys](#signing-keys)), `gh` and `glab` signed in, `b3sum` 1.8.7, Git Bash, and the environment
-variable `CODEBERG_TOKEN` (a Codeberg token that can create releases). Codeberg's storage quota can refuse a file;
-`scripts/codeberg-quota.ps1` then frees this repository's oldest release files only as far as the new one needs,
-and notes on each stripped release that GitHub has every file. The quota is the account's, shared by all its
-repositories: when this repository's old files don't free enough, the script stops before it publishes the GitHub
-draft, and the rest is done by hand. For 0.1.0, Codeberg got the installer only, with a note there pointing to GitHub
-and GitLab for the portable version.
+(see [Signing keys](#signing-keys)), `gh` and `glab` signed in, `b3sum` 1.8.7 and Git Bash.
 
-The repositories the script names are `Ran-n/deizar` on GitHub and GitLab and `ran-n/deizar` on Codeberg; all three
-must exist and be public before the first release.
+The repository the script names is `Ran-n/deizar` on GitHub and GitLab; both must exist and be public.
 
 **Testing a release file by hand** (any user, or the maintainer after a release): `b3sum --check <file>.b3`, then
 `minisign -Vm <file> -P <key>` with one of the two keys printed in the README.

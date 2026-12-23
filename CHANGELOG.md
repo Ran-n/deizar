@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:16:51.347958
-+ Revised: 	2026/12/23 02:24:27.156061
++ Revised: 	2026/12/23 23:13:07.889094
 -->
 
 # Changelog
@@ -14,6 +14,10 @@ All notable changes to Deizar are listed here, newest first. The format follows
 ### Added
 
 - Added the download button, a badge per forge, the main screenshot and a closer look at the search and the converter to the README
+
+### Removed
+
+- Removed Codeberg as a place for the code, releases and issues: they are on GitHub and GitLab. What was already there stays, but is no longer updated
 
 ### Fixed
 
