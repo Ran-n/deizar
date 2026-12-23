@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:16:59.098873
-+ Revised: 	2026/12/22 19:32:14.629962
++ Revised: 	2026/12/23 01:21:14.268647
 -->
 
 # Developing Deizar
@@ -83,6 +83,9 @@ or keyboard, and they run with the window cloaked. Each test starts the app with
 scratch folder, and with `DEIZAR_TEST_DRIVER` set to a spec, `now=<RFC 3339>;zone=<IANA zone>;region=<code>`, which
 fixes the clock, the computer's zone and Windows' region, so the first start is the same on every run; a bare value
 (such as `1`) keeps the system's clock and zone. The switch is read only in debug builds (a release build ignores it).
+Every comparison is exact but for slight anti-aliasing. `DEIZAR_OTHER_RENDERER=1`, which CI sets, widens the margin for a
+computer that smooths edges differently from the one the baselines come from; a failed run on GitHub keeps its
+pictures as the artifact `failed-screenshots`.
 A driven run's window is cloaked unless `DEIZAR_SHOW_TEST_WINDOW=1`.
 
 **Coverage:** `.\scripts\coverage.ps1` runs every crate's tests under `cargo-llvm-cov` and fails below the line
