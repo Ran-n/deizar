@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:16:59.098873
-+ Revised: 	2026/12/23 23:13:07.596909
++ Revised: 	2026/12/24 01:03:40.804338
 -->
 
 # Developing Deizar
@@ -51,8 +51,8 @@ show in the terminal. `cargo build --release -p deizar` builds the single exe th
 
 - **Checks before a push:** `bash scripts/ci.sh` from the repository root (Git Bash). It runs, in order,
   `cargo fmt --all --check`, `cargo clippy --locked --workspace --all-targets -- -D warnings`,
-  `cargo test --locked --workspace` and `cargo audit`. CI runs the same script on every push to `main` and on
-  every pull request (`.github/workflows/ci.yml`).
+  `cargo test --locked --workspace` and `cargo audit`. GitHub runs the same script for pull
+  requests (`.github/workflows/ci.yml`), not on every push; by hand, `gh workflow run ci.yml --ref <branch>`.
 - **Before a release:** `.\scripts\release-check.ps1` runs the CI checks, the coverage gates and the installer's
   build and test on this PC (see [Releases](#releases)).
 - **Version:** the one number is `[workspace.package] version` in `Cargo.toml`. Every release file name, the
@@ -240,7 +240,7 @@ maintainer. The name of each file comes from `deizar-asset-name`, which the work
    `git tag vX.Y.Z` and `git push <remote> main vX.Y.Z` for `github` and `gitlab`. The tag must be the
    checked-out commit, or the signing script refuses.
 5. The `release` workflow (`.github/workflows/release.yml`) checks that the tag matches `Cargo.toml` and that the
-   changelog has a section for it, runs the CI checks, builds the portable exe and the installer for
+   changelog has a section for it, builds the portable exe and the installer for
    `windows-x86_64` with `DEIZAR_RELEASE_TARGET` set, tests the installer, writes the `.b3` files, attests the build
    and creates a **draft** GitHub release with the changelog section as its notes.
 6. From the tag's checkout on the maintainer's machine, run `.\scripts\release.ps1`. It downloads the draft's files,

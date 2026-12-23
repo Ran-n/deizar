@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:16:51.347958
-+ Revised: 	2026/12/23 23:13:07.889094
++ Revised: 	2026/12/24 01:03:40.733275
 -->
 
 # Changelog
@@ -14,6 +14,10 @@ All notable changes to Deizar are listed here, newest first. The format follows
 ### Added
 
 - Added the download button, a badge per forge, the main screenshot and a closer look at the search and the converter to the README
+
+### Changed
+
+- Changed the checks to run on the PC before each push; GitHub runs them only for pull requests and by hand
 
 ### Removed
 
