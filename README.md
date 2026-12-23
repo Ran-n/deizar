@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:16:49.374741
-+ Revised: 	2026/12/23 02:24:26.998531
++ Revised: 	2026/12/23 09:07:55.927493
 -->
 
 <div align="center">
@@ -31,7 +31,7 @@ one and where the day is right now.
 </div>
 
 > [!NOTE]
-> Deizar 0.1.0 is the first release. The download above works once it is published. Not in this version: a tray icon,
+> Deizar 0.1.0 is the first release. Not in this version: a tray icon,
 > starting at logon and proxy support (see the [design decisions](docs/design-decisions.md)).
 
 ---
@@ -81,6 +81,7 @@ Everything is on one page: the search field, the converter and the board. **Sett
 Deizar is for Windows 10 (version 1809) or newer, 64-bit. Get the files from the
 [latest release](https://github.com/Ran-n/deizar/releases/latest), or from the same release on
 [GitLab](https://gitlab.com/Ran-n/deizar/-/releases) or [Codeberg](https://codeberg.org/ran-n/deizar/releases).
+Codeberg has only the installer of 0.1.0, for lack of storage there; the portable version is on GitHub and GitLab.
 
 | File (`X.Y.Z` is the version, `0.1.0` for the first release) | What it is |
 |---|---|

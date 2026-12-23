@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:16:59.098873
-+ Revised: 	2026/12/23 01:21:14.268647
++ Revised: 	2026/12/23 09:07:55.963617
 -->
 
 # Developing Deizar
@@ -85,7 +85,10 @@ fixes the clock, the computer's zone and Windows' region, so the first start is 
 (such as `1`) keeps the system's clock and zone. The switch is read only in debug builds (a release build ignores it).
 Every comparison is exact but for slight anti-aliasing. `DEIZAR_OTHER_RENDERER=1`, which CI sets, widens the margin for a
 computer that smooths edges differently from the one the baselines come from; a failed run on GitHub keeps its
-pictures as the artifact `failed-screenshots`.
+pictures as the artifact `failed-screenshots`. The margin is needed because GitHub's machines smooth edges differently:
+on the first run all 19 screenshots failed for that alone.
+With every CPU core busy, the tests of scrolled pages can fail because the screen freezes mid-scroll. That is a limit
+of the tests, not a fault in the app: run them again on a quieter computer.
 A driven run's window is cloaked unless `DEIZAR_SHOW_TEST_WINDOW=1`.
 
 **Coverage:** `.\scripts\coverage.ps1` runs every crate's tests under `cargo-llvm-cov` and fails below the line
@@ -139,7 +142,7 @@ crates/
     test-forge/        fixtures and a local release server for the update tests
 packaging/windows/     the Inno Setup script, build-installer.ps1 and test-installer.ps1
 scripts/               ci.sh, coverage.ps1, release.ps1, release-check.ps1, release-common.ps1, codeberg-quota.ps1
-assets/                logo.svg (the app's logo), logo.ico and logo-256.png (made from it), the Breren logo
+assets/                logo.svg and logo-dark.svg (the app's logo), logo.ico and logo-256.png (made from it), the Breren logo
                        badges/ (the README's, saved from shields.io), screenshots/ (the README's, see below)
 docs/                  this guide, the user guide, the design decisions, the name
 ```
@@ -202,6 +205,10 @@ When a source's version changes, also update the version numbers in `crates/mode
 of both logo variants at 256, 32 and 16 px on white and on the dark canvas into the folder given. Look at the
 previews at each size before a release.
 
+The logo is the Earth tilted against the sun, gold on its day side and blue on its night side: "where the day is",
+the meaning of the [name](name.md). `assets/logo-dark.svg` is the same drawing with a thin light edge, so the tile
+stands out on a dark background. The maintainer chose it over the other drafts, in its version with shading and depth.
+
 Each file in `assets/screenshots/` holds a light and a dark picture and shows the one that fits the reader's look. They
 come from a debug build in its test mode (see [Tests](#tests)) with prepared settings and
 `DEIZAR_TEST_DRIVER="now=2026-05-14T18:45:00Z;zone=Europe/Madrid;region=ES"`: the board with 18 places at 960×348, the
@@ -257,7 +264,10 @@ maintainer. The name of each file comes from `deizar-asset-name`, which the work
 (see [Signing keys](#signing-keys)), `gh` and `glab` signed in, `b3sum` 1.8.7, Git Bash, and the environment
 variable `CODEBERG_TOKEN` (a Codeberg token that can create releases). Codeberg's storage quota can refuse a file;
 `scripts/codeberg-quota.ps1` then frees this repository's oldest release files only as far as the new one needs,
-and notes on each stripped release that GitHub has every file.
+and notes on each stripped release that GitHub has every file. The quota is the account's, shared by all its
+repositories: when this repository's old files don't free enough, the script stops before it publishes the GitHub
+draft, and the rest is done by hand. For 0.1.0, Codeberg got the installer only, with a note there pointing to GitHub
+and GitLab for the portable version.
 
 The repositories the script names are `Ran-n/deizar` on GitHub and GitLab and `ran-n/deizar` on Codeberg; all three
 must exist and be public before the first release.

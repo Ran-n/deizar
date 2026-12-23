@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:39:58.041655
-+ Revised: 	2026/12/22 19:39:58.041655
++ Revised: 	2026/12/23 09:07:55.861774
 -->
 
 # TODO
@@ -12,13 +12,15 @@ says otherwise. Ideas not planned yet live in `BACKLOG.md`.
 
 | To do | Backlog |
 |:-----:|:-------:|
-| **0** | **0** |
+| **3** | **0** |
 
-Next item number: 1
+Next item number: 4
 
 ## Index
 
-Nothing planned yet.
+- [1. Measure the test coverage and set the gates](#1-measure-the-test-coverage-and-set-the-gates)
+- [2. Run the real-mouse tests](#2-run-the-real-mouse-tests)
+- [3. Try an update of an all-users install](#3-try-an-update-of-an-all-users-install)
 
 ## Adding an item
 
@@ -83,3 +85,70 @@ Nothing planned yet.
 ```
 
 ---
+
+## 1. Measure the test coverage and set the gates
+
+**Why:** `MinLines` and `MinBranches` in `scripts/coverage.ps1` are 0, so the coverage step of
+`scripts/release-check.ps1` can't fail. 0.1.0 was released without a measurement.
+**Goal:** a drop in coverage stops a release.
+
+### Out of scope
+- Writing tests to raise the figure.
+
+### Implementation
+1. Run `.\scripts\coverage.ps1`, then `.\scripts\coverage.ps1 -Branches` (needs the nightly toolchain:
+   `rustup toolchain install nightly --component llvm-tools-preview`).
+2. `scripts/coverage.ps1`: set `MinLines` and `MinBranches` to the figures reported, rounded down, and correct the
+   comment that says Deizar has never been measured.
+
+### Tests
+- Both commands pass with the new gates, and fail with a gate one point above the figure.
+
+### Docs
+- `docs/development.md`, "Coverage": replace the sentences saying the gates are still 0.
+
+### Done when
+- [ ] Neither gate is 0 and both commands pass.
+
+## 2. Run the real-mouse tests
+
+**Why:** the `desktop_real` tests take over the mouse, so no other run includes them, and they were not run for 0.1.0.
+**Goal:** real clicks and dragging the title bar are known to work.
+
+### Implementation
+1. With nobody using the computer, run
+   `cargo test -p deizar --test desktop_real -- --ignored --test-threads=1`.
+2. Fix the cause of any failure.
+
+### Tests
+- `crates/app/deizar/tests/desktop_real/main.rs`: the existing tests.
+
+### Docs
+- None, unless a fix changes behaviour.
+
+### Done when
+- [ ] Every `desktop_real` test passes.
+
+## 3. Try an update of an all-users install
+
+**Why:** a copy installed for all users updates through an administrator prompt. That path has not been tried with a
+real prompt, which automated tests can't answer.
+**Goal:** an all-users copy is known to update itself with one prompt.
+
+### Behaviour
+- Accepting the prompt installs the new version and reopens Deizar.
+- Refusing it leaves the old version working.
+
+### Implementation
+1. Once a release newer than 0.1.0 exists, install 0.1.0 with its installer, choosing all users.
+2. Update from inside Deizar: refuse the prompt the first time, accept it the second.
+3. Fix the cause of anything that goes wrong, then uninstall.
+
+### Tests
+- By hand, as above; a fix gets a test in the crate it changes.
+
+### Docs
+- `docs/user-guide.md`, only if what the user sees differs from it.
+
+### Done when
+- [ ] Both cases behave as described, and `deizar --version` prints the new version.

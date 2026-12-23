@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:17:02.768675
-+ Revised: 	2026/12/22 19:31:33.964554
++ Revised: 	2026/12/23 09:07:55.895434
 -->
 
 # The name Deizar
@@ -51,7 +51,13 @@ that check is still to do. Until then the grades above are as recorded, not veri
 
 ## Collision status (checked 2026-12-22)
 
-- **deizar.com** is registered by someone else. The project does not use it as a web address.
 - **Diazar** is a Spanish developer of construction apps. It is spelt differently and works in another field.
-- The trademark registers (EUIPO, the Spanish OEPM and the US USPTO) **have not been searched**. That check is
-  still to do before a public release.
+- **deizar.com** belongs to a postnatal-care business in Korea: the same name, in another field. The project does not use it
+  as a web address.
+- No app named Deizar turned up on the App Store or Google Play. The Microsoft Store was not checked.
+- The nearest software name is **Deezer**, the music app. It is judged different enough.
+- **DEIXAR** (UK00911800984) is the closest mark seen. Its owner and classes could not be read.
+- **The trademark registers are not cleared.** TMview, EUIPO, WIPO, the Spanish OEPM and the US USPTO all refused an
+  automated search; they need a person with a browser. The maintainer chose to keep the name and release 0.1.0
+  without it. The search is still open: *Deizar* in classes 9 and 42 on [TMview](https://www.tmdn.org/tmview/). If a
+  conflict turns up, the app is renamed.

@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:17:01.031295
-+ Revised: 	2026/12/22 20:34:24.145407
++ Revised: 	2026/12/23 09:08:03.935128
 -->
 
 # Deizar user guide
@@ -23,6 +23,9 @@ installs it for your user only, in `%LOCALAPPDATA%\Programs\Deizar`, with a Star
 shortcut (unchecked by default). Choosing an all-users install in the installer's dialog puts it in Program Files
 instead, and then updating it asks for administrator rights. The portable file (`…-portable.exe`) runs from wherever
 you put it and installs nothing.
+
+The installer itself speaks English and Spanish only, because Inno Setup, the tool it is made with, has no Galician.
+Deizar itself has all three languages.
 
 The first time it opens, the board starts with your own place, then the United States, Brazil, the United Kingdom, India,
 China, Japan and Australia. Your own place is your country, taken from Windows' region when its clocks agree with your
