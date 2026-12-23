@@ -140,6 +140,7 @@ crates/
 packaging/windows/     the Inno Setup script, build-installer.ps1 and test-installer.ps1
 scripts/               ci.sh, coverage.ps1, release.ps1, release-check.ps1, release-common.ps1, codeberg-quota.ps1
 assets/                logo.svg (the app's logo), logo.ico and logo-256.png (made from it), the Breren logo
+                       badges/ (the README's, saved from shields.io), screenshots/ (the README's, see below)
 docs/                  this guide, the user guide, the design decisions, the name
 ```
 
@@ -200,6 +201,11 @@ When a source's version changes, also update the version numbers in `crates/mode
 `assets/logo.ico` (16 to 256 px, embedded in the exe by `build.rs`) and `assets/logo-256.png`, and writes previews
 of both logo variants at 256, 32 and 16 px on white and on the dark canvas into the folder given. Look at the
 previews at each size before a release.
+
+Each file in `assets/screenshots/` holds a light and a dark picture and shows the one that fits the reader's look. They
+come from a debug build in its test mode (see [Tests](#tests)) with prepared settings and
+`DEIZAR_TEST_DRIVER="now=2026-05-14T18:45:00Z;zone=Europe/Madrid;region=ES"`: the board with 18 places at 960×348, the
+converter and the search at 860×400. No test compares them, so take them again when the look changes.
 
 The Breren logo (`assets/breren-logo.svg`, and `breren-logo-dark.svg` for the dark look) is the company's original
 logo. Never replace it with the simplified mark.

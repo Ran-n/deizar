@@ -11,6 +11,10 @@ All notable changes to Deizar are listed here, newest first. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Added the download button, a badge per forge, the main screenshot and a closer look at the search and the converter to the README
+
 ### Fixed
 
 - Fixed the two release keys being listed the wrong way round: the README and the app called the signing key the backup key; both were accepted, so downloads and updates of 0.1.0 are not affected

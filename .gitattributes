@@ -16,3 +16,6 @@ crates/model/about/tests/it/data/*.txt text eol=lf
 # Binary files: never converted, and never shown through a text converter in git diff
 *.png binary
 *.ico binary
+
+# Generated screenshots: their diffs are base64 noise.
+assets/screenshots/*.svg -diff

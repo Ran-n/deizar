@@ -15,13 +15,18 @@
 Deizar is a world clock for Windows. Put the countries and cities you care about on one board, and see the time in each
 one and where the day is right now.
 
-**[Download for Windows](https://github.com/Ran-n/deizar/releases/latest)**
+<a href="https://github.com/Ran-n/deizar/releases/latest"><img src="assets/badges/download.svg" alt="Download for Windows"></a>
 
-[GitHub releases](https://github.com/Ran-n/deizar/releases) · [GitLab releases](https://gitlab.com/Ran-n/deizar/-/releases) · [Codeberg releases](https://codeberg.org/ran-n/deizar/releases)
+<a href="https://github.com/Ran-n/deizar/releases"><img src="assets/badges/github-releases.svg" alt="GitHub releases"></a>
+<a href="https://gitlab.com/Ran-n/deizar/-/releases"><img src="assets/badges/gitlab-releases.svg" alt="GitLab releases"></a>
+<a href="https://codeberg.org/ran-n/deizar/releases"><img src="assets/badges/codeberg-releases.svg" alt="Codeberg releases"></a>
 
-[![Latest version](https://img.shields.io/github/v/release/Ran-n/deizar?label=version&color=2f54d6)](CHANGELOG.md)
+<a href="https://github.com/Ran-n/deizar/releases/latest"><img src="https://img.shields.io/github/v/release/Ran-n/deizar?label=version&color=2f54d6" alt="Latest version"></a>
+<a href="LICENSE"><img src="assets/badges/license.svg" alt="License: PayBack License v2.0"></a>
 
-<a href="#why-deizar">Why Deizar?</a> · <a href="#a-session-in-deizar">A session</a> · <a href="#download-and-install">Download</a> · <a href="#getting-started">Getting started</a> · <a href="#privacy-and-your-data">Privacy</a> · <a href="#questions">Questions</a> · <a href="#run-from-source">Run from source</a> · <a href="#technical-details">Technical details</a>
+<img src="assets/screenshots/board.svg" width="900" alt="Deizar's board: 18 tiles, each with a flag, the time, the place and how far it is from the computer's time, from Spain at 20:45 to New Zealand at 06:45 tomorrow; a sun marks the places in daylight and a moon those at night">
+
+<a href="#why-deizar">Why Deizar?</a> · <a href="#a-closer-look">A closer look</a> · <a href="#a-session-in-deizar">A session</a> · <a href="#download-and-install">Download</a> · <a href="#getting-started">Getting started</a> · <a href="#privacy-and-your-data">Privacy</a> · <a href="#questions">Questions</a> · <a href="#run-from-source">Run from source</a> · <a href="#technical-details">Technical details</a>
 
 </div>
 
@@ -42,6 +47,19 @@ only. Deizar keeps the places you choose on one screen, always up to date.
 - **Convert a time.** Pick a time on one clock and see what it is on all the others, with the clocks' changes handled.
 - **Works offline.** The place names, time zones and flags are in the app. The network is used only for updates.
 - **Keeps itself up to date.** A new version is offered once a day, checked and signed before it installs.
+
+---
+
+## A closer look
+
+Everything is on one page: the search field, the converter and the board. **Settings** is behind the gear.
+
+<table>
+<tr>
+<td align="center" width="50%"><img src="assets/screenshots/search.svg" width="430" alt="The word new typed in the search field, with a list under it: New Caledonia, New Zealand, Papua New Guinea, Delhi, New York City, marked as on the board, and more"><br><b>Search</b><br>Find a country or a city and add its clock</td>
+<td align="center" width="50%"><img src="assets/screenshots/convert.svg" width="430" alt="The converter set to 09:30 in Spain, with buttons to move it by a day, an hour or 15 minutes; every tile shows its time at that moment"><br><b>Convert a time</b><br>Pick a time on one clock and see it on all the others</td>
+</tr>
+</table>
 
 ---
 
@@ -265,7 +283,8 @@ and [ureq](https://github.com/algesten/ureq) for the update check.
 **Credits:** place names and coordinates from [GeoNames](https://www.geonames.org) (CC BY 4.0); country and city names from the
 [Unicode CLDR](https://cldr.unicode.org) (Unicode licence v3); the time zone table from the
 [IANA time zone database](https://www.iana.org/time-zones) (public domain); flags from
-[flag-icons](https://github.com/lipis/flag-icons) (MIT); the version badge from [shields.io](https://shields.io).
+[flag-icons](https://github.com/lipis/flag-icons) (MIT); badges by
+[shields.io](https://shields.io) with [Simple Icons](https://simpleicons.org) logos (CC0).
 
 ---
 
