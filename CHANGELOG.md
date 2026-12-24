@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:16:51.347958
-+ Revised: 	2026/12/24 20:25:14.750896
++ Revised: 	2026/12/24 22:06:20.318723
 -->
 
 # Changelog
@@ -10,6 +10,8 @@ All notable changes to Deizar are listed here, newest first. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Each release's section is also the notes of its release page.
 
 ## [Unreleased]
+
+## [0.2.0] - 2026-12-24
 
 ### Added
 

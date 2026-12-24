@@ -1087,7 +1087,7 @@ checksum = "be1e0bca6c3637f992fc1cc7cbc52a78c1ef6db076dbf1059c4323d6a2048376"
 
 [[package]]
 name = "deizar"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "deizar-about",
  "deizar-clock",
@@ -1119,21 +1119,21 @@ dependencies = [
 
 [[package]]
 name = "deizar-about"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "serde_json",
 ]
 
 [[package]]
 name = "deizar-asset-name"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "deizar-update",
 ]
 
 [[package]]
 name = "deizar-board"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "deizar-config",
  "deizar-places",
@@ -1144,7 +1144,7 @@ dependencies = [
 
 [[package]]
 name = "deizar-clock"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "jiff",
  "proptest",
@@ -1152,7 +1152,7 @@ dependencies = [
 
 [[package]]
 name = "deizar-config"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "deizar-error",
  "deizar-storage",
@@ -1169,7 +1169,7 @@ dependencies = [
 
 [[package]]
 name = "deizar-datagen"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "serde_json",
  "tempfile",
@@ -1177,7 +1177,7 @@ dependencies = [
 
 [[package]]
 name = "deizar-desktop"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "self-replace",
  "tempfile",
@@ -1188,7 +1188,7 @@ dependencies = [
 
 [[package]]
 name = "deizar-error"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "thiserror 2.0.21",
  "toml",
@@ -1196,7 +1196,7 @@ dependencies = [
 
 [[package]]
 name = "deizar-logging"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "deizar-error",
  "deizar-storage",
@@ -1207,7 +1207,7 @@ dependencies = [
 
 [[package]]
 name = "deizar-logo"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "ico",
  "png",
@@ -1216,7 +1216,7 @@ dependencies = [
 
 [[package]]
 name = "deizar-network"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "thiserror 2.0.21",
  "tracing",
@@ -1225,7 +1225,7 @@ dependencies = [
 
 [[package]]
 name = "deizar-places"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "deizar-config",
  "jiff",
@@ -1236,7 +1236,7 @@ dependencies = [
 
 [[package]]
 name = "deizar-sign"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "deizar-update",
  "minisign-verify",
@@ -1248,7 +1248,7 @@ dependencies = [
 
 [[package]]
 name = "deizar-storage"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "deizar-error",
  "deizar-storage",
@@ -1259,11 +1259,11 @@ dependencies = [
 
 [[package]]
 name = "deizar-test-forge"
-version = "0.1.0"
+version = "0.2.0"
 
 [[package]]
 name = "deizar-ui-about"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "deizar-about",
  "deizar-config",
@@ -1279,7 +1279,7 @@ dependencies = [
 
 [[package]]
 name = "deizar-ui-home"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "deizar-board",
  "deizar-clock",
@@ -1297,7 +1297,7 @@ dependencies = [
 
 [[package]]
 name = "deizar-ui-settings"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "deizar-config",
  "deizar-ui-shared",
@@ -1311,7 +1311,7 @@ dependencies = [
 
 [[package]]
 name = "deizar-ui-shared"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "deizar-ui-shared",
  "i-slint-backend-testing",
@@ -1322,7 +1322,7 @@ dependencies = [
 
 [[package]]
 name = "deizar-ui-texts"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "deizar-clock",
  "deizar-config",
@@ -1335,7 +1335,7 @@ dependencies = [
 
 [[package]]
 name = "deizar-ui-update"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "deizar-clock",
  "deizar-config",
@@ -1355,7 +1355,7 @@ dependencies = [
 
 [[package]]
 name = "deizar-ui-workspace"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "deizar-config",
  "deizar-error",
@@ -1370,7 +1370,7 @@ dependencies = [
 
 [[package]]
 name = "deizar-update"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "base64",
  "blake2",
@@ -1391,7 +1391,7 @@ dependencies = [
 
 [[package]]
 name = "deizar-windows"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "log",
  "windows-sys 0.61.2",
