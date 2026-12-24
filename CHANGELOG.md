@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:16:51.347958
-+ Revised: 	2026/12/24 23:33:49.193004
++ Revised: 	2026/12/25 00:17:03.054976
 -->
 
 # Changelog
@@ -11,7 +11,7 @@ All notable changes to Deizar are listed here, newest first. The format follows
 
 ## [Unreleased]
 
-## [0.2.0] - 2026-12-24
+## [0.2.0] - 2026-12-25
 
 ### Added
 
