@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:17:01.031295
-+ Revised: 	2026/12/23 23:13:07.380303
++ Revised: 	2026/12/24 18:45:42.273977
 -->
 
 # Deizar user guide
@@ -19,10 +19,11 @@ and **Converting a time**. Something not working? Go to **Troubleshooting**.
 ## Your first start
 
 Deizar runs on Windows 10 (version 1809) or newer, 64-bit. The installer (`deizar-X.Y.Z-windows-x86_64-setup.exe`)
-installs it for your user only, in `%LOCALAPPDATA%\Programs\Deizar`, with a Start menu entry, and an optional desktop
-shortcut (unchecked by default). Choosing an all-users install in the installer's dialog puts it in Program Files
-instead, and then updating it asks for administrator rights. The portable file (`…-portable.exe`) runs from wherever
-you put it and installs nothing.
+installs it for everyone on the computer, in `C:\Program Files\Deizar`, with a Start menu entry, and an optional
+desktop shortcut (unchecked by default). Installing it, and each update, asks for administrator permission. Choosing
+**Install for me only** in the installer's first question puts it in `%LOCALAPPDATA%\Programs\Deizar` instead, and then
+neither asks. A copy already installed keeps the way it was installed. The portable file (`…-portable.exe`) runs from
+wherever you put it and installs nothing.
 
 The installer itself speaks English and Spanish only, because Inno Setup, the tool it is made with, has no Galician.
 Deizar itself has all three languages.

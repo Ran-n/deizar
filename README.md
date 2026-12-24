@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:16:49.374741
-+ Revised: 	2026/12/23 23:13:07.301614
++ Revised: 	2026/12/24 18:45:41.895643
 -->
 
 <div align="center">
@@ -83,7 +83,7 @@ Deizar is for Windows 10 (version 1809) or newer, 64-bit. Get the files from the
 
 | File (`X.Y.Z` is the version, `0.1.0` for the first release) | What it is |
 |---|---|
-| **`deizar-X.Y.Z-windows-x86_64-setup.exe`** | **The installer. Pick this one on Windows.** It installs Deizar for your user only, with no administrator password: a Start menu entry, an optional desktop shortcut, and an uninstaller. |
+| **`deizar-X.Y.Z-windows-x86_64-setup.exe`** | **The installer. Pick this one on Windows.** It installs Deizar for everyone on the computer, so Windows asks for administrator permission; you can choose to install it only for you, which needs none. It adds a Start menu entry, an optional desktop shortcut, and an uninstaller. |
 | `deizar-X.Y.Z-windows-x86_64-portable.exe` | The portable version: one file that runs from wherever you put it and installs nothing. |
 
 Each file has a `.b3` checksum and a `.minisig` signature next to it, with the same name plus the extension

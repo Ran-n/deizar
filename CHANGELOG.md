@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:16:51.347958
-+ Revised: 	2026/12/24 01:03:40.733275
++ Revised: 	2026/12/24 18:45:41.777490
 -->
 
 # Changelog
@@ -18,6 +18,7 @@ All notable changes to Deizar are listed here, newest first. The format follows
 ### Changed
 
 - Changed the checks to run on the PC before each push; GitHub runs them only for pull requests and by hand
+- Changed the installer to propose installing for all users, which needs administrator permission; installing only for one user is still offered. A copy already installed keeps the way it was installed when it updates
 
 ### Removed
 

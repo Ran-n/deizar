@@ -1,12 +1,11 @@
 ; ------------------------------------------------------------------------------
 ;+ Authors: 	Ran# <ran.hash@proton.me>
 ;+ Created: 	2026/12/02 09:11:29.644537
-;+ Revised: 	2026/12/22 17:45:11.706632
+;+ Revised: 	2026/12/24 18:45:42.513239
 ; ------------------------------------------------------------------------------
 
-; Deizar installer: per user, no elevation, into %LOCALAPPDATA%\Programs\Deizar, so the in-app
-; updater can run it silently. An all-users install (the dialog's choice, or the mode an earlier
-; install was made in) goes to Program Files with administrator rights; an update keeps its mode.
+; Deizar installer: for all users, into Program Files with administrator rights. The dialog, or /CURRENTUSER,
+; installs for this user alone instead, into %LOCALAPPDATA%\Programs\Deizar. An update keeps the mode the copy has.
 ; Built by build-installer.ps1, which passes /DAppVersion, /DNumericVersion, /DSourceExe,
 ; /DOutputDir and /DOutputName (the asset name from deizar-asset-name, the one place it is made).
 
@@ -47,10 +46,10 @@ AppUpdatesURL=https://github.com/Ran-n/deizar/releases
 DefaultDirName={autopf}\{#AppDisplayName}
 DisableProgramGroupPage=yes
 DisableDirPage=auto
-; Per user, lowest privileges. "dialog" lets a new install choose all users, and UsePreviousPrivileges
-; keeps an existing install in its own mode and folder, so an update of an all-users install runs
-; with administrator rights and replaces that copy, not a second per-user one beside it.
-PrivilegesRequired=lowest
+; For all users, and the dialog says so first. "dialog" has to stay: without it Setup ignores
+; UsePreviousPrivileges, which keeps an existing install in its own mode and folder. A per-user copy updating
+; itself would then become a second, all-users one.
+PrivilegesRequired=admin
 PrivilegesRequiredOverridesAllowed=dialog
 UsePreviousPrivileges=yes
 ArchitecturesAllowed=x64compatible
@@ -95,10 +94,12 @@ Filename: "{app}\deizar.exe"; Description: "{cm:LaunchProgram,Deizar}"; Flags: n
 
 [UninstallDelete]
 ; What an in-app update set aside, or left from an interrupted one (crates/platform/desktop/src/swap.rs
-; and replace.rs): the old program until the next restart, a staged copy, and the write probe.
+; and replace.rs): the old program until the next restart, a staged copy, the write probe, and the setup an
+; administrator's run started from here (crates/model/update/src/install/helper/launching.rs).
 Type: files; Name: "{app}\deizar.exe.old"
 Type: files; Name: "{app}\deizar.exe.new"
 Type: files; Name: "{app}\deizar.exe.probe"
+Type: files; Name: "{app}\deizar-update-setup-*.exe"
 
 ; Uninstalling removes only what was installed. Settings and logs stay in the user's data folder,
 ; %APPDATA%\Breren\deizar, which the uninstaller never touches.

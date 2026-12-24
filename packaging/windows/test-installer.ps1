@@ -1,13 +1,15 @@
 <#
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/02 09:12:32.150000
-+ Revised: 	2026/12/22 20:49:46.457128
++ Revised: 	2026/12/24 18:45:42.609021
 #>
 
 # Tests the Windows setup silently: refuses to run while Deizar is installed on this account, then installs,
 # reinstalls over itself and over a running copy, runs the update route the app uses (wait for the closing copy,
 # renew the shortcut spelling, delete the note, reopen the app; and give up on a copy that doesn't close), refuses
-# to uninstall a running copy, and uninstalls, checking that nothing is left.
+# to uninstall a running copy, and uninstalls, checking that nothing is left. That copy is this user's alone; only its
+# first install says so, so the later runs also show that Setup keeps the mode. With administrator rights it then installs
+# as a new user would, for all users, reinstalls over that, and uninstalls it.
 #
 #   powershell -File packaging\windows\test-installer.ps1 [-Installer <setup.exe>]
 #
@@ -152,6 +154,38 @@ function Test-Installed {
     Assert-That ($details.FileDescription -eq $DisplayName) "Task Manager would show '$($details.FileDescription)'"
 }
 
+# Uninstalling goes on in a copy of the uninstaller after it exits: waits until it is done.
+function Wait-Gone([string]$folder) {
+    $deadline = (Get-Date).AddSeconds(20)
+    while ((Test-Path $folder) -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 250 }
+    Assert-That (-not (Test-Path $folder)) "files were left in $folder"
+}
+
+function Assert-AllUsers([string]$folder, [string]$shortcut) {
+    Assert-That (Test-Path (Join-Path $folder 'deizar.exe')) "$folder has no program"
+    Assert-That ((Get-ItemProperty $AllUsersKey).DisplayVersion -eq $version) 'the all-users record has another version'
+    Assert-That (-not (Test-Path $UninstallKey)) 'an all-users install wrote this user''s record'
+    Assert-That (Test-Path $shortcut) "$shortcut is missing"
+}
+
+# A silent install that chooses nothing is for all users: Program Files, the machine's record and Start menu.
+function Test-AllUsers {
+    $folder = Join-Path $env:ProgramFiles $DisplayName
+    $shortcut = Join-Path ([Environment]::GetFolderPath('CommonPrograms')) "$DisplayName.lnk"
+    $remover = Join-Path $folder 'unins000.exe'
+    try {
+        foreach ($time in 'install', 'reinstall') {
+            Invoke-Setup $silent $Installer
+            Assert-AllUsers $folder $shortcut
+        }
+    }
+    finally {
+        if (Test-Path $remover) { Start-Process -FilePath $remover -ArgumentList $silent -Wait }
+    }
+    Wait-Gone $folder
+    foreach ($left in $AllUsersKey, $shortcut) { Assert-That (-not (Test-Path $left)) "$left was left" }
+}
+
 function Stop-ScratchCopies {
     foreach ($copy in Get-ScratchCopies) {
         try { Stop-Process -Id $copy.ProcessId -Force }
@@ -194,7 +228,7 @@ $env:DEIZAR_CONFIG_DIR = $configDir
 $running = $null
 $passed = $false
 try {
-    Invoke-Setup ($common + "/LOG=`"$scratch\install.log`"") $Installer
+    Invoke-Setup ($common + '/CURRENTUSER' + "/LOG=`"$scratch\install.log`"") $Installer
     Test-Installed
     Write-Output 'install: ok'
 
@@ -257,15 +291,20 @@ try {
 
     # What an interrupted update leaves beside the program goes with the uninstall too.
     foreach ($suffix in '.old', '.new', '.probe') { Set-Content -Path "$exePath$suffix" -Value 'left by an update' }
+    Set-Content -Path (Join-Path $installDir 'deizar-update-setup-9.9.9.exe') -Value 'left by an update'
     $code = Invoke-Uninstall
     Assert-That ($code -eq 0) "the uninstaller exited with $code"
-    # The uninstaller finishes by deleting itself from a copy that runs on after it exits: wait for it.
-    $deadline = (Get-Date).AddSeconds(20)
-    while ((Test-Path $installDir) -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 250 }
-    Assert-That (-not (Test-Path $installDir)) "files were left in $installDir"
+    Wait-Gone $installDir
     Assert-That (-not (Test-Path $UninstallKey)) 'the installed-app record was left'
     foreach ($shortcut in $shortcuts.Values) { Assert-That (-not (Test-Path $shortcut)) "$shortcut was left" }
     Write-Output 'uninstall leaves nothing: ok'
+
+    $me = [Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()
+    if ($me.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
+        Test-AllUsers
+        Write-Output 'install for all users by default, reinstall and uninstall: ok'
+    }
+    else { Write-Warning 'the all-users install was not tested: it needs administrator rights' }
     $passed = $true
 }
 finally {

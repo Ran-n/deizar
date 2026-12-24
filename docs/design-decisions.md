@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:16:56.557944
-+ Revised: 	2026/12/22 23:23:27.946443
++ Revised: 	2026/12/24 18:45:42.018407
 -->
 
 # Design decisions
@@ -206,6 +206,9 @@ file came from a forge, not that the author made it. The author's apps all updat
   BLAKE3 hash and signature again, starts it and writes its process id into the note, so a setup still running
   isn't mistaken for one that stopped. A note left from a setup that did stop is reported at the next start.
   Leftover download files are removed after 40 minutes.
+- **For all users by default:** the installer proposes all users, in Program Files; one user alone stays the second
+  choice and is the only one whose updates need no administrator permission. An update keeps the mode a copy has
+  (`UsePreviousPrivileges`, which Setup honours only while `PrivilegesRequiredOverridesAllowed` includes `dialog`).
 - **Quitting during an update:** quitting mid-download cancels it, deletes the file and waits up to 5 seconds for
   the download thread. Once the install step has started, the wait is up to 60 seconds, so Deizar never exits
   halfway through putting a verified file in place.
