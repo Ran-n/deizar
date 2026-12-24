@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:16:51.347958
-+ Revised: 	2026/12/24 22:06:20.318723
++ Revised: 	2026/12/24 23:33:49.193004
 -->
 
 # Changelog
@@ -30,10 +30,17 @@ All notable changes to Deizar are listed here, newest first. The format follows
 
 - Fixed the test of a crashed release source failing on a busy computer
 - Fixed an all-users copy replacing only its program when it updates: it now runs the installer, as a copy for one user does, so the shortcuts and the uninstaller are renewed too
-- Fixed Deizar staying closed after a no to the administrator prompt of an update: it opens again and says the update wasn't installed
+- Fixed Deizar closing before the administrator prompt of an update: it now asks while it is open, and after a no it stays open and says the update wasn't installed
+- Fixed an update or an uninstall going ahead while an all-users copy was open in another person's session: both now stop and say so
+- Fixed an all-users update opening Deizar as the administrator whose password was given, instead of the person using the computer: it now stays closed in that case
+- Fixed an update's failed installer sometimes being reported only at the second start after it
 - Fixed the time converter's buttons, **Back to now** included, running past the edge of a window narrower than about 850 px: they now take three rows there
 - Fixed the converter's date being cut when the place has a long name
 - Fixed the two release keys being listed the wrong way round: the README and the app called the signing key the backup key; both were accepted, so downloads and updates of 0.1.0 are not affected
+
+### Security
+
+- Fixed the administrator step of an update keeping its files in the user's own download and temporary folders, where another program of that user could redirect them and so gain administrator rights. Those files now stay in Deizar's program folder, and the step installs exactly the bytes whose signature it checked. Copies installed for one user were not affected
 
 ## [0.1.0] - 2026-12-23
 

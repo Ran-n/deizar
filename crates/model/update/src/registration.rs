@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/09 17:10:25.711861
-+ Revised: 	2026/12/24 20:25:17.024742
++ Revised: 	2026/12/24 23:33:50.867289
 */
 
 //! Keeping the system's installed-app record at the running version after an in-app update,
@@ -122,8 +122,8 @@ pub fn is_behind_its_program(
     Ok(record.version()?.as_deref() != Some(running.to_string().as_str()))
 }
 
-/// Equal ignoring case and trailing separators (Windows paths).
-fn same_folder(a: &Path, b: &Path) -> bool {
+/// Whether two folders are the same one, ignoring case and trailing separators (Windows paths).
+pub fn same_folder(a: &Path, b: &Path) -> bool {
     let normal = |path: &Path| path.to_string_lossy().trim_end_matches(['\\', '/']).replace('/', "\\").to_lowercase();
     normal(a) == normal(b)
 }

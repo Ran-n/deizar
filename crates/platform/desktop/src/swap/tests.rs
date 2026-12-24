@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/10 08:19:51.279377
-+ Revised: 	2026/12/22 17:31:59.479693
++ Revised: 	2026/12/24 23:33:51.741345
 */
 
 use super::*;
@@ -12,9 +12,6 @@ struct FailPlacement {
 }
 
 impl SwapOps for FailPlacement {
-    fn copy(&self, from: &Path, to: &Path) -> io::Result<()> {
-        StdOps.copy(from, to)
-    }
     fn rename(&self, from: &Path, to: &Path) -> io::Result<()> {
         if to == self.program && from.to_string_lossy().ends_with(STAGED) {
             return Err(io::Error::new(io::ErrorKind::StorageFull, "disk full"));
@@ -32,9 +29,6 @@ struct FailPlacementAndRestore {
 }
 
 impl SwapOps for FailPlacementAndRestore {
-    fn copy(&self, from: &Path, to: &Path) -> io::Result<()> {
-        StdOps.copy(from, to)
-    }
     fn rename(&self, from: &Path, to: &Path) -> io::Result<()> {
         let placing = to == self.program && from.to_string_lossy().ends_with(STAGED);
         let restoring = to == self.program && from.to_string_lossy().ends_with(ASIDE);
@@ -52,6 +46,11 @@ fn accept(_: &Path) -> io::Result<()> {
     Ok(())
 }
 
+/// Writes the new program as a real swap does: a copy of `from`.
+fn copying(from: &Path) -> impl Fn(&Path) -> io::Result<()> {
+    move |to| crate::copy_new(from, to)
+}
+
 fn folder_with_program(old: &[u8]) -> (tempfile::TempDir, PathBuf, PathBuf) {
     let folder = tempfile::tempdir().unwrap();
     let program = folder.path().join("deizar.exe");
@@ -64,7 +63,7 @@ fn folder_with_program(old: &[u8]) -> (tempfile::TempDir, PathBuf, PathBuf) {
 #[test]
 fn a_swap_puts_the_new_file_in_place_and_keeps_the_old_one_aside() {
     let (folder, program, new_file) = folder_with_program(b"the old version");
-    let aside = swap_in(&program, &new_file, &StdOps, &accept).unwrap();
+    let aside = swap_in(&program, &copying(&new_file), &StdOps, &accept).unwrap();
     assert_eq!(std::fs::read(&program).unwrap(), b"the new version");
     assert_eq!(std::fs::read(&aside).unwrap(), b"the old version");
     assert_eq!(aside, folder.path().join("deizar.exe.old"));
@@ -75,7 +74,7 @@ fn a_swap_puts_the_new_file_in_place_and_keeps_the_old_one_aside() {
 fn a_failed_final_move_puts_the_old_program_back() {
     let (folder, program, new_file) = folder_with_program(b"the old version");
     let ops = FailPlacement { program: program.clone() };
-    let error = swap_in(&program, &new_file, &ops, &accept).unwrap_err();
+    let error = swap_in(&program, &copying(&new_file), &ops, &accept).unwrap_err();
     assert!(error.to_string().contains("the old program is back"), "{error}");
     assert_eq!(std::fs::read(&program).unwrap(), b"the old version");
     assert!(!sibling(&program, STAGED).exists());
@@ -86,7 +85,7 @@ fn a_failed_final_move_puts_the_old_program_back() {
 fn a_failed_restore_says_where_the_old_program_is() {
     let (folder, program, new_file) = folder_with_program(b"the old version");
     let ops = FailPlacementAndRestore { program: program.clone() };
-    let error = swap_in(&program, &new_file, &ops, &accept).unwrap_err();
+    let error = swap_in(&program, &copying(&new_file), &ops, &accept).unwrap_err();
     let text = error.to_string();
     assert!(text.contains("couldn't be put back"), "{text}");
     assert!(text.contains("rename deizar.exe.old back to its name"), "{text}");
@@ -99,7 +98,7 @@ fn a_failed_restore_says_where_the_old_program_is() {
 fn a_failed_copy_leaves_the_program_untouched() {
     let (folder, program, _) = folder_with_program(b"the old version");
     let missing = folder.path().join("no-such-download");
-    assert!(swap_in(&program, &missing, &StdOps, &accept).is_err());
+    assert!(swap_in(&program, &copying(&missing), &StdOps, &accept).is_err());
     assert_eq!(std::fs::read(&program).unwrap(), b"the old version");
     assert!(!sibling(&program, STAGED).exists());
     assert!(!sibling(&program, ASIDE).exists());
@@ -109,7 +108,7 @@ fn a_failed_copy_leaves_the_program_untouched() {
 fn a_refused_check_replaces_nothing_and_removes_the_copy() {
     let (folder, program, new_file) = folder_with_program(b"the old version");
     let refuse = |_: &Path| Err(io::Error::other("changed"));
-    assert!(swap_in(&program, &new_file, &StdOps, &refuse).is_err());
+    assert!(swap_in(&program, &copying(&new_file), &StdOps, &refuse).is_err());
     assert_eq!(std::fs::read(&program).unwrap(), b"the old version");
     assert!(!sibling(&program, STAGED).exists());
     assert!(!folder.path().join("deizar.exe.old").exists());
@@ -119,7 +118,7 @@ fn a_refused_check_replaces_nothing_and_removes_the_copy() {
 fn an_earlier_old_copy_is_replaced() {
     let (folder, program, new_file) = folder_with_program(b"the old version");
     std::fs::write(folder.path().join("deizar.exe.old"), b"older").unwrap();
-    swap_in(&program, &new_file, &StdOps, &accept).unwrap();
+    swap_in(&program, &copying(&new_file), &StdOps, &accept).unwrap();
     assert_eq!(std::fs::read(folder.path().join("deizar.exe.old")).unwrap(), b"the old version");
 }
 
@@ -136,7 +135,7 @@ fn a_file_planted_at_the_staged_name_is_never_written_through() {
     let victim = folder.path().join("victim");
     std::fs::write(&victim, b"precious").unwrap();
     std::fs::hard_link(&victim, sibling(&program, STAGED)).unwrap();
-    swap_in(&program, &new_file, &StdOps, &accept).unwrap();
+    swap_in(&program, &copying(&new_file), &StdOps, &accept).unwrap();
     assert_eq!(std::fs::read(&victim).unwrap(), b"precious");
     assert_eq!(std::fs::read(&program).unwrap(), b"the new version");
 }

@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 18:35:17.306271
-+ Revised: 	2026/12/22 18:35:17.306271
++ Revised: 	2026/12/24 23:33:51.913184
 */
 
 //! "Update and restart": the verified download and its put-in-place on the download's own thread,
@@ -158,6 +158,16 @@ impl Updater {
         (self.core.services.request_close)();
     }
 
+    /// The problem a failed put-in-place shows. An installed copy's is its installer's, which never started: the
+    /// user may only have said no to the administrator prompt, and this version goes on.
+    fn not_installed(&self, version: semver::Version, page: String, error: InstallError) -> Problem {
+        if self.core.services.replacer.installs_on_restart() {
+            Problem::SetupNotStarted { version, page }
+        } else {
+            Problem::Replace { version, page, error }
+        }
+    }
+
     /// The download or the put-in-place failed: the problem shows, unless the user cancelled.
     fn download_failed(&self, version: semver::Version, page: String, failure: Failure) {
         let problem = match failure {
@@ -167,8 +177,8 @@ impl Updater {
                 Some(Problem::Download { version, page, error })
             }
             Failure::Install(error) => {
-                log::error!(target: LOG, "the program couldn't be replaced: {error}");
-                Some(Problem::Replace { version, page, error })
+                log::error!(target: LOG, "the update couldn't be put in place: {error}");
+                Some(self.not_installed(version, page, error))
             }
         };
         {

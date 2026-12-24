@@ -1,19 +1,21 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/10 09:24:06.744056
-+ Revised: 	2026/12/22 19:12:16.678531
++ Revised: 	2026/12/24 23:33:50.420711
 */
 
 //! The fixtures the helper tests share: a program folder, an update folder, a download, the test
 //! release key, and an in-memory all-users record.
 
 use std::cell::{Cell, RefCell};
+use std::collections::BTreeMap;
 use std::io;
 use std::path::PathBuf;
 
 use deizar_desktop::{StdOps, sibling};
 
 use super::super::*;
+use crate::install::reason::REASON_NOTE;
 use crate::signature::SecretKey;
 use crate::signature::hashes::digest;
 use crate::signature::minisign::{sign, statement};
@@ -60,11 +62,15 @@ impl InstallRecord for Fake {
 #[derive(Default)]
 pub struct FakeSetup {
     pub launched: RefCell<Vec<(PathBuf, Vec<String>)>>,
+    /// the temporary folder each was given, and what was in it then
+    pub temps: RefCell<Vec<(PathBuf, usize)>>,
     pub fail: bool,
 }
 
 impl SetupLauncher for FakeSetup {
-    fn launch(&self, program: &Path, arguments: &[String]) -> io::Result<u32> {
+    fn launch(&self, program: &Path, arguments: &[String], temp: &Path) -> io::Result<u32> {
+        let held = std::fs::read_dir(temp).expect("a temporary folder that exists").count();
+        self.temps.borrow_mut().push((temp.to_path_buf(), held));
         self.launched.borrow_mut().push((program.to_path_buf(), arguments.to_vec()));
         if self.fail { Err(io::Error::other("the program won't start")) } else { Ok(4242) }
     }
@@ -125,7 +131,22 @@ impl World {
         self.run_on(&self.download, record, keys)
     }
 
+    /// Runs the helper and checks that the user's folder is as it was: a file written or removed there would be
+    /// an administrator's, in a place any program of the user's can lead elsewhere.
     pub fn run_on(&self, download: &Path, record: &Fake, keys: &[PublicKey]) -> HelperExit {
+        let before = self.updates();
+        let exit = self.run_helper(download, record, keys);
+        assert_eq!(self.updates(), before, "the user's folder was changed");
+        exit
+    }
+
+    /// Every file of the update folder, with its bytes.
+    fn updates(&self) -> BTreeMap<PathBuf, Vec<u8>> {
+        let entries = std::fs::read_dir(&self.folder).unwrap().map(|entry| entry.unwrap().path());
+        entries.map(|path| (path.clone(), std::fs::read(&path).unwrap())).collect()
+    }
+
+    fn run_helper(&self, download: &Path, record: &Fake, keys: &[PublicKey]) -> HelperExit {
         let current = Version::parse(CURRENT).unwrap();
         let trust = Trust { keys, current: &current, target: Target::WindowsX86_64 };
         let scene = Scene { program: &self.program, folder: &self.folder };
@@ -137,9 +158,14 @@ impl World {
         vec![self.key.public()]
     }
 
-    /// The reason code the helper left beside the download, if any.
+    /// The program's folder.
+    pub fn home(&self) -> &Path {
+        self.program.parent().unwrap()
+    }
+
+    /// The reason code the helper left in the program's folder, if any.
     pub fn note_code(&self) -> Option<String> {
-        let text = std::fs::read_to_string(sibling(&self.download, ".reason")).ok()?;
+        let text = std::fs::read_to_string(self.home().join(REASON_NOTE)).ok()?;
         text.split('\t').next().map(str::to_owned)
     }
 

@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 18:35:18.264778
-+ Revised: 	2026/12/24 20:25:17.374612
++ Revised: 	2026/12/24 23:33:52.163393
 */
 
 //! The flows against a local forge with a signed release: checks and their answers, the download
@@ -164,6 +164,23 @@ fn a_setup_that_cannot_start_leaves_this_copy_open_again() {
     let noted = rig.settings.get().update_failed.expect("the next start says so");
     assert!(noted.starts_with("setup 1.1.0 "), "{noted}");
     assert_eq!(*rig.replacer.reopened.lock().expect("the count"), 1);
+}
+
+#[test]
+fn a_no_to_the_administrator_prompt_leaves_the_app_open_with_its_offer() {
+    let mut options = Options::serving(Serve::Newer);
+    options.restart = Relaunch::PermissionRefused;
+    let rig = Rig::with(options);
+    check(&rig, CheckOrigin::User);
+    rig.updater.update_and_restart();
+    rig.updater.wait_for_work(WAIT);
+    assert!(matches!(rig.updater.problem(), Some(Problem::SetupNotStarted { .. })), "{:?}", rig.updater.problem());
+    assert_eq!(rig.updater.phase(), Phase::Idle);
+    assert_eq!(rig.closes.get(), 0, "the window stays");
+    assert_eq!(offered(&rig).as_deref(), Some("1.1.0"), "it can be tried again");
+    assert!(matches!(rig.updater.quit().finish(), Restart::NotNeeded));
+    assert_eq!(*rig.replacer.reopened.lock().expect("the count"), 0);
+    assert!(rig.settings.get().update_failed.is_none(), "it was already said");
 }
 
 #[test]

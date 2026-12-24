@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/09 17:10:27.079997
-+ Revised: 	2026/12/22 17:31:55.206019
++ Revised: 	2026/12/24 23:33:51.342214
 */
 
 //! Replacing a program file. The swap order is in [`crate::swap`]: the copy first, then the old
@@ -10,6 +10,7 @@
 use std::io;
 use std::path::{Path, PathBuf};
 
+use crate::fresh::copy_new;
 use crate::swap::{StdOps, swap_in};
 
 /// Puts `new_program` in place of `program`, after `verify` has checked the copy beside it. On Unix
@@ -25,7 +26,7 @@ pub fn replace_program(
         use std::os::unix::fs::PermissionsExt;
         std::fs::set_permissions(new_program, std::fs::Permissions::from_mode(0o755))?;
     }
-    swap_in(program, new_program, &StdOps, verify)
+    swap_in(program, &|to: &Path| copy_new(new_program, to), &StdOps, verify)
 }
 
 /// Deletes `path` once the process that holds it has exited. On Windows a running `.exe` can't be

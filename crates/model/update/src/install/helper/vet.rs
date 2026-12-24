@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/10 09:24:06.552735
-+ Revised: 	2026/12/22 19:12:08.041682
++ Revised: 	2026/12/24 23:33:50.520919
 */
 
 //! Which files the administrator's copy will read: an ordinary file named with the download prefix,
@@ -9,18 +9,16 @@
 //! from being led elsewhere through a link; the signature and the hash are what make a file trusted.
 
 use std::fs::Metadata;
-use std::io::{self, Read};
+use std::io;
 use std::path::{Path, PathBuf};
 
-use deizar_desktop::sibling;
+use deizar_desktop::{read_plain, sibling};
 
-use crate::install::{DOWNLOAD_PREFIX, PENDING_NOTE};
+use crate::install::DOWNLOAD_PREFIX;
 
 /// The `.minisig` text is at most this long (a real one is about 350 bytes).
 const SIGNATURE_LIMIT: u64 = 1024;
 const SIGNATURE_SUFFIX: &str = ".minisig";
-/// The pending-setup note is a few lines; this caps what is read from the user's folder.
-const PENDING_LIMIT: u64 = 2048;
 /// `FILE_ATTRIBUTE_REPARSE_POINT`: symbolic links, junctions and other reparse points.
 #[cfg(windows)]
 const REPARSE_POINT: u32 = 0x400;
@@ -42,27 +40,20 @@ pub fn vet_download(download: &Path, folder: &Path) -> io::Result<PathBuf> {
 
 /// The `.minisig` text beside the download, read after the same checks as the download.
 pub fn read_signature(download: &Path, folder: &Path) -> io::Result<String> {
-    read_capped(&sibling(download, SIGNATURE_SUFFIX), folder, SIGNATURE_LIMIT)
-}
-
-/// The pending-setup note in the update folder, read after the same checks as the download. Its
-/// text is only used for the setup's page and the process id; the helper writes its own log path.
-pub fn read_pending(folder: &Path) -> io::Result<String> {
-    read_capped(&folder.join(PENDING_NOTE), folder, PENDING_LIMIT)
-}
-
-/// The text of a plain file in the folder, at most `limit` bytes.
-fn read_capped(path: &Path, folder: &Path, limit: u64) -> io::Result<String> {
-    let path = vet_plain_file(path, folder)?;
-    // Read through one handle and never past the limit: the folder is the user's, so the file can
-    // grow between a size check and the read.
-    let mut bytes = Vec::new();
-    std::fs::File::open(path)?.take(limit + 1).read_to_end(&mut bytes)?;
-    // Measured before decoding, so an oversized file cut mid-character is still "too large".
-    if bytes.len() as u64 > limit {
-        return Err(refuse("the file is too large"));
-    }
+    let bytes = read_vetted(&sibling(download, SIGNATURE_SUFFIX), folder, SIGNATURE_LIMIT)?;
     String::from_utf8(bytes).map_err(|error| io::Error::new(io::ErrorKind::InvalidData, error))
+}
+
+/// The download's bytes, at most `limit` of them, read once: what is checked is what is written and run, whatever
+/// happens to the file afterwards.
+pub fn read_download(download: &Path, folder: &Path, limit: u64) -> io::Result<Vec<u8>> {
+    read_vetted(download, folder, limit)
+}
+
+/// The folder is the user's and can change between the check of the path and the read, so the read checks the file
+/// it opened again, and never goes past the limit.
+fn read_vetted(path: &Path, folder: &Path, limit: u64) -> io::Result<Vec<u8>> {
+    read_plain(&vet_plain_file(path, folder)?, limit)
 }
 
 /// Checks a path is an ordinary file whose canonical parent is the canonical folder.

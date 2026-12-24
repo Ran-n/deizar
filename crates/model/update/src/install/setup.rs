@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/21 17:10:49.010956
-+ Revised: 	2026/12/24 20:25:16.724327
++ Revised: 	2026/12/24 23:33:50.698508
 */
 
 //! An installed copy updates through its installer, so the shortcuts, the uninstaller and the
@@ -40,7 +40,7 @@ pub struct SetupRun<'a> {
     pub folder: &'a Path,
     /// Setup's own log, kept for a failure.
     pub log: &'a Path,
-    /// The note the setup deletes when it finishes.
+    /// The file the setup deletes when it finishes: the app's note, or an administrator's [`ADMIN_PID`].
     pub note: &'a Path,
     pub running: RunningCopy,
     /// Said to the setup, which would otherwise look for itself, and with both an all-users record and this
@@ -50,7 +50,8 @@ pub struct SetupRun<'a> {
 
 impl SetupRun<'_> {
     /// The setup's command line. `/WAITQUIT` makes it wait for the running copy to end before it
-    /// replaces anything. The setup always reopens the app as a window when it ends, finished or not.
+    /// replaces anything. The setup reopens the app as a window when it ends, finished or not, unless it runs as
+    /// another account than the one signed in, which would open it as theirs.
     pub fn arguments(&self) -> Vec<String> {
         let mut arguments: Vec<String> = SILENT.iter().map(|flag| (*flag).to_owned()).collect();
         arguments.push(mode_switch(self.installed_for).to_owned());
@@ -71,6 +72,14 @@ fn mode_switch(installed_for: InstalledFor) -> &'static str {
         InstalledFor::AllUsers => "/ALLUSERS",
     }
 }
+
+/// The log of an administrator's setup, in the program's own folder. Nothing of an administrator's goes to the
+/// user's download folder: any program of theirs could make a link of it and lead the file elsewhere.
+pub const ADMIN_LOG: &str = "deizar-update-setup.log";
+/// The process id of an administrator's setup, beside its log. The setup deletes it as it ends.
+pub const ADMIN_PID: &str = "deizar-setup.pid";
+/// The temporary folder of an administrator's setup, in the same place.
+pub const ADMIN_TEMP: &str = "deizar-update-temp";
 
 /// The note's name in the download folder. Not a download's name, so the age-based clean-up
 /// leaves it: it is read and deleted at the next start.
@@ -121,6 +130,16 @@ pub fn setup_log_name(version: &Version) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The uninstaller removes what an administrator's update leaves beside the program.
+    #[test]
+    fn the_uninstaller_knows_every_file_of_an_administrators_update() {
+        let script = include_str!(concat!(env!("DEIZAR_REPO"), "/packaging/windows/deizar.iss"));
+        for name in [ADMIN_PID, ADMIN_TEMP, super::super::reason::REASON_NOTE, "deizar-update-setup*"] {
+            assert!(script.contains(&format!("Name: \"{{app}}\\{name}\"")), "{name}");
+        }
+        assert!(ADMIN_LOG.starts_with("deizar-update-setup"));
+    }
 
     #[test]
     fn the_setup_runs_silent_into_the_running_folder_and_waits_for_the_copy() {

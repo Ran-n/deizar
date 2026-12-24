@@ -1,13 +1,13 @@
 <#
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/02 09:12:32.150000
-+ Revised: 	2026/12/24 18:45:42.609021
++ Revised: 	2026/12/24 23:33:52.724935
 #>
 
 # Tests the Windows setup silently: refuses to run while Deizar is installed on this account, then installs,
 # reinstalls over itself and over a running copy, runs the update route the app uses (wait for the closing copy,
-# renew the shortcut spelling, delete the note, reopen the app; and give up on a copy that doesn't close), refuses
-# to uninstall a running copy, and uninstalls, checking that nothing is left. That copy is this user's alone; only its
+# renew the shortcut spelling, delete the note, reopen the app; and give up on a copy that doesn't close, or one open in
+# another person's session), refuses to uninstall a running copy, and uninstalls, checking that nothing is left. That copy is this user's alone; only its
 # first install says so, so the later runs also show that Setup keeps the mode. With administrator rights it then installs
 # as a new user would, for all users, reinstalls over that, and uninstalls it.
 #
@@ -81,13 +81,18 @@ function Invoke-Uninstall {
     (Start-Process -FilePath $uninstaller -ArgumentList $silent -Wait -PassThru).ExitCode
 }
 
-# Whether the running mark of a copy in the scratch folder exists: the mutex the uninstaller and Setup check
-# (folder_mutex_name in crates/platform/desktop/src/running_mark.rs). A copy running elsewhere has another name.
-function Test-RunningMark {
+# The running mark of a copy in the scratch folder: the mutex the uninstaller and Setup check (folder_mutex_name in
+# crates/platform/desktop/src/running_mark.rs). A copy running elsewhere has another name.
+function Get-MarkName {
     # A-Z only, as Inno Setup's Lowercase and the app's to_ascii_lowercase do.
     $folder = [regex]::Replace($installDir, '[A-Z]', { param($m) $m.Value.ToLowerInvariant() }).Replace('\', '/').Replace(',', ';').TrimEnd('/')
+    "deizar-running:$folder"
+}
+
+# Whether that mark exists in this session, or with -Name 'Global\...' in the whole computer.
+function Test-RunningMark([string]$Name = (Get-MarkName)) {
     # SYNCHRONIZE access is enough to see that it exists.
-    $handle = [Win32.Mutex]::OpenMutexW(0x00100000, $false, "deizar-running:$folder")
+    $handle = [Win32.Mutex]::OpenMutexW(0x00100000, $false, $Name)
     if ($handle -eq [IntPtr]::Zero) { return $false }
     [Win32.Mutex]::CloseHandle($handle) | Out-Null
     $true
@@ -103,6 +108,7 @@ function Start-Installed {
     $deadline = (Get-Date).AddSeconds(20)
     while (-not (Test-RunningMark) -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 250 }
     Assert-That (Test-RunningMark) 'the installed program never marked itself running'
+    Assert-That (Test-RunningMark "Global\$(Get-MarkName)") 'other sessions can''t see that the installed program is running'
     $process
 }
 
@@ -120,7 +126,7 @@ function Stop-Installed($process) {
 
 # Starts Setup the way the app's own update does (crates/model/update/src/install/setup.rs): silent, into the scratch
 # folder, with the note the setup deletes when it finishes, and the wait for the closing copy.
-function Start-Update([int]$wait) {
+function Start-Update([int]$wait, [string]$note = $updateNote) {
     $arguments = $silent + @("`"/DIR=$installDir`"", "`"/LOG=$updates\setup.log`"", "`"/PENDING=$note`"", "/WAITQUIT=$wait")
     Start-Process -FilePath $Installer -ArgumentList $arguments -PassThru
 }
@@ -222,6 +228,10 @@ New-Item -ItemType Directory -Force $scratch | Out-Null
 $updates = Join-Path $scratch 'up dates'
 New-Item -ItemType Directory -Force $updates | Out-Null
 $note = Join-Path $updates 'deizar-setup-pending.txt'
+# Setup run by an administrator deletes only in the program's folder, where such an update keeps its note.
+$me = [Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()
+$admin = $me.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+$updateNote = if ($admin) { Join-Path $installDir 'deizar-setup.pid' } else { $note }
 $common = $silent + @("/DIR=`"$installDir`"", '/TASKS=desktopicon')
 $previousConfig = $env:DEIZAR_CONFIG_DIR
 $env:DEIZAR_CONFIG_DIR = $configDir
@@ -251,7 +261,7 @@ try {
         [IO.File]::Move("$shortcut.tmp", $odd)
     }
     $running = Start-Installed
-    Set-Content -Path $note -Value 'pending'
+    Set-Content -Path $updateNote -Value 'pending'
     $setup = Start-Update 60
     Start-Sleep -Seconds 2
     Assert-That (-not $setup.HasExited) 'setup didn''t wait for the closing copy'
@@ -259,7 +269,7 @@ try {
     Stop-Installed $running
     Assert-That ($setup.WaitForExit(120000)) 'the update''s setup didn''t finish'
     Assert-That ($setup.ExitCode -eq 0) "the update's setup exited with $($setup.ExitCode)"
-    Assert-That (-not (Test-Path $note)) 'setup left the update''s note'
+    Assert-That (-not (Test-Path $updateNote)) 'setup left the update''s note'
     Test-Installed
     foreach ($shortcut in $shortcuts.Values) {
         # Listed, not asked for by path: only a listing gives the spelling on disk.
@@ -271,7 +281,7 @@ try {
 
     # A copy that doesn't close in time: Setup stops before changing anything, keeps the note, and the copy runs on.
     Set-Content -Path $note -Value 'pending'
-    $setup = Start-Update 2
+    $setup = Start-Update 2 $note
     Assert-That ($setup.WaitForExit(60000)) 'the update''s setup didn''t give up'
     Assert-That ($setup.ExitCode -ne 0) 'setup went on although the copy was still running'
     Assert-That (Test-Path $note) 'setup deleted the note of an update it didn''t finish'
@@ -282,6 +292,36 @@ try {
     Remove-Item $note
     Write-Output 'the app''s own update gives up on a copy that doesn''t close, keeps the note: ok'
 
+    # A copy open in another person's session holds only the computer's mark here: nothing changes under it.
+    $before = (Get-Item $exePath).LastWriteTimeUtc
+    $elsewhere = New-Object Threading.Mutex($false, "Global\$(Get-MarkName)")
+    try {
+        Set-Content -Path $note -Value 'pending'
+        $setup = Start-Update 2 $note
+        Assert-That ($setup.WaitForExit(60000)) 'the update''s setup didn''t give up on another session''s copy'
+        Assert-That ($setup.ExitCode -ne 0) 'setup went on although a copy is open in another session'
+        Assert-That ((Get-Item $exePath).LastWriteTimeUtc -eq $before) 'setup changed a program open in another session'
+        # The app comes back in this session, where it isn't open.
+        Stop-Installed (Wait-Reopened)
+        Assert-That ((Invoke-Uninstall) -ne 0) 'the uninstaller went ahead although a copy is open in another session'
+        Assert-That (Test-Path $exePath) 'the refused uninstall removed the program'
+    }
+    finally { $elsewhere.Dispose() }
+    Remove-Item $note
+    Write-Output 'update and uninstall refused while open in another session: ok'
+
+    if ($admin) {
+        # The update folder is the user's: an older version's update names its note there, and an administrator leaves it.
+        Set-Content -Path $note -Value 'pending'
+        $setup = Start-Update 2 $note
+        Assert-That ($setup.WaitForExit(120000)) 'the older version''s update didn''t finish'
+        Assert-That ($setup.ExitCode -eq 0) "the older version's update exited with $($setup.ExitCode)"
+        Assert-That (Test-Path $note) 'an administrator''s setup deleted a file outside the program''s folder'
+        Stop-Installed (Wait-Reopened)
+        Remove-Item $note
+        Write-Output 'an administrator''s setup leaves the user''s folder alone: ok'
+    }
+
     # Uninstall refuses while the program runs, and leaves everything in place.
     $running = Start-Installed
     Assert-That ((Invoke-Uninstall) -ne 0) 'the uninstaller went ahead while the program was running'
@@ -291,7 +331,11 @@ try {
 
     # What an interrupted update leaves beside the program goes with the uninstall too.
     foreach ($suffix in '.old', '.new', '.probe') { Set-Content -Path "$exePath$suffix" -Value 'left by an update' }
-    Set-Content -Path (Join-Path $installDir 'deizar-update-setup-9.9.9.exe') -Value 'left by an update'
+    foreach ($name in 'deizar-update-setup-9.9.9.exe', 'deizar-update-setup.log', 'deizar-setup.pid', 'deizar-update.reason') {
+        Set-Content -Path (Join-Path $installDir $name) -Value 'left by an update'
+    }
+    New-Item -ItemType Directory (Join-Path $installDir 'deizar-update-temp\is-LEFT.tmp') | Out-Null
+    Set-Content -Path (Join-Path $installDir 'deizar-update-temp\is-LEFT.tmp\setup.tmp') -Value 'left by an update'
     $code = Invoke-Uninstall
     Assert-That ($code -eq 0) "the uninstaller exited with $code"
     Wait-Gone $installDir
@@ -299,8 +343,7 @@ try {
     foreach ($shortcut in $shortcuts.Values) { Assert-That (-not (Test-Path $shortcut)) "$shortcut was left" }
     Write-Output 'uninstall leaves nothing: ok'
 
-    $me = [Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()
-    if ($me.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
+    if ($admin) {
         Test-AllUsers
         Write-Output 'install for all users by default, reinstall and uninstall: ok'
     }

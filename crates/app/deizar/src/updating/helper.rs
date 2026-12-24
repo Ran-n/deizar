@@ -1,18 +1,19 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 18:35:19.902833
-+ Revised: 	2026/12/22 19:12:22.129570
++ Revised: 	2026/12/24 23:33:49.527223
 */
 
 //! The administrator's run, `deizar --replace-installed <download>`, handled in `main` before any
 //! window, log file or lock. It logs to the terminal only, and trusts nothing it is given: the
-//! signature decides (see the model's helper). Its exit code is the report.
+//! signature decides (see the model's helper). Its exit code, and the note it
+//! leaves in the program's folder, are the report.
 
 use std::io;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
-use deizar_desktop::{StdOps, launch_detached_pid};
+use deizar_desktop::{StdOps, launch_detached_in};
 use deizar_update::signature::built_in_keys;
 use deizar_update::{Build, HelperPorts, Scene, SetupLauncher, Trust, build, current_version, run_helper};
 
@@ -23,8 +24,8 @@ use super::record::WindowsRecord;
 struct DetachedSetup;
 
 impl SetupLauncher for DetachedSetup {
-    fn launch(&self, program: &Path, arguments: &[String]) -> io::Result<u32> {
-        launch_detached_pid(program, arguments)
+    fn launch(&self, program: &Path, arguments: &[String], temp: &Path) -> io::Result<u32> {
+        launch_detached_in(program, arguments, temp)
     }
 }
 

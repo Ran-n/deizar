@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:16:56.557944
-+ Revised: 	2026/12/24 20:25:17.899600
++ Revised: 	2026/12/24 23:33:52.408152
 -->
 
 # Design decisions
@@ -199,17 +199,28 @@ file came from a forge, not that the author made it. The author's apps all updat
   installed copy (the folder an installed-app record names, this user's or the machine's, is the program's
   folder) is offered the release's
   setup instead, verified the same way, and runs it when Deizar closes to restart, silently
-  (`/VERYSILENT /SUPPRESSMSGBOXES /NORESTART`, `/DIR`, a log and a note in the download folder), so the
+  (`/VERYSILENT /SUPPRESSMSGBOXES /NORESTART`, `/DIR`, a log and a note), so the
   shortcuts, the uninstaller and the record are renewed exactly as a fresh install would. The setup waits for
   the closing copy by its running mark and reopens Deizar when it ends. The setup is told the mode the copy has
-  (`/CURRENTUSER` or `/ALLUSERS`): with a record of each kind it would take its default for either. A copy
-  installed for all users runs the
-  same setup through an elevated run of its own program (`--replace-installed <download>`, one administrator
-  prompt): that run trusts nothing it is given, copies the setup into the program folder, checks the copy's
-  BLAKE3 hash and signature again, starts it and writes its process id into the note, so a setup still running
-  isn't mistaken for one that stopped. A setup that can't be started, as after a no to that prompt, leaves this
-  version in place: Deizar opens again and says so. A note left from a setup that did stop is reported at the next start.
-  Leftover download files are removed after 40 minutes.
+  (`/CURRENTUSER` or `/ALLUSERS`): with a record of each kind it would take its default for either. A note
+  left from a setup that stopped is reported at the next start. Leftover download files are removed after 40 minutes.
+- **Installing as an administrator:** a copy whose record is the machine's runs the same setup through an elevated
+  run of its own program (`--replace-installed <download>`, one administrator prompt). The record decides this, not
+  whether the folder can be written. A portable copy in a folder the user can't write swaps its exe the same way.
+  - The prompt comes while Deizar is still open. After a no, or when the elevated run refuses, Deizar stays open and
+    says the update wasn't installed. After a yes the setup waits for Deizar to close.
+  - The elevated run trusts nothing it is given. It opens the download once, without following a link, reads it into
+    memory (200 MiB at most) and checks those bytes against the signature. Only they are written and run.
+  - The download folder belongs to the user, and any program of theirs can turn it into a link at any moment, even
+    after it was checked. So nothing elevated writes or deletes there. The checked copy, the setup's log
+    (`deizar-update-setup.log`), its process id (`deizar-setup.pid`), its temporary folder (`deizar-update-temp`) and
+    the reason of a refusal (`deizar-update.reason`) stay in the program's folder, and the uninstaller removes them.
+  - The temporary folder is there because Inno Setup unpacks its second stage into it and starts it by path. In
+    the user's own Temp, a program of theirs could move that folder away and put another in its place.
+  - The app's own note in the download folder is the app's to delete. An elevated setup deletes a note only in the
+    program's folder, also when an older version's command line names one elsewhere.
+  - The setup reopens Deizar only when it runs as the person whose session it is. When Windows asked for another
+    account's password, Deizar would open as that administrator, so the user opens it again.
 - **For all users by default:** the installer proposes all users, in Program Files; one user alone stays the second
   choice and is the only one whose updates need no administrator permission. An update keeps the mode a copy has
   (`UsePreviousPrivileges`, which Setup honours only while `PrivilegesRequiredOverridesAllowed` includes `dialog`).
@@ -233,6 +244,11 @@ one. Checking the proof first means a forged release costs two small requests, n
 - No operating-system code signing. The first download from a release page isn't covered by the signature,
   only updates are, so Windows may warn about the first download (the README says so).
 - No rollback to an older version.
+- An all-users copy in a folder other people can write to (chosen by hand; Program Files isn't one) is only as safe as
+  that folder: whoever can change `deizar.exe` can change what the administrator prompt runs.
+- The elevated run of 0.1.0 still leaves its notes in the download folder. Only a copy of 0.1.0 in a folder that needs
+  an administrator is concerned (installed for all users, which was not its default, or portable), and only for its
+  last update.
 - A forge that reports a higher version counts as the newest offer. Its download then fails the signature check,
   and the error is shown.
 - The build attestation proves that the release workflow built a file, not that the workflow was honest.
@@ -268,11 +284,16 @@ requires it can't reach the update servers; the app then reports the failed chec
 the user to quit before an uninstall.
 
 **Decision:** a running copy holds a named mutex (`platform/desktop/src/running_mark.rs`), one for any copy
-and one named after its install folder. The installer checks these; they are not a lock on starting. Two
+and one named after its install folder. The second is also held for the whole computer (`Global\`), so the
+installer sees a copy open in another person's session. Everybody may see that one, whoever opened the first copy;
+a copy that can't hold it logs that and runs on. The installer checks the folder's two names: it closes or waits for
+a copy of its own session, and stops before changing anything when the only copy is in another. With one open in each,
+it closes its own session's and then fails on the program file, which is in use. The marks are not a lock on starting. Two
 copies can run at once: each reads the same settings file, and the last one to save wins.
 
 **Consequences:** the installer always knows whether the app runs. Running two copies is not blocked,
-and both write the same settings file.
+and both write the same settings file. Another account on the computer can hold the computer's mark on purpose and so
+hold up an update or an uninstall, but nothing more. A copy of 0.1.0 has no such mark and isn't seen from another session.
 
 **Status:** Accepted; Deizar has no single-instance lock.
 

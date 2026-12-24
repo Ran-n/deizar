@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 18:35:18.750564
-+ Revised: 	2026/12/22 18:35:18.750564
++ Revised: 	2026/12/24 23:33:52.317181
 */
 
 //! The sentences in each language: every placeholder filled, the system's own words never shown,
@@ -65,6 +65,12 @@ fn problem_lines(language: Language) -> Vec<String> {
             language,
             "C:/app/deizar.exe",
             &InstallError::Administrator { reason: Some(HelperReason::Checksum), detail: "x".to_owned() },
+            page,
+        ),
+        words::replace_failed(
+            language,
+            "C:/app/deizar.exe",
+            &InstallError::Administrator { reason: Some(HelperReason::Refused), detail: "x".to_owned() },
             page,
         ),
         words::replace_failed(

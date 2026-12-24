@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:16:59.098873
-+ Revised: 	2026/12/24 18:45:42.146263
++ Revised: 	2026/12/24 23:33:52.505806
 -->
 
 # Developing Deizar
@@ -101,8 +101,9 @@ allowed), `DEIZAR_UPDATE_KEY` (a test key in place of the built-in ones) and `DE
 folder). Release builds ignore every one of them, so the tests run the whole path against a local server.
 
 **Installer test:** `packaging\windows\test-installer.ps1` installs silently into a scratch folder, checks the
-program, its `--version`, both shortcuts and the installed-app record, installs again over itself, uninstalls, and
-fails if anything is left. That installation is for the current user; with administrator rights, as on the release
+program, its `--version`, both shortcuts and the installed-app record, installs again over itself, runs the app's own
+update (also with a copy that doesn't close, and with one open in another session), uninstalls, and
+fails if anything is left. With administrator rights it also checks that such an update leaves the user's folder alone. That installation is for the current user; with administrator rights, as on the release
 runner, it also installs with no choice made, which must be for all users, in Program Files. It refuses to run while
 Deizar is installed on the account.
 

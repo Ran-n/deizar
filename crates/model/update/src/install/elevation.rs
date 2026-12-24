@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/10 08:19:51.743531
-+ Revised: 	2026/12/24 20:25:15.799780
++ Revised: 	2026/12/24 23:33:49.996283
 */
 
 //! Choosing how the program is replaced: directly, or through the administrator's copy of this
@@ -12,7 +12,7 @@ use std::path::Path;
 
 use deizar_desktop::sibling;
 
-use crate::install::reason::{Note, take_note};
+use crate::install::reason::{Note, read_note};
 use crate::install::{InstallError, Staged};
 use crate::registration::InstalledFor;
 
@@ -48,15 +48,14 @@ pub fn route(probe: io::Result<()>) -> io::Result<Route> {
     }
 }
 
-/// The route for an installed copy's setup. The administrator's run installs for all users, so one user's own
-/// copy never takes it: it may be answered by another account, and it would change whose copy this is.
-pub fn setup_route(probe: io::Result<()>, installed_for: InstalledFor) -> io::Result<Route> {
-    match (route(probe)?, installed_for) {
-        (Route::Elevated, InstalledFor::OneUser) => Err(io::Error::new(
-            io::ErrorKind::PermissionDenied,
-            "this user can't write to the folder of their own copy",
-        )),
-        (way, _) => Ok(way),
+/// The route for an installed copy's setup. The record decides: a copy for all users is the administrator's to
+/// update even where this user could write, and one user's own copy never goes to the administrator, who may be
+/// another account and would change whose copy it is. A folder of their own they can't write is an error, found
+/// by `probe`.
+pub fn setup_route(installed_for: InstalledFor, probe: impl FnOnce() -> io::Result<()>) -> io::Result<Route> {
+    match installed_for {
+        InstalledFor::AllUsers => Ok(Route::Elevated),
+        InstalledFor::OneUser => probe().map(|()| Route::Direct),
     }
 }
 
@@ -78,8 +77,8 @@ fn write_fresh(path: &Path, bytes: &[u8]) -> io::Result<()> {
 }
 
 /// Runs the helper for a verified download. The download's signature is written beside it first,
-/// so the helper can check it; both files are removed or consumed afterwards. `run` starts the
-/// program with the arguments, elevated, and returns its exit code.
+/// so the helper can check it, and removed afterwards. `run` starts the program with the arguments, elevated,
+/// and returns its exit code. The helper's note is in the program's folder, where it stays.
 pub fn run_elevated_replace(
     program: &Path,
     file: &dyn Staged,
@@ -93,7 +92,8 @@ pub fn run_elevated_replace(
     if let Err(error) = std::fs::remove_file(&signature) {
         tracing::warn!(target: "deizar::update", %error, "the signature copy couldn't be removed");
     }
-    let note = take_note(file.path()).unwrap_or_else(|error| {
+    let folder = program.parent().unwrap_or_else(|| Path::new(""));
+    let note = read_note(folder).unwrap_or_else(|error| {
         tracing::warn!(target: "deizar::update", %error, "the administrator's note couldn't be read");
         None
     });

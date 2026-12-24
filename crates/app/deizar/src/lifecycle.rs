@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 18:54:43.294346
-+ Revised: 	2026/12/22 23:36:50.234134
++ Revised: 	2026/12/24 23:33:49.350964
 */
 
 //! The process around the window: logging and panics, `--version`, reading the settings, the start
@@ -102,7 +102,7 @@ fn read_settings(store: &ConfigStore) -> (Settings, Option<AppError>) {
 fn launch(logger: &'static FileLogger) -> Result<(), String> {
     let system_language = Language::from_system();
     // for the installer: Setup and Uninstall see this copy is running; held until the process ends
-    let _running = hold_running_mark();
+    let _running = deizar_desktop::RunningMark::hold();
     let store = ConfigStore::default_location().map_err(|error| error_message(system_language, &error))?;
     let (saved, problem) = read_settings(&store);
     // raised where settings from a newer Deizar are met: the updater then checks at once
@@ -156,12 +156,6 @@ fn select_window_backend() -> Result<(), String> {
         .with_winit_window_attributes_hook(|attributes| attributes.with_theme(theme::window_theme()))
         .select()
         .map_err(|error| format!("the window system can't start: {error}"))
-}
-
-fn hold_running_mark() -> Option<deizar_desktop::RunningMark> {
-    deizar_desktop::RunningMark::hold()
-        .inspect_err(|error| log::warn!("the installer won't see this copy is running: {error}"))
-        .ok()
 }
 
 /// Every quit path ends here, after the event loop: the timers stop, a download is cancelled (or a

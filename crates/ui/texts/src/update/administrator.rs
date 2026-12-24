@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:14:41.890338
-+ Revised: 	2026/12/22 19:14:41.890338
++ Revised: 	2026/12/24 23:33:51.828756
 */
 
 //! The administrator's copy's reasons, as one sentence each for the banner.
@@ -18,8 +18,14 @@ pub(super) fn helper_reason(language: Language, reason: HelperReason) -> &'stati
 }
 
 /// The sentence for a reason in English, Spanish and Galician, in that order.
+#[expect(clippy::too_many_lines, reason = "a flat table: one entry per reason")]
 fn sentences(reason: HelperReason) -> [&'static str; 3] {
     match reason {
+        HelperReason::Refused => [
+            "the download isn't an ordinary file in Deizar's update folder",
+            "la descarga no es un archivo normal de la carpeta de actualizaciones de Deizar",
+            "a descarga non é un ficheiro normal do cartafol de actualizacións de Deizar",
+        ],
         HelperReason::Unsigned => [
             "the download isn't signed with Deizar's release key",
             "la descarga no está firmada con la clave de publicación de Deizar",

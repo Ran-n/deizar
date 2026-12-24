@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 18:35:17.535242
-+ Revised: 	2026/12/22 19:40:54.722299
++ Revised: 	2026/12/24 23:33:52.076748
 */
 
 //! The updater's rules, as plain data and functions with no window, thread or timer, so every one
@@ -83,7 +83,7 @@ pub enum Problem {
     Replace { version: Version, page: String, error: InstallError },
     /// An installer started on the way out stopped before it finished; `log` says why.
     SetupStopped { version: Version, log: PathBuf, page: String },
-    /// The installer couldn't be started on the way out: nothing was installed.
+    /// The installer couldn't be started, as after a no to the administrator prompt: nothing was installed.
     SetupNotStarted { version: Version, page: String },
     /// The program was put in place but couldn't be started as the app closed.
     RestartFailed,

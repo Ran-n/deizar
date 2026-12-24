@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/09 17:10:25.614743
-+ Revised: 	2026/12/24 20:25:15.631809
++ Revised: 	2026/12/24 23:33:49.926082
 */
 
 //! Putting a verified download in place of the running program, restarting it, and clearing
@@ -33,7 +33,10 @@ pub use elevation::{
 pub use helper::{HelperExit, HelperPorts, Scene, SetupLauncher, Trust, run_helper};
 pub use reason::HelperReason;
 pub use replacing::{Replacement, copy_has_hash, replace_program_file};
-pub use setup::{PENDING_NOTE, PendingSetup, RunningCopy, SetupRun, setup_log_name, staged_setup_name};
+pub use setup::{
+    ADMIN_LOG, ADMIN_PID, ADMIN_TEMP, PENDING_NOTE, PendingSetup, RunningCopy, SetupRun, setup_log_name,
+    staged_setup_name,
+};
 
 /// A verified download, as the replacement needs it: where it is, its BLAKE3 hash, and the
 /// `.minisig` text the administrator's copy checks.
@@ -80,8 +83,8 @@ pub trait Replacer: Send + Sync {
         deizar_desktop::launch_detached(program, arguments)
     }
 
-    /// Whether [`Replacer::restart`] runs a setup, which installs the update, rather than an
-    /// already replaced program: a failure to start it means nothing was updated.
+    /// Whether the update is installed by a setup, rather than by replacing the program: a failure to start it,
+    /// in [`Replacer::replace`] or [`Replacer::restart`], means nothing was updated.
     fn installs_on_restart(&self) -> bool {
         false
     }

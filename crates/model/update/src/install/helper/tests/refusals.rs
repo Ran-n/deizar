@@ -1,11 +1,11 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/10 09:24:06.959917
-+ Revised: 	2026/12/22 19:12:18.294331
++ Revised: 	2026/12/24 23:33:50.259315
 */
 
-//! Every way the helper refuses: nothing is replaced, and a note says why when the file is one the
-//! helper may write beside.
+//! Every way the helper refuses: nothing is replaced, and a note in the program's folder
+//! says why. The fixture checks that the update folder stays as it was.
 
 use deizar_desktop::sibling;
 
@@ -16,7 +16,7 @@ use crate::signature::hashes::digest;
 use crate::signature::minisign::sign;
 
 #[test]
-fn a_download_outside_the_update_folder_is_refused_and_gets_no_note() {
+fn a_download_outside_the_update_folder_is_refused() {
     let world = world(b"new version");
     let elsewhere = tempfile::tempdir().unwrap();
     let outside = elsewhere.path().join("deizar-update-9");
@@ -25,7 +25,8 @@ fn a_download_outside_the_update_folder_is_refused_and_gets_no_note() {
     std::fs::copy(sibling(&world.download, ".minisig"), sibling(&outside, ".minisig")).unwrap();
     assert_eq!(world.run_on(&outside, &Fake::absent(), &world.trusted()), HelperExit::Failed);
     assert_eq!(world.program_bytes(), b"old version");
-    assert!(!sibling(&outside, ".reason").exists(), "a path outside the folder never gets a note");
+    assert_eq!(world.note_code().as_deref(), Some("refused"));
+    assert_eq!(std::fs::read_dir(elsewhere.path()).unwrap().count(), 2, "nothing is written beside it");
 }
 
 #[test]
@@ -37,7 +38,7 @@ fn a_file_without_the_download_prefix_is_refused() {
     std::fs::copy(sibling(&world.download, ".minisig"), sibling(&evil, ".minisig")).unwrap();
     assert_eq!(world.run_on(&evil, &Fake::absent(), &world.trusted()), HelperExit::Failed);
     assert_eq!(world.program_bytes(), b"old version");
-    assert!(!sibling(&evil, ".reason").exists());
+    assert_eq!(world.note_code().as_deref(), Some("refused"));
 }
 
 #[test]
@@ -106,4 +107,14 @@ fn a_download_that_is_not_the_signed_bytes_is_refused_and_nothing_is_replaced() 
     assert_eq!(world.program_bytes(), b"old version");
     assert!(!world.program.with_file_name("deizar.exe.new").exists());
     assert!(!world.program.with_file_name("deizar.exe.old").exists());
+}
+
+#[test]
+fn a_success_clears_the_note_of_an_earlier_refusal() {
+    let world = world(b"new version");
+    assert_eq!(world.run(&Fake::absent(), &world.trusted()), HelperExit::Failed);
+    assert_eq!(world.note_code().as_deref(), Some("unsigned"));
+    world.sign_newer(b"new version");
+    assert_eq!(world.run(&Fake::absent(), &world.trusted()), HelperExit::Done);
+    assert_eq!(world.note_code(), None);
 }

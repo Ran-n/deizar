@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 16:16:43.058217
-+ Revised: 	2026/12/22 17:31:47.822132
++ Revised: 	2026/12/24 23:33:50.955499
 */
 
 //! Files created fresh: whatever stood at the name (a file left by an interrupted run, or a link
@@ -9,7 +9,7 @@
 //! written through a link.
 
 use std::fs::{File, OpenOptions};
-use std::io;
+use std::io::{self, Write};
 use std::path::Path;
 
 /// A new, empty file at `path`, open for writing; what stood there before is removed, not followed.
@@ -22,6 +22,22 @@ pub fn create_fresh(path: &Path) -> io::Result<File> {
     OpenOptions::new().write(true).create_new(true).open(path)
 }
 
+/// `bytes` in a file this creates at `to`, on the disk when it returns. A file or a link already there is an
+/// error: an administrator's write must never go through one.
+pub fn write_new(to: &Path, bytes: &[u8]) -> io::Result<()> {
+    let mut target = OpenOptions::new().write(true).create_new(true).open(to)?;
+    target.write_all(bytes)?;
+    target.sync_all()
+}
+
+/// The same with the bytes of the file `from`.
+pub fn copy_new(from: &Path, to: &Path) -> io::Result<()> {
+    let mut source = File::open(from)?;
+    let mut target = OpenOptions::new().write(true).create_new(true).open(to)?;
+    io::copy(&mut source, &mut target)?;
+    target.sync_all()
+}
+
 /// `from` copied into a file created fresh at `to`.
 pub fn copy_fresh(from: &Path, to: &Path) -> io::Result<u64> {
     io::copy(&mut File::open(from)?, &mut create_fresh(to)?)
@@ -29,9 +45,17 @@ pub fn copy_fresh(from: &Path, to: &Path) -> io::Result<u64> {
 
 #[cfg(test)]
 mod tests {
-    use std::io::Write;
-
     use super::*;
+
+    #[test]
+    fn a_new_file_is_never_written_over_one_already_there() {
+        let folder = tempfile::tempdir().unwrap();
+        let path = folder.path().join("new");
+        write_new(&path, b"first").unwrap();
+        assert_eq!(write_new(&path, b"second").unwrap_err().kind(), io::ErrorKind::AlreadyExists);
+        assert_eq!(copy_new(&path, &path).unwrap_err().kind(), io::ErrorKind::AlreadyExists);
+        assert_eq!(std::fs::read(&path).unwrap(), b"first");
+    }
 
     #[test]
     fn a_file_in_the_way_is_replaced_and_a_missing_one_is_created() {

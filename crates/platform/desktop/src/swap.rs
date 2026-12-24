@@ -1,10 +1,10 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/10 08:19:51.201825
-+ Revised: 	2026/12/22 17:31:58.410462
++ Revised: 	2026/12/24 23:33:51.628939
 */
 
-//! Putting a new program file in place of an existing one. The new file is copied whole beside the
+//! Putting a new program file in place of an existing one. The new file is written whole beside the
 //! old one first; the old one is then moved aside, and the new one moved into its name. A failure
 //! at any step leaves the old program in place (or puts it back), so a full disk never leaves no
 //! program. Nothing here calls the operating system's self-delete: that is the caller's choice.
@@ -21,7 +21,6 @@ pub const PROBE: &str = ".probe";
 
 /// The file operations a swap needs. [`StdOps`] is the real file system; tests inject failures.
 pub trait SwapOps {
-    fn copy(&self, from: &Path, to: &Path) -> io::Result<()>;
     fn rename(&self, from: &Path, to: &Path) -> io::Result<()>;
     fn remove(&self, path: &Path) -> io::Result<()>;
     /// Has the system delete `path` at the next restart, for a file in use now (the old program
@@ -35,15 +34,6 @@ pub trait SwapOps {
 pub struct StdOps;
 
 impl SwapOps for StdOps {
-    /// Writes into a file it creates itself (`create_new`), never into one already there: a link
-    /// planted at `to` would otherwise make an elevated copy write to the link's target.
-    fn copy(&self, from: &Path, to: &Path) -> io::Result<()> {
-        let mut source = std::fs::File::open(from)?;
-        let mut target = std::fs::OpenOptions::new().write(true).create_new(true).open(to)?;
-        io::copy(&mut source, &mut target)?;
-        target.sync_all()
-    }
-
     fn rename(&self, from: &Path, to: &Path) -> io::Result<()> {
         std::fs::rename(from, to)
     }
@@ -82,18 +72,19 @@ pub fn sibling(path: &Path, suffix: &str) -> PathBuf {
     path.with_file_name(name)
 }
 
-/// Replaces `program` with the file `new_file`. `verify` looks at the copy beside the program before
-/// anything is moved, so the bytes checked are the bytes put in place. Returns where the old program
-/// was moved to; the caller decides when it goes.
+/// Replaces `program` with what `write` puts at the path it is given, beside the program. That path is
+/// clear when it is called, and `write` must create the file itself (see [`crate::write_new`]), never write
+/// into one already there. `verify` looks at the copy before anything is moved, so the bytes checked are the
+/// bytes put in place. Returns where the old program was moved to; the caller decides when it goes.
 pub fn swap_in(
     program: &Path,
-    new_file: &Path,
+    write: &dyn Fn(&Path) -> io::Result<()>,
     ops: &dyn SwapOps,
     verify: &dyn Fn(&Path) -> io::Result<()>,
 ) -> io::Result<PathBuf> {
     let staged = sibling(program, STAGED);
     let aside = sibling(program, ASIDE);
-    stage(new_file, &staged, ops, verify)?;
+    stage(write, &staged, ops, verify)?;
     if let Err(error) = move_aside(program, &aside, ops) {
         discard(&staged, ops);
         return Err(error);
@@ -106,22 +97,21 @@ pub fn swap_in(
     Ok(aside)
 }
 
-/// Copies the new file beside the program and checks the copy; a failed copy is removed.
+/// Writes the new file beside the program and checks the copy; a failed copy is removed.
 fn stage(
-    new_file: &Path,
+    write: &dyn Fn(&Path) -> io::Result<()>,
     staged: &Path,
     ops: &dyn SwapOps,
     verify: &dyn Fn(&Path) -> io::Result<()>,
 ) -> io::Result<()> {
     // Whatever is at the staged name goes first, a link included (removing a link removes only the
-    // link); the copy then creates the file afresh.
+    // link); `write` then creates the file afresh.
     match ops.remove(staged) {
         Ok(()) => {}
         Err(error) if error.kind() == io::ErrorKind::NotFound => {}
         Err(error) => return Err(with_context(error, "an earlier copy beside the program couldn't be removed")),
     }
-    let result = ops
-        .copy(new_file, staged)
+    let result = write(staged)
         .map_err(|error| with_context(error, "the new program couldn't be copied beside the old one"))
         .and_then(|()| verify(staged));
     if result.is_err() {

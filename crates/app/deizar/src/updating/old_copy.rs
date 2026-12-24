@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:40:53.081128
-+ Revised: 	2026/12/22 19:40:55.482556
++ Revised: 	2026/12/24 23:33:49.607287
 */
 
 //! The all-users copy a per-user copy can leave behind: an all-users install (Program Files) and a
@@ -11,7 +11,7 @@
 use std::path::{Path, PathBuf};
 
 use deizar_ui_update::OldCopy;
-use deizar_update::InstallRecord;
+use deizar_update::{InstallRecord, same_folder};
 
 use super::record::WindowsRecord;
 
@@ -51,13 +51,6 @@ fn installed_folder(record: &dyn InstallRecord) -> Option<PathBuf> {
             None
         }
     }
-}
-
-/// Whether two folders are the same one: Windows paths don't tell case, and a trailing separator
-/// makes no difference.
-fn same_folder(a: &Path, b: &Path) -> bool {
-    let trim = |path: &Path| path.to_string_lossy().trim_end_matches(['\\', '/']).to_ascii_lowercase();
-    trim(a) == trim(b)
 }
 
 #[cfg(test)]

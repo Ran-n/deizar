@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 18:35:17.459789
-+ Revised: 	2026/12/24 20:25:17.259541
++ Revised: 	2026/12/24 23:33:51.993028
 */
 
 //! Quitting: the download is cancelled and waited for, and an installed update is started after the
@@ -89,7 +89,7 @@ impl QuitPlan {
         }
         match self.replacer.restart(&self.program, &[]) {
             Ok(()) => {
-                log::info!(target: LOG, "started the updated program");
+                log::info!(target: LOG, "the updated program, or its installer, is on its way");
                 Restart::Started
             }
             Err(error) => self.restart_failed(&error),
@@ -113,8 +113,7 @@ impl QuitPlan {
     }
 
     /// A start that failed: the next start says so. An installer that never started installed
-    /// nothing, so its own sentence says that, and this copy opens again: the user may only have said no
-    /// to the administrator prompt.
+    /// nothing, so its own sentence says that, and this copy opens again.
     fn restart_failed(&self, error: &std::io::Error) -> Restart {
         log::error!(target: LOG, "the updated program couldn't be started: {error}");
         let stored = match (&self.pending, self.replacer.installs_on_restart()) {

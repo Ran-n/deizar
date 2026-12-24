@@ -1,26 +1,37 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 18:56:36.709735
-+ Revised: 	2026/12/22 19:12:23.798873
++ Revised: 	2026/12/24 23:33:51.236030
 */
 
 //! Whether a process is still running, for the installer's pending note: a note whose setup is still
 //! running must not be read as a setup that stopped.
 
-use std::time::SystemTime;
+use std::time::{Duration, SystemTime};
 
 /// Whether process `pid` is running and was started no later than `not_after` (plus a little slack,
 /// for the clock). A process started after the note was written can only have reused the id, so it
-/// doesn't count. Any failure to ask is "not running", which the caller logs.
+/// doesn't count. A process this account may not look at, such as the setup of an administrator with another
+/// account, counts for [`HIDDEN_FOR`] after `not_after`. Any other failure to ask is "not running".
 pub fn process_running_since(pid: u32, not_after: SystemTime) -> bool {
     imp::running(pid, not_after)
+}
+
+/// How long after the note a process nobody may look at is taken for the setup: longer than one takes.
+const HIDDEN_FOR: Duration = Duration::from_secs(10 * 60);
+
+/// Whether `written` is recent enough for a hidden process to be the one the note names.
+fn may_be_hidden(written: SystemTime) -> bool {
+    SystemTime::now().duration_since(written).is_ok_and(|age| age < HIDDEN_FOR)
 }
 
 #[cfg(windows)]
 mod imp {
     use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
-    use windows_sys::Win32::Foundation::{CloseHandle, FILETIME, HANDLE, WAIT_TIMEOUT};
+    use windows_sys::Win32::Foundation::{
+        CloseHandle, ERROR_ACCESS_DENIED, FILETIME, GetLastError, HANDLE, WAIT_TIMEOUT,
+    };
     use windows_sys::Win32::System::Threading::{
         GetProcessTimes, OpenProcess, PROCESS_QUERY_LIMITED_INFORMATION, WaitForSingleObject,
     };
@@ -37,7 +48,8 @@ mod imp {
         // SAFETY: the handle is only passed to the calls below and closed before returning.
         let handle: HANDLE = unsafe { OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION | SYNCHRONIZE, 0, pid) };
         if handle.is_null() {
-            return false;
+            // SAFETY: reads this thread's last error, set by the call above.
+            return unsafe { GetLastError() } == ERROR_ACCESS_DENIED && super::may_be_hidden(not_after);
         }
         // SAFETY: `handle` is open; the FILETIME outputs are plain structs we own.
         let alive = unsafe { WaitForSingleObject(handle, 0) } == WAIT_TIMEOUT;
@@ -88,6 +100,14 @@ mod tests {
     fn a_process_started_after_the_note_is_not_the_setup() {
         let long_ago = SystemTime::now() - Duration::from_secs(3600);
         assert!(!process_running_since(std::process::id(), long_ago), "started after the note");
+    }
+
+    #[test]
+    fn a_hidden_process_is_the_setup_only_for_a_while() {
+        let now = SystemTime::now();
+        assert!(may_be_hidden(now - Duration::from_secs(60)));
+        assert!(!may_be_hidden(now - Duration::from_secs(3600)));
+        assert!(!may_be_hidden(now + Duration::from_secs(3600)), "a note from the future says nothing");
     }
 
     #[test]

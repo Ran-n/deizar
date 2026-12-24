@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 18:35:18.633528
-+ Revised: 	2026/12/24 20:25:17.453598
++ Revised: 	2026/12/24 23:33:52.242777
 */
 
 //! The rig every test starts from: a headless window, settings in a scratch folder, a local forge
@@ -48,8 +48,10 @@ pub enum Restart {
     Relaunch,
     /// the restart is refused
     Refused,
-    /// an installer runs on the way out, and can't be started, as after a no to the administrator prompt
+    /// an installer runs on the way out, and can't be started
     SetupRefused,
+    /// an administrator's installer, and the user says no to the prompt while the app is open
+    PermissionRefused,
 }
 
 /// What a test sets the rig up with.
@@ -97,6 +99,9 @@ pub struct Recording {
 
 impl Replacer for Recording {
     fn replace(&self, file: &dyn Staged) -> Result<(), InstallError> {
+        if self.restart == Restart::PermissionRefused {
+            return Err(InstallError::NoPermission);
+        }
         std::fs::copy(file.path(), &self.target).map_err(|error| InstallError::Replace(error.to_string()))?;
         self.replaced.lock().unwrap_or_else(std::sync::PoisonError::into_inner).push(file.blake3().to_owned());
         Ok(())
@@ -106,12 +111,12 @@ impl Replacer for Recording {
         self.restarts.lock().unwrap_or_else(std::sync::PoisonError::into_inner).push(arguments.to_vec());
         match self.restart {
             Restart::Refused | Restart::SetupRefused => Err(io::Error::other("refused by the test")),
-            Restart::Relaunch => Ok(()),
+            Restart::Relaunch | Restart::PermissionRefused => Ok(()),
         }
     }
 
     fn installs_on_restart(&self) -> bool {
-        self.restart == Restart::SetupRefused
+        matches!(self.restart, Restart::SetupRefused | Restart::PermissionRefused)
     }
 
     fn reopen(&self, _program: &Path, _arguments: &[String]) -> io::Result<()> {

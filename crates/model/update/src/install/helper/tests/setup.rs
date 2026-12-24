@@ -1,11 +1,11 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:11:59.586883
-+ Revised: 	2026/12/24 20:25:16.129976
++ Revised: 	2026/12/24 23:33:50.323101
 */
 
-//! The helper's setup branch: a verified setup is copied beside the program, checked there, and
-//! started with the installer's switches; every refusal removes its copy and starts nothing.
+//! The helper's setup branch: a verified setup is written beside the program and
+//! started with the installer's switches, its files all in the program's folder; every refusal removes its copy and starts nothing.
 
 use std::path::PathBuf;
 
@@ -13,7 +13,7 @@ use deizar_desktop::sibling;
 
 use super::super::*;
 use super::world::{Fake, World, signature_text, world};
-use crate::install::{PENDING_NOTE, PendingSetup, setup_log_name, staged_setup_name};
+use crate::install::{ADMIN_LOG, ADMIN_PID, ADMIN_TEMP, PENDING_NOTE, staged_setup_name};
 use crate::signature::SecretKey;
 use crate::target::{Form, asset_name};
 
@@ -35,19 +35,6 @@ fn copy_of(world: &World, version: &str) -> PathBuf {
     folder.join(staged_setup_name(&Version::parse(version).unwrap()))
 }
 
-/// The pending note the app writes before the helper runs, for a setup of `version`.
-fn pending_note(world: &World, version: &str) -> PathBuf {
-    let note = PendingSetup {
-        version: Version::parse(version).unwrap(),
-        page: "https://example.invalid/v0.2.0".to_owned(),
-        log: world.folder.join(setup_log_name(&Version::parse(version).unwrap())),
-        pid: None,
-    };
-    let path = world.folder.join(PENDING_NOTE);
-    std::fs::write(&path, note.to_text()).unwrap();
-    path
-}
-
 fn assert_refused_without_running(world: &World, code: &str) {
     assert_eq!(world.note_code().as_deref(), Some(code));
     assert!(world.setup.launched.borrow().is_empty(), "nothing runs");
@@ -59,7 +46,8 @@ fn assert_refused_without_running(world: &World, code: &str) {
 fn a_verified_setup_is_copied_beside_the_program_and_started_with_the_installer_switches() {
     let world = world(SETUP_BYTES);
     sign_setup(&world, SETUP_BYTES, "0.2.0");
-    pending_note(&world, "0.2.0");
+    // The note the app keeps in its own folder is not the helper's to touch (the fixture checks).
+    std::fs::write(world.folder.join(PENDING_NOTE), "the app's note").unwrap();
     assert_eq!(world.run(&Fake::absent(), &world.trusted()), HelperExit::Done);
 
     let launched = world.setup.launched.borrow();
@@ -74,45 +62,41 @@ fn a_verified_setup_is_copied_beside_the_program_and_started_with_the_installer_
         "/ALLUSERS".to_owned()
     ]));
     assert!(arguments.contains(&format!("/DIR={}", app.display())), "{arguments:?}");
-    assert!(
-        arguments.contains(&format!("/LOG={}", world.folder.join(setup_log_name(&Version::new(0, 2, 0))).display()))
-    );
-    assert!(arguments.contains(&format!("/PENDING={}", world.folder.join(PENDING_NOTE).display())));
+    assert!(arguments.contains(&format!("/LOG={}", app.join(ADMIN_LOG).display())), "{arguments:?}");
+    assert!(arguments.contains(&format!("/PENDING={}", app.join(ADMIN_PID).display())), "{arguments:?}");
     assert!(arguments.contains(&"/WAITQUIT=60".to_owned()), "{arguments:?}");
     assert_eq!(world.program_bytes(), b"old version", "the running program is not replaced by a setup");
     assert_eq!(std::fs::read(program).unwrap(), SETUP_BYTES);
 }
 
 #[test]
-fn the_note_gets_the_setup_process_id_and_keeps_its_page() {
+fn the_setups_process_id_is_kept_in_the_programs_folder() {
     let world = world(SETUP_BYTES);
     sign_setup(&world, SETUP_BYTES, "0.2.0");
-    let note = pending_note(&world, "0.2.0");
+    std::fs::write(world.home().join(ADMIN_PID), "a longer number of an earlier setup").unwrap();
     assert_eq!(world.run(&Fake::absent(), &world.trusted()), HelperExit::Done);
-    let recorded = PendingSetup::parse(&std::fs::read_to_string(&note).unwrap()).unwrap();
-    assert_eq!(recorded.pid, Some(4242));
-    assert_eq!(recorded.page, "https://example.invalid/v0.2.0");
-    assert_eq!(recorded.version, Version::new(0, 2, 0));
+    assert_eq!(std::fs::read_to_string(world.home().join(ADMIN_PID)).unwrap(), "4242");
 }
 
 #[test]
-fn a_setup_with_no_note_still_runs_and_writes_none() {
+fn the_setup_unpacks_in_an_empty_folder_of_the_programs() {
     let world = world(SETUP_BYTES);
     sign_setup(&world, SETUP_BYTES, "0.2.0");
+    let temp = world.home().join(ADMIN_TEMP);
+    std::fs::create_dir_all(temp.join("is-LEFT.tmp")).unwrap();
+    std::fs::write(temp.join("is-LEFT.tmp").join("setup.tmp"), b"left by an earlier setup").unwrap();
     assert_eq!(world.run(&Fake::absent(), &world.trusted()), HelperExit::Done);
-    assert_eq!(world.setup.launched.borrow().len(), 1);
-    assert!(!world.folder.join(PENDING_NOTE).exists());
+    assert_eq!(*world.setup.temps.borrow(), [(temp, 0)]);
 }
 
 #[test]
-fn a_note_for_another_version_is_left_as_it_was_and_the_setup_still_runs() {
+fn no_setup_starts_without_its_own_temporary_folder() {
     let world = world(SETUP_BYTES);
     sign_setup(&world, SETUP_BYTES, "0.2.0");
-    let note = pending_note(&world, "0.3.0");
-    let before = std::fs::read_to_string(&note).unwrap();
-    assert_eq!(world.run(&Fake::absent(), &world.trusted()), HelperExit::Done);
-    assert_eq!(std::fs::read_to_string(&note).unwrap(), before);
-    assert_eq!(world.setup.launched.borrow().len(), 1);
+    // A file where the folder should go: it can't be cleared as a folder, nor made over.
+    std::fs::write(world.home().join(ADMIN_TEMP), b"in the way").unwrap();
+    assert_eq!(world.run(&Fake::absent(), &world.trusted()), HelperExit::Failed);
+    assert_refused_without_running(&world, "setup");
 }
 
 #[test]
@@ -162,7 +146,6 @@ fn a_setup_that_will_not_start_is_refused_and_leaves_no_copy() {
     assert_eq!(world.note_code().as_deref(), Some("setup"));
     assert_eq!(world.setup.launched.borrow().len(), 1, "the start was tried once");
     assert!(!copy_of(&world, "0.2.0").exists(), "no copy is left");
-    assert!(!world.folder.join(PENDING_NOTE).exists(), "the app's note is not touched on a failed start");
     assert_eq!(world.program_bytes(), b"old version");
 }
 
@@ -185,4 +168,17 @@ fn a_portable_statement_never_starts_a_setup() {
     assert_eq!(world.run(&Fake::absent(), &world.trusted()), HelperExit::Done);
     assert!(world.setup.launched.borrow().is_empty());
     assert_eq!(std::fs::read(sibling(&world.program, ".old")).unwrap(), b"old version");
+}
+
+#[cfg(windows)]
+#[test]
+fn a_setup_already_at_work_is_left_alone() {
+    let world = world(SETUP_BYTES);
+    sign_setup(&world, SETUP_BYTES, "0.2.0");
+    std::fs::write(world.home().join(ADMIN_PID), std::process::id().to_string()).unwrap();
+    let part = world.home().join(ADMIN_TEMP).join("part");
+    std::fs::create_dir_all(&part).unwrap();
+    assert_eq!(world.run(&Fake::absent(), &world.trusted()), HelperExit::Failed);
+    assert_refused_without_running(&world, "setup");
+    assert!(part.exists(), "the running setup keeps its files");
 }
