@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 18:35:19.501439
-+ Revised: 	2026/12/22 19:40:55.862713
++ Revised: 	2026/12/24 20:25:15.216518
 */
 
 //! The updater's concrete pieces for Deizar: HTTPS, the program swap (`replacer`) or, for an
@@ -26,7 +26,7 @@ use deizar_network::{HttpClient, HttpOptions, UreqHttp};
 use deizar_ui_update::{HttpFactory, NewerData, Purpose, UpdateServices};
 use deizar_update::signature::trusted_keys;
 use deizar_update::{
-    Form, Replacer, SourceUrls, build, clean_leftovers, current_version, download_folder, is_installed_copy,
+    Form, InstalledFor, Replacer, SourceUrls, build, clean_leftovers, current_version, download_folder, installed_for,
     sync_registration,
 };
 use semver::Version;
@@ -56,7 +56,7 @@ pub fn services(cache: &Path, checks: AutomaticChecks, newer_data: NewerData) ->
     let scratch = deizar_update::overrides::value(deizar_update::overrides::REPLACE_VAR).map(PathBuf::from);
     let program = scratch.clone().unwrap_or_else(program_path);
     let downloads = download_folder(cache);
-    let installed = scratch.is_none().then(|| installed_folder(&program)).flatten();
+    let installed = scratch.is_none().then(|| installed_copy(&program)).flatten();
     let form = if installed.is_some() { Form::Setup } else { Form::Portable };
     let replacer = replacer(scratch, installed, &program, &downloads);
     let sources = SourceUrls::current();
@@ -117,30 +117,24 @@ fn program_path() -> PathBuf {
     })
 }
 
-/// The program's folder when it is the copy the installer put in place.
-fn installed_folder(program: &Path) -> Option<PathBuf> {
+/// The program's folder, and whom it is installed for, when it is the copy the installer put in place.
+fn installed_copy(program: &Path) -> Option<(PathBuf, InstalledFor)> {
     let folder = program.parent()?;
-    match is_installed_copy(&WindowsRecord::per_user(), folder) {
-        Ok(true) => Some(folder.to_owned()),
-        Ok(false) => None,
-        Err(error) => {
-            log::warn!(target: LOG, "the installed-app record couldn't be read; updating as a portable copy: {error}");
-            None
-        }
-    }
+    let whom = installed_for(folder, &WindowsRecord::per_user(), &WindowsRecord::all_users())?;
+    Some((folder.to_owned(), whom))
 }
 
 /// What puts a verified download in place: the scratch file in tests, the installer for an
 /// installed copy, else the program's own swap.
 fn replacer(
     scratch: Option<PathBuf>,
-    installed: Option<PathBuf>,
+    installed: Option<(PathBuf, InstalledFor)>,
     program: &Path,
     downloads: &Path,
 ) -> Arc<dyn Replacer> {
     match (scratch, installed) {
         (Some(target), _) => Arc::new(MoveOnto { target }),
-        (None, Some(folder)) => Arc::new(RunSetup::new(folder, downloads.to_owned())),
+        (None, Some((folder, whom))) => Arc::new(RunSetup::new(folder, whom, downloads.to_owned())),
         (None, None) => Arc::new(SelfReplace { program: program.to_owned() }),
     }
 }

@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/09 17:10:25.614743
-+ Revised: 	2026/12/22 19:12:13.028712
++ Revised: 	2026/12/24 20:25:15.631809
 */
 
 //! Putting a verified download in place of the running program, restarting it, and clearing
@@ -28,7 +28,7 @@ mod setup;
 
 pub use elevation::{
     EXIT_DONE, EXIT_FAILED, EXIT_SWAPPED, REPLACE_FLAG, Route, elevated_outcome, elevation_declined, helper_arguments,
-    route, run_elevated_replace,
+    route, run_elevated_replace, setup_route,
 };
 pub use helper::{HelperExit, HelperPorts, Scene, SetupLauncher, Trust, run_helper};
 pub use reason::HelperReason;
@@ -84,6 +84,11 @@ pub trait Replacer: Send + Sync {
     /// already replaced program: a failure to start it means nothing was updated.
     fn installs_on_restart(&self) -> bool {
         false
+    }
+
+    /// Opens the copy that is still in place again, after a setup that couldn't be started.
+    fn reopen(&self, program: &Path, arguments: &[String]) -> io::Result<()> {
+        deizar_desktop::launch_detached(program, arguments)
     }
 }
 

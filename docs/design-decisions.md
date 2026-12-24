@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:16:56.557944
-+ Revised: 	2026/12/24 18:45:42.018407
++ Revised: 	2026/12/24 20:25:17.899600
 -->
 
 # Design decisions
@@ -196,15 +196,19 @@ file came from a forge, not that the author made it. The author's apps all updat
   accepted. The README publishes both, and a test checks that it does.
 - **Installing (`install`, `platform/desktop`):** a portable copy replaces its own exe: the new file is copied
   beside the old one before the old one is moved aside, and the old one comes back if the swap fails. An
-  installed copy (the folder its installed-app record names is the program's folder) is offered the release's
+  installed copy (the folder an installed-app record names, this user's or the machine's, is the program's
+  folder) is offered the release's
   setup instead, verified the same way, and runs it when Deizar closes to restart, silently
   (`/VERYSILENT /SUPPRESSMSGBOXES /NORESTART`, `/DIR`, a log and a note in the download folder), so the
   shortcuts, the uninstaller and the record are renewed exactly as a fresh install would. The setup waits for
-  the closing copy by its running mark and reopens Deizar when it ends. A copy installed for all users runs the
+  the closing copy by its running mark and reopens Deizar when it ends. The setup is told the mode the copy has
+  (`/CURRENTUSER` or `/ALLUSERS`): with a record of each kind it would take its default for either. A copy
+  installed for all users runs the
   same setup through an elevated run of its own program (`--replace-installed <download>`, one administrator
   prompt): that run trusts nothing it is given, copies the setup into the program folder, checks the copy's
   BLAKE3 hash and signature again, starts it and writes its process id into the note, so a setup still running
-  isn't mistaken for one that stopped. A note left from a setup that did stop is reported at the next start.
+  isn't mistaken for one that stopped. A setup that can't be started, as after a no to that prompt, leaves this
+  version in place: Deizar opens again and says so. A note left from a setup that did stop is reported at the next start.
   Leftover download files are removed after 40 minutes.
 - **For all users by default:** the installer proposes all users, in Program Files; one user alone stays the second
   choice and is the only one whose updates need no administrator permission. An update keeps the mode a copy has

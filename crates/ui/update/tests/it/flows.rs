@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 18:35:18.264778
-+ Revised: 	2026/12/22 19:40:54.633390
++ Revised: 	2026/12/24 20:25:17.374612
 */
 
 //! The flows against a local forge with a signed release: checks and their answers, the download
@@ -148,6 +148,22 @@ fn a_restart_that_fails_is_noted_for_the_next_start() {
     let finished = rig.updater.quit().finish();
     assert!(matches!(finished, Restart::Failed(_)), "{finished:?}");
     assert_eq!(rig.settings.get().update_failed.as_deref(), Some("restart"));
+    assert_eq!(*rig.replacer.reopened.lock().expect("the count"), 0, "the program itself couldn't start");
+}
+
+#[test]
+fn a_setup_that_cannot_start_leaves_this_copy_open_again() {
+    let mut options = Options::serving(Serve::Newer);
+    options.restart = Relaunch::SetupRefused;
+    let rig = Rig::with(options);
+    check(&rig, CheckOrigin::User);
+    rig.updater.update_and_restart();
+    rig.updater.wait_for_work(WAIT);
+    let finished = rig.updater.quit().finish();
+    assert!(matches!(finished, Restart::Failed(_)), "{finished:?}");
+    let noted = rig.settings.get().update_failed.expect("the next start says so");
+    assert!(noted.starts_with("setup 1.1.0 "), "{noted}");
+    assert_eq!(*rig.replacer.reopened.lock().expect("the count"), 1);
 }
 
 #[test]

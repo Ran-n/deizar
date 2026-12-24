@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:16:51.347958
-+ Revised: 	2026/12/24 18:45:41.777490
++ Revised: 	2026/12/24 20:25:14.750896
 -->
 
 # Changelog
@@ -26,6 +26,9 @@ All notable changes to Deizar are listed here, newest first. The format follows
 
 ### Fixed
 
+- Fixed the test of a crashed release source failing on a busy computer
+- Fixed an all-users copy replacing only its program when it updates: it now runs the installer, as a copy for one user does, so the shortcuts and the uninstaller are renewed too
+- Fixed Deizar staying closed after a no to the administrator prompt of an update: it opens again and says the update wasn't installed
 - Fixed the time converter's buttons, **Back to now** included, running past the edge of a window narrower than about 850 px: they now take three rows there
 - Fixed the converter's date being cut when the place has a long name
 - Fixed the two release keys being listed the wrong way round: the README and the app called the signing key the backup key; both were accepted, so downloads and updates of 0.1.0 are not affected

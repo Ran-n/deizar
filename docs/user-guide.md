@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:17:01.031295
-+ Revised: 	2026/12/24 18:45:42.273977
++ Revised: 	2026/12/24 20:25:18.194490
 -->
 
 # Deizar user guide
@@ -128,7 +128,8 @@ after a failed check. A new version appears as a strip across the top of the win
 - **Check for updates automatically** turns the daily check off. The button **Check now** still works.
 
 An installed copy updates through its installer, silently, and reopens Deizar afterwards. The portable copy replaces
-itself. A copy installed for all users asks once for administrator rights for the update. A copy built from source never
+itself. A copy installed for all users asks once for administrator permission for each update; after a no, Deizar opens
+again at the version you have and says the update wasn't installed. A copy built from source never
 checks for updates.
 
 If you installed Deizar for yourself while an older copy is still installed for all users, the strip offers

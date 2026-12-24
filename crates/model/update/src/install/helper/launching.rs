@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:11:57.804155
-+ Revised: 	2026/12/22 19:11:57.804155
++ Revised: 	2026/12/24 20:25:16.060947
 */
 
 //! The setup branch of the administrator's run. A verified setup is copied into the program's
@@ -20,9 +20,11 @@ use super::vet;
 use super::{HelperPorts, Refusal, Scene, Signed, check_copy};
 use crate::install::reason::HelperReason;
 use crate::install::{PENDING_NOTE, PendingSetup, RunningCopy, SetupRun, setup_log_name, staged_setup_name};
+use crate::registration::InstalledFor;
 
-/// Copies the verified setup into the program's folder, checks the copy, and starts it. Every
-/// refusal or failure removes the copy first, so nothing is left to run later.
+/// Copies the verified setup into the program's folder, checks the copy, and starts it for all users: only
+/// their copy comes here ([`setup_route`](crate::setup_route)). Every refusal or failure removes the
+/// copy first, so nothing is left to run later.
 pub fn start_setup(download: &Path, scene: &Scene, ports: &HelperPorts, signed: &Signed) -> Result<(), Refusal> {
     let version = &signed.statement.version;
     let install_folder = scene.program.parent().unwrap_or_else(|| Path::new(""));
@@ -30,7 +32,13 @@ pub fn start_setup(download: &Path, scene: &Scene, ports: &HelperPorts, signed: 
     stage_and_check(download, &copy, signed)?;
     let log = scene.folder.join(setup_log_name(version));
     let note = scene.folder.join(PENDING_NOTE);
-    let run = SetupRun { folder: install_folder, log: &log, note: &note, running: RunningCopy::WaitForItToQuit };
+    let run = SetupRun {
+        folder: install_folder,
+        log: &log,
+        note: &note,
+        running: RunningCopy::WaitForItToQuit,
+        installed_for: InstalledFor::AllUsers,
+    };
     let pid = ports.setup.launch(&copy, &run.arguments()).map_err(|error| {
         discard(&copy);
         Refusal::new(HelperReason::Setup, format!("the setup couldn't be started: {error}"))

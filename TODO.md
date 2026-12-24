@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:39:58.041655
-+ Revised: 	2026/12/23 09:07:55.861774
++ Revised: 	2026/12/24 20:25:15.010987
 -->
 
 # TODO
@@ -132,15 +132,17 @@ Next item number: 4
 ## 3. Try an update of an all-users install
 
 **Why:** a copy installed for all users updates through an administrator prompt. That path has not been tried with a
-real prompt, which automated tests can't answer.
+real prompt, which automated tests can't answer. On a GitHub runner that grants or refuses the rights without
+asking, on 2026-12-24, both cases behaved as described below.
 **Goal:** an all-users copy is known to update itself with one prompt.
 
 ### Behaviour
 - Accepting the prompt installs the new version and reopens Deizar.
-- Refusing it leaves the old version working.
+- Refusing it opens the old version again, which says the update wasn't installed.
 
 ### Implementation
-1. Once a release newer than 0.1.0 exists, install 0.1.0 with its installer, choosing all users.
+1. 0.1.0 replaces only the program of an all-users copy, so start from the release after it: once a newer one exists,
+   install that release with its installer, for all users (its default).
 2. Update from inside Deizar: refuse the prompt the first time, accept it the second.
 3. Fix the cause of anything that goes wrong, then uninstall.
 
