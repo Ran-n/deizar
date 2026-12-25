@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:39:58.041655
-+ Revised: 	2026/12/24 23:33:49.266630
++ Revised: 	2026/12/25 03:45:43.280289
 -->
 
 # TODO
@@ -12,15 +12,16 @@ says otherwise. Ideas not planned yet live in `BACKLOG.md`.
 
 | To do | Backlog |
 |:-----:|:-------:|
-| **3** | **0** |
+| **4** | **0** |
 
-Next item number: 4
+Next item number: 5
 
 ## Index
 
 - [1. Measure the test coverage and set the gates](#1-measure-the-test-coverage-and-set-the-gates)
 - [2. Run the real-mouse tests](#2-run-the-real-mouse-tests)
 - [3. Try an update of an all-users install](#3-try-an-update-of-an-all-users-install)
+- [4. Close only Deizar when installing](#4-close-only-deizar-when-installing)
 
 ## Adding an item
 
@@ -154,3 +155,35 @@ asking, both cases behaved as described below.
 
 ### Done when
 - [ ] Both cases behave as described, and `deizar --version` prints the new version.
+
+## 4. Close only Deizar when installing
+
+**Why:** `CloseApplications=force` in `packaging/windows/deizar.iss` has Setup close, by force, every program that has
+`deizar.exe` open at that moment, such as an antivirus or a backup reading it. In BurnWarden's release build it closed
+GitHub's own agent, which lost the runner and its log.
+**Goal:** Setup closes Deizar's own running copies and nothing else.
+
+### Behaviour
+- A silent install or update over a running copy closes that copy and goes on, as today.
+- With its window shown, Setup asks before it closes the copy; after a Cancel nothing has changed.
+- Another program reading `deizar.exe` keeps running.
+- A copy in another person's session still stops Setup with the message it has today.
+
+### Out of scope
+- The uninstaller, which asks the user to quit Deizar, and the waiting of the app's own update (`/WAITQUIT`).
+
+### Implementation
+1. `packaging/windows/deizar.iss`: set `CloseApplications=no` and close the copies in `PrepareToInstall`, as
+   `CloseOwnCopies` does in BurnWarden 0.8.1's `packaging/windows/burnwarden.iss`: it lists the processes that run from
+   the install folder in this session and names only those to Restart Manager, never the files.
+2. Add the two new messages in English and Spanish, the languages Setup has.
+
+### Tests
+- `packaging/windows/test-installer.ps1`: reinstall while another program holds `deizar.exe` open for reading, and
+  check that it still runs afterwards. It runs on GitHub's runners, never on a computer in use.
+
+### Docs
+- `docs/design-decisions.md` and `docs/development.md`, where they say how Setup closes a running copy.
+
+### Done when
+- [ ] The installer test passes on windows-2022 and windows-2025, the new case included.
