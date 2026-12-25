@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/09 17:10:26.996973
-+ Revised: 	2026/12/24 23:33:51.146947
++ Revised: 	2026/12/25 02:49:45.599146
 */
 
 //! What the app needs from Windows: the logon entry, the installed-app record, replacing the
@@ -31,7 +31,7 @@ mod window;
 
 pub use autostart::{LogonEntry, LogonWish};
 pub use console::attach_parent_console;
-pub use elevate::{ERROR_CANCELLED, join_arguments, quote_argument, run_elevated};
+pub use elevate::{ERROR_CANCELLED, ERROR_REFUSED_BY_POLICY, join_arguments, quote_argument, run_elevated};
 pub use error_box::show_error_box;
 pub use fresh::{copy_fresh, copy_new, create_fresh, write_new};
 pub use launch::{launch_detached, launch_detached_in, launch_detached_pid};

@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/10 08:19:51.743531
-+ Revised: 	2026/12/24 23:33:49.996283
++ Revised: 	2026/12/25 02:49:45.443420
 */
 
 //! Choosing how the program is replaced: directly, or through the administrator's copy of this
@@ -130,9 +130,10 @@ pub fn elevated_outcome(result: io::Result<u32>, note: Option<Note>) -> Result<(
     }
 }
 
-/// Whether an elevated start failed because the user said no to the prompt.
+/// Whether an elevated start failed because the user said no to the prompt, or a policy says no for them.
 pub fn elevation_declined(error: &io::Error) -> bool {
-    error.raw_os_error() == Some(deizar_desktop::ERROR_CANCELLED)
+    let refusals = [deizar_desktop::ERROR_CANCELLED, deizar_desktop::ERROR_REFUSED_BY_POLICY];
+    error.raw_os_error().is_some_and(|code| refusals.contains(&code))
 }
 
 #[cfg(test)]

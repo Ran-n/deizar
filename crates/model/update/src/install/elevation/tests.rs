@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/10 09:24:07.061937
-+ Revised: 	2026/12/24 23:33:50.072242
++ Revised: 	2026/12/25 02:49:45.480726
 */
 
 use std::cell::RefCell;
@@ -115,8 +115,10 @@ fn an_unknown_exit_code_is_a_failure_that_names_the_code() {
 
 #[test]
 fn a_declined_prompt_is_no_permission() {
-    let declined = io::Error::from_raw_os_error(deizar_desktop::ERROR_CANCELLED);
-    assert_eq!(elevated_outcome(Err(declined), None), Err(InstallError::NoPermission));
+    for code in [deizar_desktop::ERROR_CANCELLED, deizar_desktop::ERROR_REFUSED_BY_POLICY] {
+        let declined = io::Error::from_raw_os_error(code);
+        assert_eq!(elevated_outcome(Err(declined), None), Err(InstallError::NoPermission), "{code}");
+    }
 }
 
 #[test]

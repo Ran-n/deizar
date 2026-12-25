@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:16:51.347958
-+ Revised: 	2026/12/25 00:17:03.054976
++ Revised: 	2026/12/25 02:49:45.407796
 -->
 
 # Changelog
@@ -10,6 +10,10 @@ All notable changes to Deizar are listed here, newest first. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Each release's section is also the notes of its release page.
 
 ## [Unreleased]
+
+### Fixed
+
+- Fixed an update waiting behind an error box of Windows' when administrator permission is refused by a rule of the computer: Deizar now says so itself
 
 ## [0.2.0] - 2026-12-25
 
