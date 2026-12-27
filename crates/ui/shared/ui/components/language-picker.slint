@@ -1,0 +1,83 @@
+// The one way to change the language: a button with the flag and the name of the one in use, which opens a
+// list where each language is its flag and its own name.
+
+import { ActionButton } from "buttons.slint";
+import { MenuOption, MenuSurface } from "menu.slint";
+import { LanguageOption, Preferences } from "../preferences.slint";
+
+// The languages, driven from the keyboard: the arrow keys, Home and End move, Enter or Space picks, Escape
+// leaves. A click picks too. One focus holder for the whole list, so its options are plain rows.
+component LanguageList inherits FocusScope {
+    callback closed();
+    property <int> count: Preferences.languages.length;
+    property <int> active: Preferences.language;
+
+    accessible-role: list;
+    accessible-label: @tr("Language");
+    // the keyboard stays on the list, so this is what tells a screen reader which option it is on
+    accessible-delegate-focus: root.active;
+
+    // a popup's content is made each time it opens, so the keyboard starts on the language in use
+    init => { self.focus(); }
+
+    function pick(index: int) {
+        // closed first: choosing redraws the page this list hangs from
+        root.closed();
+        Preferences.choose-language(Preferences.languages[index].code);
+    }
+
+    key-pressed(event) => {
+        if (event.text == Key.Escape) {
+            root.closed();
+        } else if (event.text == Key.DownArrow) {
+            root.active = Math.mod(root.active + 1, root.count);
+        } else if (event.text == Key.UpArrow) {
+            root.active = Math.mod(root.active + root.count - 1, root.count);
+        } else if (event.text == Key.Home) {
+            root.active = 0;
+        } else if (event.text == Key.End) {
+            root.active = root.count - 1;
+        } else if (event.text == Key.Return || event.text == Key.Space) {
+            root.pick(root.active);
+        } else {
+            return reject;
+        }
+        return accept;
+    }
+
+    VerticalLayout {
+        padding: 6px;
+        spacing: 2px;
+        for language[index] in Preferences.languages: MenuOption {
+            index: index;
+            title: language.name;
+            flag: language.flag;
+            chosen: Preferences.language == index;
+            active: root.active == index;
+            clicked => { root.pick(index); }
+        }
+    }
+}
+
+export component LanguagePicker inherits VerticalLayout {
+    property <LanguageOption> current: Preferences.languages[Preferences.language];
+
+    button := ActionButton {
+        text: root.current.name;
+        leading-image: root.current.flag;
+        spoken-label: @tr("Language: {}", root.current.name);
+        opens-list: true;
+        list-open: list.is-open;
+        clicked => { list.show(); }
+        list := PopupWindow {
+            x: 0px;
+            y: button.height + 4px;
+            width: 200px;
+            // its own Escape and options close it; so does a press outside
+            close-policy: PopupClosePolicy.close-on-click-outside;
+            MenuSurface {
+                LanguageList { closed => { list.close(); } }
+            }
+        }
+    }
+}

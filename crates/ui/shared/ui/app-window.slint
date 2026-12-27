@@ -19,7 +19,6 @@ export enum Page { home, settings }
 
 export component AppWindow inherits Window {
     in-out property <Page> page: Page.home;
-    in property <string> language-code: "en";
     // the message of the last action that needs one, over whichever page is open
     in-out property <string> message;
     in property <bool> message-is-error;
@@ -73,7 +72,6 @@ export component AppWindow inherits Window {
         }
         if root.page == Page.settings: SettingsPage {
             vertical-stretch: 1;
-            language-code: root.language-code;
             back => {
                 root.message = "";
                 root.page = Page.home;

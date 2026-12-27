@@ -105,7 +105,8 @@ Open **Settings** with the gear button in the board's header. It has four cards.
 **Appearance.** **Light** or **Dark**. The default follows Windows' own light or dark setting, and the choice is
 remembered. Below it, the clock format: **24-hour clock (14:05)** or **12-hour clock (2:05 PM)**.
 
-**Language.** English, **Español** or **Galego**. The language changes the app and the country names. The first start
+**Language.** The button shows the flag and the name of the language in use. Press it for the list, **English**,
+**Español** and **Galego**, and press one to change to it at once; Escape or a press elsewhere closes the list. The language changes the app and the country names. The first start
 follows Windows' language; after that, your choice is kept. **Back to the clocks** returns to the board.
 
 **Updates.** See [Updates](#updates).

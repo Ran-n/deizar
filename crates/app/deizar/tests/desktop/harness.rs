@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:53:24.455305
-+ Revised: 	2026/12/23 00:50:37.841561
++ Revised: 	2026/12/27 13:52:05.821716
 */
 
 //! The real `deizar.exe`, started on a scratch settings folder with the test spec, its window found and
@@ -32,6 +32,8 @@ const STARTUP: Duration = Duration::from_secs(120);
 /// The share of the window a new page changes at least, and one wheel turn: both far above a hover's highlight.
 const NEW_PAGE_SHARE: f64 = 0.1;
 const SCROLLED_SHARE: f64 = 0.03;
+/// The share a list opening over a page changes: its options and its edge, far above the button's highlight.
+const OPENED_LIST_SHARE: f64 = 0.01;
 /// Wheel turns between two looks at whether the page has reached its end.
 const TURNS_TOWARDS_END: i32 = 10;
 /// How many captures in a row, 250 ms apart, must agree before the window counts as settled.
@@ -106,6 +108,11 @@ impl Run {
     /// of a page: at least a tenth of the window must differ, or the wait goes on.
     pub fn settled_after(&self, before: &Capture) -> Capture {
         self.settled_once_changed(before, NEW_PAGE_SHARE)
+    }
+
+    /// The window once a list has opened over the page in `before`, then settled.
+    pub fn opened_over(&self, before: &Capture) -> Capture {
+        self.settled_once_changed(before, OPENED_LIST_SHARE)
     }
 
     /// The settled window, once at least `share` of it differs from `before`.

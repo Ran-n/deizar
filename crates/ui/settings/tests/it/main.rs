@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:00:30.254520
-+ Revised: 	2026/12/22 19:44:17.586159
++ Revised: 	2026/12/27 13:52:06.016166
 */
 
 //! The Settings page wired to a headless window and a scratch settings folder: the look, the clock format
@@ -10,6 +10,7 @@
 
 mod choices;
 mod page;
+mod picker;
 
 use std::cell::Cell;
 use std::path::{Path, PathBuf};

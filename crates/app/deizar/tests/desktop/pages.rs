@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:53:25.020773
-+ Revised: 	2026/12/23 23:11:24.062327
++ Revised: 	2026/12/27 13:52:05.852086
 */
 
 //! The screens of the app, each captured in light and dark, at the normal and the minimum window size, and
@@ -100,6 +100,29 @@ fn check_scrolled(look: Look, language: &'static str, part: Part) {
         &format!("settings-{}-{language}-{}-{}x{}", part.name(), look.setting(), NARROW.0, NARROW.1),
         &scrolled,
     );
+    run.quit();
+}
+
+/// The language button of the Settings page, its centre in client pixels.
+const PICKER_WIDE: (i32, i32) = (107, 346);
+/// The same at the minimum size, once the page is scrolled to its middle.
+const PICKER_NARROW: (i32, i32) = (107, 170);
+
+/// The language list open on the Settings page, over the card under it.
+fn check_languages(look: Look, language: &'static str, size: (u32, u32)) {
+    let run = Run::start(Setup::new(look.setting(), language).sized(size.0, size.1));
+    let home = run.settled_capture();
+    let mut page = open_page(&run, Page::Settings, size.0, &home);
+    let mut picker = PICKER_WIDE;
+    if size == NARROW {
+        run.settled_capture();
+        page = run.scrolled_down(OVER_THE_PAGE, 4);
+        picker = PICKER_NARROW;
+    }
+    run.click(picker.0, picker.1);
+    let open = run.opened_over(&page);
+    assert_look(&open, &Theme::load(), look);
+    snapshot::check(&format!("languages-{language}-{}-{}x{}", look.setting(), size.0, size.1), &open);
     run.quit();
 }
 
@@ -250,4 +273,34 @@ fn converter_spanish_light_normal() {
 #[test]
 fn converter_spanish_light_minimum() {
     check_converter(Look::Light, "es", NARROW);
+}
+
+#[test]
+fn languages_light_normal() {
+    check_languages(Look::Light, "en", WIDE);
+}
+
+#[test]
+fn languages_dark_normal() {
+    check_languages(Look::Dark, "en", WIDE);
+}
+
+#[test]
+fn languages_light_minimum() {
+    check_languages(Look::Light, "en", NARROW);
+}
+
+#[test]
+fn languages_dark_minimum() {
+    check_languages(Look::Dark, "en", NARROW);
+}
+
+#[test]
+fn languages_galician_light_normal() {
+    check_languages(Look::Light, "gl", WIDE);
+}
+
+#[test]
+fn languages_galician_dark_normal() {
+    check_languages(Look::Dark, "gl", WIDE);
 }

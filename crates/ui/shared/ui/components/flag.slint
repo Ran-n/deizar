@@ -1,0 +1,23 @@
+import { Theme } from "../theme.slint";
+
+// A language's flag, always the same size, with an edge so a white one shows on a white page. The language's
+// name stands beside it, so it is only seen.
+export component Flag inherits Rectangle {
+    in property <image> source <=> picture.source;
+
+    width: 21px;
+    height: 14px;
+    border-radius: 2px;
+    clip: true;
+    picture := Image {
+        width: parent.width;
+        height: parent.height;
+        image-fit: fill;
+        accessible-role: none;
+    }
+    Rectangle {
+        border-radius: 2px;
+        border-width: 1px;
+        border-color: Theme.line-strong;
+    }
+}

@@ -15,6 +15,8 @@ All notable changes to Deizar are listed here, newest first. The format follows
 
 - Changed the check for updates to run every time Deizar opens, two seconds after its window shows, and every hour while it stays open; it was once a day, so a new version could go unsaid for a day
 - Changed the wait after a failed check from an hour to a quarter of an hour, also after finding a release whose files are still being published
+- Changed the language choice in Settings to one button with the flag and name of the language in use, which opens a list of the languages
+- Changed the flags of English and Galician to the standard drawings
 
 ### Fixed
 

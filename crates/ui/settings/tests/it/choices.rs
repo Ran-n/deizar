@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:00:31.420303
-+ Revised: 	2026/12/22 19:44:17.655908
++ Revised: 	2026/12/27 13:52:05.984609
 */
 
 //! Each choice on the page changes the window and the settings, saves them, and reworded or not.
@@ -44,7 +44,7 @@ fn the_clock_format_is_saved_and_redraws_the_words() {
 fn the_language_switches_the_window_is_saved_and_redraws_the_words() {
     let scene = scene_with(Settings::default());
     scene.window.global::<Preferences>().invoke_choose_language("gl".into());
-    assert_eq!(scene.window.get_language_code().as_str(), "gl");
+    assert_eq!(scene.window.global::<Preferences>().get_language(), 2, "the picker shows Galego");
     assert_eq!(scene.settings.read(|settings| settings.language), Some(Language::Galician));
     assert_eq!(on_disk(&scene.path).language, Some(Language::Galician));
     assert_eq!(scene.rewords.get(), 1);
@@ -55,6 +55,6 @@ fn a_language_code_that_is_not_one_of_ours_changes_nothing() {
     let scene = scene_with(Settings::default());
     scene.window.global::<Preferences>().invoke_choose_language("xx".into());
     assert_eq!(scene.settings.read(|settings| settings.language), None);
-    assert_eq!(scene.window.get_language_code().as_str(), "en");
+    assert_eq!(scene.window.global::<Preferences>().get_language(), 0);
     assert_eq!(scene.rewords.get(), 0);
 }

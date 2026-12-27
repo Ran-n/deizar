@@ -9,7 +9,6 @@ import { UpdatesCard } from "updates-card.slint";
 
 // Settings: the look and the clock format, the language, updates, and About, one column of cards.
 export component SettingsPage inherits Rectangle {
-    in property <string> language-code;
     callback back();
 
     background: Theme.canvas;
@@ -41,7 +40,7 @@ export component SettingsPage inherits Rectangle {
                     width: min(640px, root.width - 48px);
                     spacing: 14px;
                     AppearanceCard { }
-                    LanguageCard { language-code: root.language-code; }
+                    LanguageCard { }
                     UpdatesCard { }
                     // last: who makes the app, its licence, and where to read more
                     AboutCard { }

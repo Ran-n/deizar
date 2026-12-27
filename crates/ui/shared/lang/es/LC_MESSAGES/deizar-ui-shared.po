@@ -98,6 +98,9 @@ msgstr "Ocultar la licencia"
 msgid "Language"
 msgstr "Idioma"
 
+msgid "Language: {}"
+msgstr "Idioma: {}"
+
 msgid "Light"
 msgstr "Claro"
 

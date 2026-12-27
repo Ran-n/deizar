@@ -89,6 +89,7 @@ export component AboutCard inherits Card {
             text: root.licence-open ? @tr("Hide the licence") : @tr("Read the licence");
             kind: ButtonKind.ghost;
             opens-list: true;
+            list-open: root.licence-open;
             clicked => { root.licence-open = !root.licence-open; }
         }
     }

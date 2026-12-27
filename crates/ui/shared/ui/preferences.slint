@@ -11,6 +11,8 @@ export struct LanguageOption {
 
 export global Preferences {
     in property <[LanguageOption]> languages;
+    // the place in `languages` of the one in use
+    in property <int> language;
     // the clocks show 2:05 PM instead of 14:05
     in property <bool> twelve-hour;
     callback choose-theme(bool);
