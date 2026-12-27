@@ -1,0 +1,14 @@
+# ------------------------------------------------------------------------------
+#+ Authors: 	Ran# <ran.hash@proton.me>
+#+ Created: 	2026/12/27 14:23:59.367741
+#+ Revised: 	2026/12/27 14:23:59.367741
+# ------------------------------------------------------------------------------
+
+# `cargo audit` settings. Every ignored advisory says why it can't affect Deizar.
+[advisories]
+ignore = [
+    # zbus (D-Bus, Linux only): Cargo.lock lists it because Slint's accessibility library has a Linux half;
+    # Deizar is built for Windows only, so it is never compiled (`cargo tree --workspace -i zbus` prints
+    # nothing). Drop this once Slint's accesskit_unix allows zbus 6.9.0, which Slint 1.19.1 doesn't yet.
+    "RUSTSEC-2026-0724",
+]

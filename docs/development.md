@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:16:59.098873
-+ Revised: 	2026/12/24 23:33:52.505806
++ Revised: 	2026/12/27 14:23:59.792300
 -->
 
 # Developing Deizar
@@ -53,6 +53,7 @@ show in the terminal. `cargo build --release -p deizar` builds the single exe th
   `cargo fmt --all --check`, `cargo clippy --locked --workspace --all-targets -- -D warnings`,
   `cargo test --locked --workspace` and `cargo audit`. GitHub runs the same script for pull
   requests (`.github/workflows/ci.yml`), not on every push; by hand, `gh workflow run ci.yml --ref <branch>`.
+- **An advisory that can't affect Deizar** is ignored in `.cargo/audit.toml`, one entry each, with the reason and when to drop it.
 - **Before a release:** `.\scripts\release-check.ps1` runs the CI checks, the coverage gates and the installer's
   build and test on this PC (see [Releases](#releases)).
 - **Version:** the one number is `[workspace.package] version` in `Cargo.toml`. Every release file name, the

@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:16:51.347958
-+ Revised: 	2026/12/27 14:16:07.707488
++ Revised: 	2026/12/27 14:23:59.754408
 -->
 
 # Changelog
@@ -20,6 +20,7 @@ All notable changes to Deizar are listed here, newest first. The format follows
 - Changed the language choice in Settings to one button with the flag and name of the language in use, which opens a list of the languages
 - Changed the flags of English and Galician to the standard drawings
 - Changed the buttons that open the languages and the licence to tell a screen reader whether what they open is showing
+- Changed the dependency check to ignore the advisory RUSTSEC-2026-0724, about a Linux library that is never part of Deizar
 
 ### Fixed
 
