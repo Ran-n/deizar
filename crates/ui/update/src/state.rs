@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 18:35:17.848822
-+ Revised: 	2026/12/22 19:40:54.830220
++ Revised: 	2026/12/27 13:52:06.110088
 */
 
 //! The updater's state, held by the window's updater: the last check, the offer, the workers
@@ -18,7 +18,7 @@ use deizar_config::Settings;
 use deizar_ui_shared::ui::AppWindow;
 use deizar_ui_texts::errors;
 use deizar_ui_workspace::{SharedSettings, message};
-use deizar_update::{DownloadError, InstallError, Offer, Progress, Status};
+use deizar_update::{Checked, DownloadError, InstallError, Offer, Progress, Status};
 use semver::Version;
 
 use crate::rules::{CheckOrigin, OldCopyRemoval, Phase, Problem};
@@ -53,10 +53,10 @@ pub(crate) struct State {
     pub(crate) installed: Arc<AtomicBool>,
     /// counts schedule changes, so a timer from before one does nothing
     pub(crate) generation: u64,
-    /// seconds since the epoch of a failed check after the last success
-    pub(crate) failed_at: Option<i64>,
-    /// no automatic check before this (start-up plus a minute)
-    pub(crate) earliest: i64,
+    /// how this run's last check ended; the next one is planned from it
+    pub(crate) checked: Option<Checked>,
+    /// seconds since the epoch when this run's schedule began
+    pub(crate) started: i64,
     /// a newer-data check was asked for while busy: it runs once free
     pub(crate) newer_pending: bool,
     /// the old all-users copy to offer removing; cleared once it is gone
@@ -140,8 +140,8 @@ impl Core {
             cancel: Arc::new(AtomicBool::new(false)),
             installed: Arc::new(AtomicBool::new(false)),
             generation: 0,
-            failed_at: None,
-            earliest: 0,
+            checked: None,
+            started: 0,
             newer_pending: false,
             old_copy,
             old_copy_hidden: false,

@@ -83,8 +83,8 @@ msgstr "Convertir desde este reloj"
 msgid "Dark"
 msgstr "Oscuro"
 
-msgid "Deizar looks for new versions on GitHub and GitLab once a day and tells you when one is out. It sends nothing about you."
-msgstr "Deizar busca nuevas versiones en GitHub y GitLab una vez al día y te avisa cuando hay una. No envía nada sobre ti."
+msgid "Deizar looks for a new version on GitHub and GitLab every time it opens, and once an hour while it stays open, and tells you when one is out. It sends nothing about you."
+msgstr "Deizar busca una versión nueva en GitHub y GitLab cada vez que se abre, y una vez por hora mientras sigue abierto, y te avisa cuando la hay. No envía nada sobre ti."
 
 msgid "Every country's hour at a glance: a world clock with a time converter."
 msgstr "La hora de cada país de un vistazo: un reloj mundial con conversor de horas."

@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:16:49.374741
-+ Revised: 	2026/12/24 18:45:41.895643
++ Revised: 	2026/12/27 13:52:05.789037
 -->
 
 <div align="center">
@@ -45,7 +45,7 @@ only. Deizar keeps the places you choose on one screen, always up to date.
 - **Day, dusk or night, at a glance.** Each tile is tinted by the sky over its place.
 - **Convert a time.** Pick a time on one clock and see what it is on all the others, with the clocks' changes handled.
 - **Works offline.** The place names, time zones and flags are in the app. The network is used only for updates.
-- **Keeps itself up to date.** A new version is offered once a day, checked and signed before it installs.
+- **Keeps itself up to date.** Every start looks for a new version, which is checked and signed before it installs.
 
 ---
 
@@ -90,7 +90,7 @@ Each file has a `.b3` checksum and a `.minisig` signature next to it, with the s
 (`deizar-X.Y.Z-windows-x86_64-setup.exe.b3`, `…setup.exe.minisig`). Deizar checks the signature itself before it
 installs an update; you only need them for the check below.
 
-Deizar updates itself: it offers a new version once a day and installs it when you say so
+Deizar updates itself: it looks for a new version every time it opens and installs it when you say so
 ([Updates in the user guide](docs/user-guide.md#updates)). Your settings are kept when you update, and when you uninstall.
 
 > [!NOTE]
@@ -145,9 +145,9 @@ The [user guide](docs/user-guide.md) covers every part of the app, and its **Tro
 ## Privacy and your data
 
 - **No account, no telemetry.** Deizar asks for nothing about you and sends no usage data.
-- **A daily check, and the updates themselves.** Deizar asks GitHub and GitLab for the latest release once a day, and
-  downloads an update only when you choose to install it. The requests carry no account and no personal data. Turn the
-  daily check off in **Settings › Updates** with **Check for updates automatically**.
+- **The check for updates, and the updates themselves.** Deizar asks GitHub and GitLab for the latest release every time
+  it opens and once an hour while it stays open, and downloads an update only when you choose to install it. The requests
+  carry no account and no personal data. Turn the check off in **Settings › Updates** with **Check for updates automatically**.
 - **Your data stays on your computer.** Your board, the converter, the look, the language, the window's place and the
   update settings are saved in `%APPDATA%\Breren\deizar\settings.toml`. Uninstalling leaves that file.
 - **Nothing is fetched for the places.** The names, time zones and flags are built into the app.
@@ -198,7 +198,7 @@ one to set alarms with.
 <details>
 <summary><b>How do I update it?</b></summary>
 
-It checks once a day and shows a strip across the top of the window when a new version is out. **Update and restart**
+It checks every time it opens, and once an hour while it stays open, and shows a strip across the top of the window when a new version is out. **Update and restart**
 installs it. See [Updates](docs/user-guide.md#updates).
 
 </details>

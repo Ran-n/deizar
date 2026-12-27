@@ -9,7 +9,7 @@ export component UpdatesCard inherits Card {
     title: @tr("Updates");
     description: Update.source-build
         ? ""
-        : @tr("Deizar looks for new versions on GitHub and GitLab once a day and tells you when one is out. It sends nothing about you.");
+        : @tr("Deizar looks for a new version on GitHub and GitLab every time it opens, and once an hour while it stays open, and tells you when one is out. It sends nothing about you.");
     Text {
         text: Update.version-line;
         color: Theme.text;

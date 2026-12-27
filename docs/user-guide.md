@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:17:01.031295
-+ Revised: 	2026/12/24 23:33:52.588002
++ Revised: 	2026/12/27 13:52:06.269320
 -->
 
 # Deizar user guide
@@ -118,14 +118,15 @@ Windows can't open a link, the app shows the address to copy into a browser.
 
 ## Updates
 
-Deizar checks GitHub and GitLab for a newer release **once a day**, a minute after it opens, and tries again an hour later
-after a failed check. A new version appears as a strip across the top of the window:
+Deizar checks GitHub and GitLab for a newer release **every time it opens**, two seconds after its window shows, and
+**once an hour** while it stays open. After a check that failed, or that found a release still being published, it tries
+again a quarter of an hour later. A new version appears as a strip across the top of the window:
 
 - **Update and restart** downloads the new version, checks it, installs it and restarts Deizar. The check covers the
   checksum and the signature of the file before anything is replaced.
 - **Skip this version** hides that version. **Stop skipping …** in Settings › Updates brings it back.
 - **Check now** runs a check at once. While it runs, the button reads **Checking…**; **Cancel** stops a download.
-- **Check for updates automatically** turns the daily check off. The button **Check now** still works.
+- **Check for updates automatically** turns these checks off. The button **Check now** still works.
 
 An installed copy updates through its installer, silently, and reopens Deizar afterwards. The portable copy replaces
 itself. A copy built from source never checks for updates.
@@ -151,7 +152,7 @@ until Deizar next starts.
   file paths, which include your Windows user name, so look through it before you share it. It is the first thing to
   attach to a problem report.
 - **Sent over the network:** only the update check, a request to GitHub and to GitLab for the latest release, and the
-  download of an update. Those requests carry no account and no personal data. Turn the daily check off in Settings ›
+  download of an update. Those requests carry no account and no personal data. Turn the check off in Settings ›
   Updates; the place names, time zones and flags are built into the app and are never fetched.
 
 ## Troubleshooting
@@ -165,7 +166,7 @@ until Deizar next starts.
 | **Your own country is wrong on the first start** | Remove that clock and search for your country. The first start chooses from Windows' region and your computer's time zone, and it doesn't change again on its own. |
 | **No country or city by that name** | Try another language's name (Spanish or Galician for a country), or type less. Accents and capitals don't matter. |
 | **`02:30` doesn't happen in … that day** | The clocks jump forward there at that time. The note gives the time it is there instead. |
-| **Update check failed, or no update appears** | The check retries an hour after a failure. Press **Check now** later. Check the log for the forge's reason. |
+| **Update check failed, or no update appears** | The check is made again a quarter of an hour after a failure. Press **Check now** later. Check the log for the forge's reason. |
 | **Two copies of Deizar are open** | Deizar doesn't stop a second copy. Both save to the same settings file, so close one. |
 
 **To report a problem,** see [Help](#help) and include the log file.

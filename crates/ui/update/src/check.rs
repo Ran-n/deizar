@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 18:35:17.149686
-+ Revised: 	2026/12/22 18:35:17.149686
++ Revised: 	2026/12/27 13:52:06.046316
 */
 
 //! A check of the release sources: started on its own thread, its answer recorded, reported and
@@ -10,7 +10,7 @@
 use std::sync::mpsc::{self, Receiver};
 use std::thread;
 
-use deizar_update::{ReleaseError, Status, Want, check, forge_sources};
+use deizar_update::{Checked, ReleaseError, Status, Want, check, forge_sources};
 use semver::Version;
 
 use crate::events::tell;
@@ -107,7 +107,7 @@ impl Updater {
         self.after_work();
     }
 
-    /// Stores the answer: the status line, the offer, the failure time and a successful check's time.
+    /// Stores the answer: the status line, the offer, how the check ended and a successful check's time.
     fn record(&self, origin: CheckOrigin, status: Status) {
         let now = self.now();
         let time = now.to_zoned_datetime(self.core.services.local.clone()).strftime("%H:%M").to_string();
@@ -119,7 +119,7 @@ impl Updater {
                 Status::Failed(_) => {}
                 _ => state.offer = None,
             }
-            state.failed_at = failed.then(|| now.as_second());
+            state.checked = Some(ended(&status, now.as_second()));
             set_check_problem(&mut state.problem, origin, &status);
             state.status = Some(Recorded { status, time });
         }
@@ -139,6 +139,15 @@ impl Updater {
             self.newer_data();
         }
         self.show();
+    }
+}
+
+/// How a check that ended at `at` counts for the next one: a failure, or a release whose files are
+/// still going up, is asked about again sooner.
+fn ended(status: &Status, at: i64) -> Checked {
+    match status {
+        Status::Failed(_) | Status::NoBuild(_) => Checked::Unsettled(at),
+        _ => Checked::Answered(at),
     }
 }
 

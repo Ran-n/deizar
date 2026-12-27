@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:16:51.347958
-+ Revised: 	2026/12/25 02:49:45.407796
++ Revised: 	2026/12/27 13:52:05.754379
 -->
 
 # Changelog
@@ -10,6 +10,11 @@ All notable changes to Deizar are listed here, newest first. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Each release's section is also the notes of its release page.
 
 ## [Unreleased]
+
+### Changed
+
+- Changed the check for updates to run every time Deizar opens, two seconds after its window shows, and every hour while it stays open; it was once a day, so a new version could go unsaid for a day
+- Changed the wait after a failed check from an hour to a quarter of an hour, also after finding a release whose files are still being published
 
 ### Fixed
 

@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 18:35:17.937758
-+ Revised: 	2026/12/22 19:40:55.291080
++ Revised: 	2026/12/27 13:52:06.141189
 */
 
 //! The updater in the window: `wire` makes it, `start` begins its schedule, and the calls below are
@@ -40,14 +40,13 @@ pub fn wire(window: &AppWindow, settings: &SharedSettings, services: UpdateServi
 }
 
 impl Updater {
-    /// Starts the schedule: the first automatic check a minute from now (or when a day has passed
-    /// since the last successful one), and the watch for newer data. Also says "Updated to …" once
+    /// Starts the schedule: the first automatic check in a moment, however recent the last run's was,
+    /// and the watch for newer data. Also says "Updated to …" once
     /// after an update, and what a failed restart or a stopped installer left behind.
     pub fn start(&self) {
         crate::startup::apply(self);
         let now = self.now().as_second();
-        let earliest = now.saturating_add(i64::try_from(deizar_update::FIRST_CHECK_DELAY.as_secs()).unwrap_or(60));
-        self.core.state.borrow_mut().earliest = earliest;
+        self.core.state.borrow_mut().started = now;
         self.schedule();
         self.watch_newer_data();
         self.show();

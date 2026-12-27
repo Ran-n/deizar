@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 19:16:56.557944
-+ Revised: 	2026/12/24 23:33:52.408152
++ Revised: 	2026/12/27 13:52:06.237973
 -->
 
 # Design decisions
@@ -180,9 +180,11 @@ file came from a forge, not that the author made it. The author's apps all updat
   check, and the newest version either one reports is offered. A release is only offered when it is newer
   than the running copy; a pre-release is only offered to a copy that is itself a pre-release. A request
   carries the URL and an `Accept` header, and no account or identifier.
-- **When it checks (`schedule`):** the first check is a minute after the window opens; then a day after the
-  last successful check; after a failed check, an hour later. A check in the future (the clock was set back)
-  waits at most one day.
+- **When it checks (`schedule`):** every start checks, 2 seconds after the window opens, however recent the last run's
+  check was, so a new version is said as soon as Deizar opens. The saved time of the last check is only a record.
+  While Deizar stays open it checks again an hour after an answer, since a release can come at any time, and a
+  quarter of an hour after a failure or a release whose files are still going up, since those change soon. A check that
+  fell due while the computer slept runs as soon as it is back. A clock set back costs at most one wait.
 - **The proof (`signature`, `download`):** each release file has a `<file>.b3` (its BLAKE3 hash) and a
   `<file>.minisig`, a signature in minisign's format. The trusted comment names the release, the version, the
   file and its BLAKE3 hash: `deizar-release-v2 version:<v> file:<name> blake3:<hex>`. The signature covers the

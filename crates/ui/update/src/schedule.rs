@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 18:35:17.616516
-+ Revised: 	2026/12/22 18:35:17.616516
++ Revised: 	2026/12/27 13:52:06.079006
 */
 
 //! When the next automatic check is due, and the watch for a database from a newer version. Each
@@ -49,15 +49,18 @@ impl Updater {
             && self.core.settings.read(|settings| settings.check_automatically)
     }
 
-    /// How long until the next automatic check, from the saved last check and any failure since.
+    /// How long until the next automatic check, from this run's own checks only: the saved last check
+    /// is what the settings remember, and never puts off the check at the start.
+    ///
+    /// The timer counts the time the computer slept, and [`Updater::watch_newer_data`] wakes the event
+    /// loop twice a second, so a check that fell due in a sleep runs as soon as the computer is back.
     fn wait_for_next_check(&self) -> Duration {
         let now = self.now().as_second();
-        let last = self.core.settings.read(|settings| settings.last_check);
-        let (failed, earliest) = {
+        let (started, last) = {
             let state = self.core.state.borrow();
-            (state.failed_at, state.earliest)
+            (state.started, state.checked)
         };
-        let due = next_check_at(last, failed, now, earliest);
+        let due = next_check_at(started, last, now);
         Duration::from_secs(u64::try_from(due.saturating_sub(now)).unwrap_or(0))
     }
 

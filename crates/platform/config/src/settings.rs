@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/11/23 11:49:15.933016
-+ Revised: 	2026/12/21 00:42:29.843973
++ Revised: 	2026/12/27 13:52:05.952700
 */
 
 //! The fields of `settings.toml`: the clocks on the board, the time converter, the look, the window's
@@ -35,8 +35,8 @@ pub struct Settings {
     /// Whether the app looks for new versions by itself (Settings › Updates).
     #[serde(default = "yes")]
     pub check_automatically: bool,
-    /// When the last successful check ended, in seconds since 1970, so a restart doesn't check
-    /// again within a day.
+    /// When the last successful check ended, in seconds since 1970. Only a record: every start checks,
+    /// however recent this is.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub last_check: Option<i64>,
     /// The version the user skipped; it and older ones aren't offered. Only a version is kept (at

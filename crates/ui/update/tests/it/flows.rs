@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/22 18:35:18.264778
-+ Revised: 	2026/12/24 23:33:52.163393
++ Revised: 	2026/12/27 13:52:06.172662
 */
 
 //! The flows against a local forge with a signed release: checks and their answers, the download
@@ -14,6 +14,7 @@ use deizar_ui_update::rules::{CheckOrigin, Phase, Problem};
 use crate::support::{Options, Restart as Relaunch, Rig, Serve, WAIT};
 
 mod notes;
+mod schedule;
 
 fn check(rig: &Rig, origin: CheckOrigin) {
     rig.updater.check(origin);
